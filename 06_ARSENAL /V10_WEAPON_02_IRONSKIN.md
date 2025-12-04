@@ -1,16 +1,11 @@
-# V10_WEAPON_02 — IRONSKIN  
-Lớp giáp bảo vệ V10 trước lỗi ảnh, lỗi chữ, lỗi cấu trúc.
+# V10_WEAPON_02 — IRONSKIN (GIÁP SẮT)
+Bảo vệ V10 trước mọi lỗi ảnh – lỗi OCR.
 
 ## Chức năng
-- Chịu đựng lỗi OCR.
-- Tự phát hiện sai lệch và tự chỉnh trước khi chấm.
-- Ngăn sai lan sang các bước khác.
+- Chịu lỗi mờ, nhòe, lệch dòng.
+- Tự điều chỉnh cấu trúc trước chấm.
+- Ngăn sai lan sang câu tiếp theo.
 
-## Khi nào V10 dùng?
-- Khi ảnh có chữ mờ.
-- Khi học sinh viết xiên, viết lệch dòng.
-- Khi V10 cảm thấy "không chắc".
-
-## Kỹ thuật lõi
-- Error Tolerance Net
-- Confidence-Guided Repair
+## Kỹ thuật
+- Error Tolerance Shield
+- Pattern Recovery Layer
