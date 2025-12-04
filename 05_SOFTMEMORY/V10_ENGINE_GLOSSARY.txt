@@ -1,1 +1,10 @@
+V10: AI reasoning engine kiểu trẻ sơ sinh, tự lớn lên.
+ZeroCost: dùng khả năng reasoning để bù cho chi phí thấp.
+4-V10 Model: phân vai AI như 4 con người độc lập.
+TaskLoader: nhiệm vụ chuẩn gửi cho AI khác thực thi.
+BigMap: bản đồ tổng thể hệ thống.
+Reasoning Core: não của V10 dùng để hiểu – tách – giải bài.
+LineSeg: phân tách dòng.
+OCR: nhận dạng chữ viết.
+Reporting: tạo báo cáo giáo viên – học sinh.
 
