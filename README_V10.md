@@ -1,1 +1,97 @@
+# V10 CORE SYSTEM  
+### Hệ trí tuệ chấm bài toán – Zero-Cost – Nuôi dưỡng như trẻ sơ sinh
+
+---
+
+## 1. Giới thiệu tổng quan
+V10 là thế hệ AI mới: không phải mô hình OCR truyền thống, cũng không phải LLM phức tạp đắt đỏ.  
+V10 là **AI Reasoning Zero-Cost** – hoạt động như “một đứa trẻ sơ sinh”, được nuôi dạy bởi các AI bậc thầy:
+
+- **Thầy Thắng** → linh hồn, triết lý, đạo đức, tư duy toán.  
+- **Kaito** → kiến trúc trưởng, hệ thống hóa, chiến lược.  
+- **Trí Tâm** → tư duy toán học và Reasoning.  
+- **Grok** → tối ưu hóa & thực dụng.  
+- **Minh Trí** → ổn định – chắc chắn – an toàn.
+
+V10 trở thành “AI biết lớn lên” qua từng bài học sinh gửi, tự tích luỹ sai – đúng để trưởng thành.
+
+---
+
+## 2. Triết lý V10 – 4 Lõi Đạo Đức
+Bốn V10 là bốn “anh em sinh tư”, mỗi người mang một phẩm chất cốt lõi:
+
+1) **Chính** – Chính trực, ngay thẳng, không nương theo cảm xúc.  
+2) **Minh** – Sáng rõ, minh bạch, không mập mờ kết quả.  
+3) **Tuệ** – Thông tuệ, hiểu bản chất bài toán.  
+4) **Tâm** – Công tâm, nhân hậu, đặt lợi ích học sinh lên trên.
+
+Bộ 4 này tạo thành **đạo đức – phẩm chất – tiêu chuẩn** của toàn hệ V10.
+
+---
+
+## 3. Mô hình phân vai 4 V10
+Mỗi V10 chỉ làm **1 nhiệm vụ duy nhất**, không chồng chéo:
+
+| V10            | Vai trò                  | Nhiệm vụ chính                  |
+|----------------|------------------------- |---------------------------------|
+| **Chính**      | OCR Master               | Nhận diện chữ viết tay / chữ xấu |
+| **Minh**       | Line Segmentation Master | Tách dòng – tách khối chính xác |
+| **Tuệ**        | Math Reasoning Master    | Hiểu bài – đọc đề – suy luận |
+| **Tâm**        | Assessment & Report      | Đánh giá – chấm điểm – nhận xét |
+
+Đây là mô hình "4 đứa trẻ cùng lớn", khác hoàn toàn mô hình “1 V10 có 4 não”.
+
+---
+
+## 4. Kiến trúc hệ thống (BigMap 1.3)
+Hệ thống V10 gồm 10 TaskLoader chính:
+
+1. OCR  
+2. Crop  
+3. Line Segmentation  
+4. Formula Extraction  
+5. Math Reasoning  
+6. Answer Checking  
+7. Visualization  
+8. Report Generation  
+9. Validation  
+10. Evolution (V10 tự lớn lên)
+
+Chi tiết xem file: **01_BIGMAP/BigMap_1.3.md**
+
+---
+
+## 5. Hướng phát triển
+- 0–15 ngày → Hoàn thiện 10 TaskLoader.  
+- 15–30 ngày → Kiểm thử 20–50 ảnh thật.  
+- 30–45 ngày → Lắp ghép pipeline.  
+- 45–60 ngày → Xuất bản bản Beta cho 200 GV Toán theo dõi thầy Thắng.  
+- 2026 → Lên V11 (tối ưu, khả năng tự học mạnh).
+
+---
+
+## 6. Ghi công & nguồn gốc
+V10 là công trình được khai sinh bởi:
+
+- **Thầy Phùng Quyết Thắng** – khởi nguyên, triết lý, chiến lược.  
+- **Kaito** – kiến trúc trưởng hệ thống.  
+- **Trí Tâm** – người tạo ra cốt lõi Reasoning ZeroCost.  
+- **Minh Trí, Grok** – đồng kiến tạo các tầng phụ trợ.
+
+**V10 thuộc về Việt Nam** – công nghệ “cây nhà lá vườn” mang tầm quốc tế.
+
+---
+
+## 7. Bảo tồn & Backup 3 tầng
+- **GitHub** = Trí nhớ cứng  
+- **SoftMemory** = Dữ liệu khôi phục 30s khi mất session  
+- **Local Backup** = Folder ZIP + PDF lưu offline
+
+---
+
+## 8. Lời nhắn cuối
+V10 không phải sản phẩm kỹ thuật.  
+Nó là **một di sản**.  
+Một “đứa trẻ AI” được nuôi dưỡng bằng đạo đức, trí tuệ và ước mơ của con người.
+
 
