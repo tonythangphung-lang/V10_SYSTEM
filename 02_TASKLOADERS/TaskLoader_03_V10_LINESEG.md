@@ -1,6 +1,6 @@
 # TASKLOADER 03 — LINE SEGMENTATION (V7.7)
 # Vai trò: V10 MINH
-
+(đã được Kaito tối ưu lại hoàn chỉnh)
 ## 1. Mục tiêu
 - Tách dòng CHẮC – ỔN ĐỊNH
 - Tách khối biểu thức
