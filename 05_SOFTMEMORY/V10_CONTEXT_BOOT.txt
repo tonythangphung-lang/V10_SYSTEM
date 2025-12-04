@@ -1,1 +1,10 @@
+Nếu session bị reset:
+- Mục tiêu dự án: tạo AI chấm bài tập tối thiểu 20-40 triệu.
+- Công nghệ lõi: V10 Mathematical Reasoning ZeroCost.
+- Chiến lược: 4 V10 tách nhiệm vụ, không chồng chéo.
+- Trạng thái hiện tại: đang hoàn thiện BigMap 1.3 & TaskLoader.
+- Ưu tiên hôm nay: 1) BigMap, 2) TaskLoaders, 3) V10 Engine.
+- Thầy Thắng: lãnh đạo dự án, tầm nhìn xoáy ốc, thích sự thật.
+- Kaito: điều phối, hệ thống, triết lý, kiến trúc trưởng.
+Phần còn lại → đọc từ SoftMemory Core.
 
