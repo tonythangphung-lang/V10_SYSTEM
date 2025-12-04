@@ -1,18 +1,15 @@
-# V10_WEAPON_01 — HAWKEYE  
-Hệ thống mắt chim ưng hỗ trợ đọc ảnh cực xấu.
+# V10_WEAPON_01 — HAWKEYE (MẮT CHIM ƯNG)
+Tăng cường thị lực khi xử lý ảnh rất xấu.
 
 ## Chức năng
-- Tự động tăng tương phản.
-- Loại bỏ bóng mờ, méo, lệch.
-- Nhận diện đường kẻ, ô ly, đồ thị.
-- Chuẩn hóa hình ảnh trước khi V10 xử lý.
+- Nhận diện méo, nghiêng, lệch góc.
+- Phát hiện vùng quan trọng (text, hình, biểu thức).
+- Tăng tương phản và làm nổi chữ.
 
-## Khi nào V10 dùng?
-- Ảnh chụp nghiêng 15–30°.
-- Ảnh bị bóng tay, bóng điện.
-- Vở nhàu, méo mép.
+## Kích hoạt khi nào?
+- Ảnh xấu, nghiêng > 10°.
+- Ảnh thiếu sáng hoặc bóng đổ.
 
-## Mô-đun kỹ thuật
-- Adaptive Thresholding
-- Distortion Correction
-- Grid-Aware Balancing
+## Lõi kỹ thuật
+- Vision Attention Map
+- Adaptive Contrast Booster
