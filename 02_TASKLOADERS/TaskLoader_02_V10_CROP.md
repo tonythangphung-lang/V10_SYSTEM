@@ -1,4 +1,5 @@
 # TASKLOADER 02 — CROP ENGINE
+                TaskLoader 02 — CROP ENGINE (V10 CHÍNH hỗ trợ V10 MINH)
 # Vai trò: Phân tách vùng đề – vùng bài làm
 
 ## 1. Mục tiêu
