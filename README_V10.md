@@ -43,7 +43,40 @@ Mỗi V10 chỉ làm **1 nhiệm vụ duy nhất**, không chồng chéo:
 
 ---
 
-## 4. Kiến trúc hệ thống (BigMap 1.3)
+## 4. Kiến trúc thư mục tổng thể (BigMap 1.5)
+
+V10_SYSTEM/
+├── 01_CORE/              # Lõi suy luận V10 (Chính – Minh – Tuệ – Tâm)
+│   ├── V10_CHINH/        # Đọc – hiểu – phân tích bài toán
+│   ├── V10_MINH/         # Soi lỗi – phân loại lỗi – feedback
+│   ├── V10_TUE/          # Tối ưu – rút kinh nghiệm – điều chỉnh chiến lược
+│   └── V10_TAM/          # Đạo đức – nguyên tắc – phong cách ứng xử
+│
+├── 02_TASKLOADERS/       # 3 lớp TaskLoader (thương mại, hệ sinh thái, tầm nhìn)
+│   ├── 02A_COMMERCIAL/   # 60 Task thương mại – bản sản phẩm đầu tay
+│   ├── 02B_ECOSYSTEM/    # Task hệ sinh thái quanh việc chấm bài
+│   └── 02C_GLOBAL/       # Task nâng tầm thế giới / chuẩn quốc tế
+│
+├── 03_EVAL/              # Đánh giá – kiểm thử – benchmark
+│   ├── DATASETS/         # Ảnh bài thật, bộ test GV, HSG, chữ xấu, v.v.
+│   ├── METRICS/          # Định nghĩa KPI: chính xác, tốc độ, tỉ lệ lỗi
+│   └── REPORTS/          # Báo cáo từng giai đoạn, sprint, A/B test
+│
+├── 04_QA_FEEDBACK/       # Vòng lặp GV – trợ giảng – học sinh – V10
+│   ├── TEACHER_FEEDBACK/ # Ý kiến GV sau khi dùng thử
+│   ├── ASSISTANT_FEEDBACK/# Ý kiến trợ giảng, người chấm chéo
+│   └── STUDENT_FEEDBACK/ # Cảm nhận học sinh (hiểu không, sợ không, thích không)
+│
+├── 05_DOCS/              # Tài liệu thiết kế, BigMap, chiến lược
+│   ├── BIGMAP_1_5.md     # Sơ đồ tổng thể: 02A + 02B + 02C
+│   ├── STRATEGY_C_PRO.md # Chiến lược C – đánh vào GV giỏi & trợ giảng
+│   ├── ROADMAP_90D.md    # Lộ trình 90 ngày ra sản phẩm đầu tay
+│   └── PHILOSOPHY_V10.md # Triết lý V10 Zero-Cost & câu chuyện phía sau
+│
+└── 06_ARSENAL/           # “Vũ khí” bổ trợ – HIỆN TẠM KHÓA (không là trục chính)
+    ├── MODULES/          # Các module hỗ trợ (OCR cũ, line_seg V7.7, v.v.)
+    └── TRAINING/         # Giáo trình huấn luyện Arsenal (sẽ mở sau)
+
 Hệ thống V10 gồm 10 TaskLoader chính:
 
 1. OCR  
@@ -57,7 +90,7 @@ Hệ thống V10 gồm 10 TaskLoader chính:
 9. Validation  
 10. Evolution (V10 tự lớn lên)
 
-Chi tiết xem file: **01_BIGMAP/BigMap_1.3.md**
+Chi tiết xem file: **01_BIGMAP/BigMap_1.5.md**
 
 ---
 
