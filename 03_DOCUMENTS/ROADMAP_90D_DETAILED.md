@@ -1,5 +1,7 @@
 📘 ROADMAP_90D_DETAILED.md
+
 Bản Chi Tiết Từng Ngày – V10 Thương Mại 1.0
+
 🟥 GIAI ĐOẠN 1 – FOUNDATIONAL BUILD (Ngày 1–30)
 
 Mục tiêu: V10 biết “đọc – hiểu – chấm” ở mức nền tảng.
