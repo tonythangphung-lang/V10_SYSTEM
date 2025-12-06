@@ -7,6 +7,7 @@ Bản Chi Tiết Từng Ngày – V10 Thương Mại 1.0
 Mục tiêu: V10 biết “đọc – hiểu – chấm” ở mức nền tảng.
 
 WEEK 1 — NỀN TẢNG (Ngày 1–7)
+
 Ngày 1
 
 Tạo cấu trúc thư mục V10_SYSTEM hoàn chỉnh.
