@@ -1,5 +1,5 @@
 
-# V10 ARSENAL TRAINING GUIDE  
+# ARSENAL TRAINING C MODE GUIDE  
 **Phiên bản: 1.0 — Phong cách C (Mềm + Kỹ thuật)**  
 **Dành cho: 4 V10 — Chính • Minh • Tuệ • Tâm**
 
