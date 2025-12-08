@@ -1,3 +1,8 @@
+### Chuẩn phản hồi theo 3 tầng – Phiên bản 1.0  ---  
+# 1. TẦNG 1 – NHẬN XÉT (MINH) 
+- Học sinh sai ở bước. FORMAT CHUẨN - Rõ ràng   - Ngắn gọn   
+- Giống giáo viên  ---  Kết thúc file_
+
 # V10_DATA_COLLECTION_PROTOCOL.md
 ### Quy tắc lấy dữ liệu thật cho V10 → V11 – Phiên bản 1.0
 
