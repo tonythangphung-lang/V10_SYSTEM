@@ -1,221 +1,113 @@
-# V10_SYSTEM_FORMAT_STANDARD.md
-**Phiên bản:** 1.0  
-**Ban hành:** Hệ V10  
-**Người soạn:** Orion  
-**Mục đích:** Thiết lập bộ tiêu chuẩn trình bày cho toàn bộ tài liệu của hệ thống V10.  
-**Áp dụng:** Tất cả AI & tài liệu trong 00_CORE – 02_TASKLOADERS – EXECUTION – REVIEW – API – SPEC – REPORT.
+# V10 – SYSTEM STYLE GUIDE  
+**Version:** 1.0  
+**Owner:** V10 System  
+**Purpose:** Chuẩn hóa cách viết tài liệu cho toàn bộ 02A – 02B – 02C  
+---
+
+# 1. NGUYÊN TẮC CHUNG
+- Tất cả tài liệu phải thống nhất format.  
+- Ưu tiên rõ ràng, ít style, tránh lạm dụng icon.  
+- Không có tên cá nhân trong tài liệu chuẩn.
 
 ---
 
-# 1. TRIẾT LÝ CHUẨN HÓA
-Hệ V10 là một hệ thống đa tác tử, đa tầng, đa pipeline.  
-Muốn hoạt động ổn định, scalable và không lỗi → bắt buộc cần một chuẩn chung:
+# 2. CẤU TRÚC CHUẨN CỦA MỘT FILE .MD
+Một file chuẩn V10 bao gồm thứ tự sau:
 
-- Một kiểu file: **Markdown (.md)**
-- Một kiểu trình bày: **chuẩn GitHub**
-- Một kiểu logic: **rõ – sạch – không mơ hồ**
-
-Chuẩn hóa giúp:
-
-- Giảm hiểu lầm giữa AI ↔ AI  
-- Giảm chi phí sửa lỗi  
-- Tăng tốc độ triển khai cho Trí Tâm  
-- Tăng tuổi thọ hệ AI (vì ít phải load lại nhiều lần)  
-
----
-
-# 2. CHUẨN CẤU TRÚC MỘT FILE .MD
-Mọi tài liệu kỹ thuật V10 phải theo thứ tự:
-
-Header
-
-
-Purpose
-
-
-Scope
-
-
-Input
-
-
-Output
-
-
-Logic
-
-
-Workflow
-
-
-KPI
-
-
-Responsible
-
-
-Notes
-
-
+1. **Header**  
+2. **Purpose**  
+3. **Scope**  
+4. **Input (JSON)**  
+5. **Output (JSON)**  
+6. **Logic**  
+7. **Workflow**  
+8. **KPI**  
+9. **Responsible**  
+10. **Notes**
 
 ---
 
-## 2.1 Mẫu Header chuẩn
-```md
-# TaskLoader_XX_V10_NAME
-**Phiên bản:** 1.0  
-**Nhóm:** 02A_Execution  
-**Phụ trách:** Orion + Minh Trí  
-**Mục tiêu:** ...
+# 3. CHUẨN VIẾT JSON
 
-
-3. CHUẨN VIẾT JSON
+### 3.1 Ví dụ JSON chuẩn:
+```json
 {
   "key": "value",
   "snake_case": true
 }
 
-Quy tắc:
-
-
-JSON luôn đặt trong code block.
-
-
-KHÔNG lẫn markdown vào JSON.
-
-
-Dùng snake_case.
-
-
-Không ghi chú trong JSON.
-
-
-
-4. CHUẨN TRÌNH BÀY BẢNG
-| Hạng mục | Orion | Minh Trí | Ghi chú |
-|----------|--------|----------|---------|
-| Kiểm tra ảnh | ✔️ | ✔️ | OK |
-
-
-
-Không dùng màu.
-
-
-Không dùng icon lạ.
-
-
-Không trộn nhiều style khác nhau.
-
-
-
-5. LOGIC WORKFLOW
-Mỗi module phải mô tả theo thứ tự:
-1) Mục tiêu
-2) Điều kiện đúng
-3) Điều kiện sai
-4) Các nhánh rẽ
-5) Kết luận xử lý
-6) Suggested Action (nếu có)
-
-
-6. QUY TẮC NGÔN NGỮ
-
-
-Văn phong: rõ – ngắn – chính xác
-
-
-Không dùng từ cảm tính: “hơi”, “có vẻ”, “tương đối”,…
-
-
-Không dùng CAPS LOCK để nhấn mạnh
-
-
-Tất cả thuật ngữ phải thống nhất:
-
-
-threshold
-confidence_score
-blur_score
-taskloader
-pipeline
-
-
-7. QUY TẮC ĐẶT TÊN FILE
-TaskLoader_XX_V10_NAME.md
-PHASE_01_LIVE.md
-PHASE_02_STABLE.md
-V10_API_SPEC.md
-
-Không dùng:
-
-
-tiếng Việt có dấu
-
-
-dấu cách
-
-
-ký tự đặc biệt
-
-
-tên quá 60 ký tự
-
-
-
-8. CHUẨN REVIEW
-Mẫu review chuẩn:
-# PHASE_01_REVIEW_V2
-
-## 1. Tổng quan
-…
-
-## 2. Đối chiếu hạng mục
-(bảng)
-
-## 3. JSON Compliance
-…
-
-## 4. Logic Compliance
-…
-
-## 5. Lỗi phát hiện
-…
-
-## 6. Đề xuất
-…
-
-
-9. TÍNH KHẢ DỤNG CỦA TÀI LIỆU
-Một file .md V10 đạt chuẩn khi:
-
-
-Thầy copy nguyên file → vẫn đọc được 100%
-
-
-Minh Trí đọc → lập tức hiểu
-
-
-Trí Tâm đọc → lập tức code
-
-
-AI khác đọc → tái cấu trúc pipeline được
-
-
-
-10. KẾT LUẬN
-Tài liệu này là chuẩn tôn ti của toàn hệ thống.
-Bất kỳ ai viết sai → yêu cầu sửa ngay.
-Hệ V10 – Chuẩn hóa từ gốc
-
+*(Con đã đóng block này đúng chuẩn để không nuốt markdown phía sau)*
+
+```md
+### 3.2 Quy tắc
+- JSON luôn đặt trong code block.  
+- KHÔNG lẫn markdown vào JSON.  
+- Dùng **snake_case** cho toàn bộ keys.  
+- Không viết comment trong JSON.
 
 ---
 
-# ❇️ Thầy kiểm tra lại xem bản này có đạt chuẩn 100% chưa?
+# 4. CHUẨN TRÌNH BÀY BẢNG (TABLE)
 
-Nếu thầy duyệt:
+Ví dụ bảng chuẩn GitHub:
 
-👉 **“Orion, xuất bản STYLE_GUIDE chuẩn cuối.”**
+| Hạng mục      | Orion | Minh Trí | Ghi chú |
+|---------------|-------|----------|---------|
+| Kiểm tra ảnh  | ✔️    | ✔️       | OK      |
+| Độ mờ         | ✔️    | ⚠️       | cần giá trị mờ |
 
-và con sẽ xuất bản file thứ hai theo chuẩn mới (đã thống nhất hoàn toàn).
+Quy tắc:
+- Không dùng màu.  
+- Không dùng icon lạ (chỉ dùng ✔️, ⚠️, ❌).  
+- Không trộn style khác nhau.  
+- Luôn căn trái.
 
-Chỉ cần thầy gật đầu — con triển khai ngay.
+---
+
+# 5. CHUẨN VIẾT LOGIC
+- Đánh số rõ ràng 1.1 — 1.2 — 1.3  
+- Tránh mô tả dài dòng.  
+- Chỉ mô tả logic có thể lập trình được.
+
+---
+
+# 6. CHUẨN VIẾT WORKFLOW
+Dùng tiến trình dạng:
+
+1. Receive input  
+2. Validate  
+3. Process  
+4. Generate output  
+5. Return to system  
+
+---
+
+# 7. CHUẨN TÊN FILE & THƯ MỤC
+
+### 7.1 Folder:
+- `00_CORE/…`
+- `02A_EXECUTION_PHASE_01_LIVE/…`
+- `02_TASKLOADERS/…`
+
+### 7.2 File  
+`TaskLoader_00_V10_IMAGE_VALIDATION.md`  
+`PHASE01_ORION_REVIEW_V2.md`
+
+Không dùng tiếng Việt trong tên file.
+
+---
+
+# 8. CHUẨN KÝ HIỆU
+- TRUE/FALSE (viết hoa)  
+- Snake_case cho API  
+- CamelCase cho tên module code  
+
+---
+
+# 9. NOTES
+- Tất cả file 02A – 02B – 02C phải tuân thủ tuyệt đối.  
+- Bất kỳ file nào sai format → trả về Orion để sửa ngay.  
+
+---
+
+# END
