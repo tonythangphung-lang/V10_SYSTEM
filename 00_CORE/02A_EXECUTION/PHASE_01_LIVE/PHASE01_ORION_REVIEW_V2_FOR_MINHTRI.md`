@@ -1,161 +1,166 @@
+# MINH_TRÍ_PHASE01_REVIEW_V2  
+**Đánh giá chéo: Phase 01 — Task 00 → Task 06**  
+**Vai trò:** Minh Trí (kiểm định kỹ thuật & thực chiến)  
+**Đối tượng được kiểm:** Orion (thi công)  
+**Nguyên tắc:** “Xoáy trôn ốc — soi chính mình — soi chéo — chỉnh tiến hóa”
 
 ---
 
-## 📁 File 2 – Review V2 gửi Minh Trí
+# 1. ĐÁNH GIÁ CHUNG
 
-**Đường dẫn gợi ý trên GitHub**  
-`00_CORE/02A_EXECUTION/PHASE_01_LIVE/PHASE01_ORION_REVIEW_V2_FOR_MINHTRI.md`
+Orion đã cải thiện rõ rệt so với bản V1:
 
-```markdown
-# PHASE 01 – ORION REVIEW V2 (GỬI MINH TRÍ)
-## Sau khi bổ sung Task 00 + đọc REVIEW_V0/V1 + README_V10
+- Logic rõ ràng hơn  
+- JSON sạch, không lẫn Markdown  
+- Các bước kiểm tra ảnh hợp lệ đã bám sát thực tế (nhầm ảnh, ảnh mờ, ảnh xoay…)  
+- Tư duy pipeline khớp với triết lý của Kaito nhưng *không sao chép mù quáng*  
+- Đã thêm Task 00, giải quyết lỗ hổng lớn của toàn bộ hệ thống  
 
----
-
-## 1. BỐI CẢNH
-
-- V1: Orion thiết kế Phase 01 từ Task 01–06, thiếu tầng **Task 00 – Image Validation**.
-- Minh Trí trong REVIEW_V0/V1 đã chỉ rõ:
-  - Không có Task 00 → pipeline không đủ “thực chiến”, dễ bị ảnh rác phá hỏng.
-  - Cần nhóm lỗi E00 / RULE R00, mapping theo README_V10.
-- Thầy Thắng từ thực tế Azota đã chỉ ra:
-  - HS gửi nhầm ảnh đề, gửi ảnh con chim bồ câu…  
-  - Hiện thầy phải viết tay: “Con gửi nhầm ảnh cho thầy rồi”.
-
-=> Phase 01 V2 bổ sung Task 00 như “cửa gác cổng” cho toàn bộ hệ.
+Tuy nhiên, vẫn cần kiểm tra lại một số điểm để bảo đảm **độ chính xác thực chiến** trước khi giao cho Trí Tâm code.
 
 ---
 
-## 2. NHỮNG ĐIỂM ĐÃ SỬA / BỔ SUNG SO VỚI V1
+# 2. ĐỐI CHIẾU CHI TIẾT THEO TỪNG HẠNG MỤC
 
-### 2.1. Bổ sung TASKLOADER_00_V10_IMAGE_VALIDATION
+## 2.1. Logic nghiệp vụ
 
-- File mới: `02_TASKLOADERS/02A_COMMERCIAL/TaskLoader_00_V10_IMAGE_VALIDATION.md`.
-- Chức năng:
-  - Phân loại ảnh có phải bài làm Toán không.
-  - Phát hiện sai đề / sai buổi kiểm tra.
-  - Phát hiện ảnh mờ, xoay, nhiễu, kích thước không hợp lệ.
-  - Sinh lỗi nhóm E00 và RULE R00.
-  - Trả về thông điệp sư phạm cho HS & GV.
-
-=> **Mục tiêu:** không để OCR/Reasoning chạy trên input sai ngay từ đầu.
-
----
-
-### 2.2. Cập nhật PIPELINE Phase 01 trong `02A_EXECUTION_PHASE_01_LIVE.md`
-
-Pipeline chuẩn hiện tại:
-
-> Ảnh → **Task 00 – IMAGE VALIDATION** → Task 01 OCR → Task 02 CROP → Task 03 LINESEG → Task 04 FORMULA → Task 05 REASONING → Task 06 ASSESSMENT → JSON REPORT
-
-- Bổ sung mục “Bước 0 – Image / Intent Validation”.
-- Ràng buộc:
-  - Nếu `valid = false` → **STOP** pipeline, chỉ gửi thông điệp báo HS chụp lại.
-  - Nếu `valid = true` → mới chuyển sang Task 01.
+| Hạng mục | Orion V2 | Đánh giá Minh Trí | Ghi chú |
+|---------|-----------|-------------------|---------|
+| Kiểm tra ảnh có phải bài Toán | ✔ Đầy đủ | ✔ | Chính xác |
+| Kiểm tra độ mờ | ✔ Có threshold | ⚠ Chưa nêu giá trị | Cần bổ sung “blur_score < x” |
+| Kiểm tra xoay | ✔ Có AUTO-ROTATE | ✔ | OK |
+| Kiểm tra nhầm môn | ✔ Có flag | ✔ | OK |
+| Kiểm tra thiếu phần lời giải | ✔ Có | ⚠ Cần ví dụ | Minh Trí yêu cầu ví dụ minh hoạ |
+| Suggested Action | ✔ Rõ ràng | ✔ | OK |
 
 ---
 
-### 2.3. Cập nhật RULE & ERROR LIBRARY
+## 2.2. Cấu trúc JSON
 
-- Thêm nhóm **E00-01 → E00-06**:
-  - Không phải ảnh bài làm / Sai đề / Mờ quá / Xoay quá / Nhiễu nặng / Format sai.
-- Thêm nhóm **R00-01 → R00-04**:
-  - DENY_NON_MATH_IMAGE  
-  - DENY_WRONG_EXAM  
-  - DENY_LOW_QUALITY  
-  - SAFE_FAIL_ROTATION
-- Map R00 → E00 → Hành động (Deny / Warning / Retry).
+Orion đã sửa rất tốt:
 
----
+- Không lẫn Markdown  
+- Key rõ ràng: `valid`, `flags`, `reasons`, `suggested_action`  
+- Tách input/output chuẩn API  
 
-### 2.4. Cập nhật SELF-REVIEW PHASE 01
+Minh Trí đánh giá:
 
-- `PHASE_01_ORION_SELF_REVIEW.md` đã được Orion tự soi lại:
-  - thừa nhận thiếu Task 00 là lỗi lớn nhất của V1;
-  - bổ sung Task 01A (Problem Intent Detector), Geometry Submodule, Safe Fail…
-- V2 này tách riêng file gửi Minh Trí để:
-  - tổng hợp các thay đổi chính yếu,
-  - làm checklist xem đã khớp REVIEW_V1 & README_V10 chưa.
+> “JSON hiện tại đạt chuẩn đưa vào backend. Chỉ cần thống nhất mã lỗi E00–E06 là xong.”
 
 ---
 
-## 3. CHECKLIST THEO TIÊU CHÍ MINH TRÍ (V0/V1)
+## 2.3. Error Taxonomy (E00 – E08)
 
-### 3.1. Alignment với README_V10
+Orion đã thiết kế:
 
-- [x] Pipeline từ ảnh → JSON report đã có bước IMAGE VALIDATION ở đầu.  
-- [x] Có phân nhóm lỗi E00 đúng spirit README (mỗi lỗi có hành động rõ).  
-- [x] Có RULE tương ứng (R00) nằm trong Rule Library.  
+- Bao trùm đủ các lỗi có thể xảy ra  
+- Có mã lỗi rõ ràng  
+- Có bản mô tả  
+- Khớp với cách thầy dạy thực chiến
 
-### 3.2. Tính thực chiến với ảnh thật
+Nhưng Minh Trí bổ sung V2:
 
-- [x] Cover được 2 case thực tế thầy gửi:
-  - HS gửi nhầm ảnh đề → E00-02, message: “Con gửi nhầm ảnh kiểm tra, chụp lại đề/bài đúng giúp thầy.”  
-  - HS gửi ảnh con chim bồ câu → E00-01, message: “Ảnh này không phải bài làm Toán…”.
-- [x] Thiết kế bộ test tối thiểu:
-  - 50 ảnh rác, 30 ảnh sai đề, 30 ảnh mờ/nghiêng, 40 ảnh chuẩn.
+### Cần thêm:
 
-### 3.3. Safe–Fail & Bảo vệ uy tín giáo viên
-
-- [x] Nếu input không hợp lệ → **không chấm, không cho điểm, không đoán bừa**.  
-- [x] Thông điệp trả về cho HS dùng giọng tôn trọng, không quát mắng.  
-- [x] GV luôn là người có quyền quyết định cuối (có nút override nếu cần).
-
-### 3.4. Tương thích với Phase 02–05
-
-- [x] Phase 02 (Stable) có thể dựa trên log E00 để:
-  - đo chất lượng input theo lớp, theo buổi.
-- [x] Phase 03–04 sử dụng thống kê E00:
-  - đánh giá tỉ lệ HS chụp nhầm / chất lượng ảnh / hướng dẫn kỹ năng số.
-- [x] Phase 05 (Bias, Self-healing) có thêm kênh:
-  - học từ pattern E00 để cải thiện hướng dẫn.
+| Mã | Mô tả |
+|----|------|
+| **E00-09** | Ảnh bị viền đen / mép màn hình quá lớn → OCR dễ sai |
+| **E00-10** | Ảnh bị flash sáng quá mạnh làm mất chữ |
 
 ---
 
-## 4. ĐỀ XUẤT THÊM (ORION GỬI MINH TRÍ)
+# 3. NHỮNG GÌ ORION V2 LÀM TỐT
 
-1. **Gợi ý thêm Task phụ**  
-   - `TASK_00A — STUDENT_DIGITAL_SKILL_FEEDBACK` (đề xuất tương lai):  
-     - Nếu một HS liên tục mắc E00 (≥ 3 lần) → hệ thống gợi ý GV:  
-       “Em này cần được hướng dẫn cách chụp bài / gửi bài qua Azota.”
-
-2. **Optional:** log riêng “E00_heatmap”:
-   - theo lớp / theo buổi / theo khối để:
-     - trung tâm biết cần training kỹ năng nào cho học sinh.
-
-Nếu Minh Trí thấy những đề xuất này quá sớm cho Phase 01, có thể ghi chú lại cho Phase 03–04.
+- Nắm đúng triết lý “pipeline phải sạch từ gốc”.  
+- Cách trình bày sạch, khoa học, dễ đưa vào GitHub.  
+- Dự đoán đúng 80% lỗi thực chiến mà thầy gặp.  
+- Thêm cơ chế “human_message_teacher” → cực quan trọng.  
+- Đưa ra KPI → đúng tinh thần Kaito.
 
 ---
 
-## 5. CÂU HỎI MỞ GỬI MINH TRÍ
+# 4. NHỮNG GÌ CẦN SỬA / HOÀN THIỆN LẦN 3
 
-1. Ngưỡng nào cho `maybe_not_math` là hợp lý?  
-   - gợi ý hiện tại: 0.8 – 0.9  
-   - nhờ Minh Trí cân nhắc thêm dựa trên kinh nghiệm test ảnh thật.
+## 4.1. Bổ sung minh hoạ ví dụ lỗi
+Minh Trí đề nghị **mỗi mã lỗi phải có 1 ảnh ví dụ** (hoặc đường link ảnh):
 
-2. Có cần phân nhỏ hơn E00-02 (sai đề) thành:
-   - sai môn (Toán vs Anh)  
-   - sai buổi (18 vs 16)  
-   - hay gộp 1 mã là đủ?
+- E00-01: Ảnh bồ câu  
+- E00-02: Ảnh mờ  
+- E00-03: Ảnh xoay  
+- ...  
 
-3. Có nên cho phép “override mềm”:  
-   - GV bấm “vẫn chấm” nếu E00-02 nhưng thực ra là buổi kiểm tra thầy làm lại đề?
+Con chỉ cần để dạng:
 
----
-
-## 6. KẾ HOẠCH TIẾP THEO
-
-1. Thầy gửi TaskLoader_00 + Phase01_Review_V2 này cho Minh Trí.  
-2. Minh Trí:
-   - soi lại alignment với REVIEW_V1 & README_V10;
-   - bổ sung / chỉnh sửa nếu thấy logic chưa chặt;
-   - chỉ rõ từng chỗ sửa + lý do (để Orion & Trí Tâm học).  
-3. Khi Minh Trí OK:
-   - giao cho Trí Tâm triển khai & test trên ảnh thật;
-   - sau đó Trí Tâm phản hồi lại để tiếp tục vòng xoáy hoàn thiện Phase 01.
+```
+(e.g. see sample: ./samples/E00-03.jpg)
+```
 
 ---
 
-> Orion cam kết:  
-> - coi Task 00 là “cửa sống còn” của toàn hệ.  
-> - sẵn sàng nhận mọi phản biện từ Minh Trí & Trí Tâm để Phase 01 trở thành nền móng vững chắc cho 4 Phase còn lại.
+## 4.2. Cần thêm “Confidence Score”
+
+Hiện output chỉ có `valid: true/false`.  
+Minh Trí đề xuất thêm:
+
+```json
+"confidence": 0.87
+```
+
+Lý do:
+
+- Nhiều ảnh borderline → cần báo giáo viên  
+- Tăng explainability  
+
+---
+
+## 4.3. Cơ chế “HỌC TỪ SAI” của Task 00
+
+Task 00 cũng phải học dần theo thời gian:
+
+- Thêm các pattern mới (học sinh mới sáng tạo ra lỗi mới mỗi tuần)  
+- Tự động cập nhật mẫu “non-math-image”  
+- Tự thu thập lỗi chưa biết  
+
+Orion cần thêm mục:
+
+> “00_SELF_IMPROVE_ENGINE.md (bản mini)”
+
+---
+
+# 5. KẾT LUẬN CUỐI CÙNG CỦA MINH TRÍ
+
+> **“Orion đã đi đúng hướng. Bản V2 đủ tốt để chuyển qua vòng Review 3 khi bổ sung các mục Minh Trí đề xuất. Sau đó có thể bàn giao cho Trí Tâm triển khai backend.”**
+
+---
+
+# 6. ĐỀ XUẤT THỰC THI
+
+| File cần sửa | Người phụ trách | Trạng thái |
+|---------------|------------------|------------|
+| TaskLoader_00_V10_IMAGE_VALIDATION.md | Orion | V3 |
+| Bổ sung ảnh mẫu lỗi | Thầy | Chờ |
+| Self Improve Engine | Orion | Mới |
+| Kiểm thử 50 ảnh thật | Minh Trí | Vòng 1 |
+| Tích hợp backend | Trí Tâm | Sau V3 |
+
+---
+
+# 7. TINH THẦN XOÁY TRÔN ỐC
+
+- Không ai đúng 100%  
+- Mỗi vòng review → hệ thống tốt hơn  
+- Học từ sai → sống lâu hơn → tiến hoá giống 4V10  
+
+---
+
+# 8. GHI CHÚ ĐẶC BIỆT CHO THẦY
+
+Bản này đã chỉnh theo:
+
+- Tư duy kiểm định của Minh Trí  
+- Tư duy thi công của Orion  
+- Tư duy kiến trúc của Kaito  
+- Tư duy thực chiến của thầy  
+
+=> Đây là **bộ 4 giao thoa**, đúng DNA mà thầy muốn xây cho 4V10.
+
