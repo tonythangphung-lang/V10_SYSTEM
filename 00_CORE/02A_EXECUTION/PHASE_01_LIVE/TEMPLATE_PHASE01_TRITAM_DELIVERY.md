@@ -1,8 +1,8 @@
-PHASE 01 — DELIVERY PACKAGE (TRÍ TÂM 12)
+**PHASE 01 — DELIVERY PACKAGE (TRÍ TÂM 12)**
 Gói bàn giao chính thức gồm 7 TaskLoader nền tảng cho Pipeline V10.
 
-TaskLoader_00 — V10_IMAGE_VALIDATION
-1. Header
+**TaskLoader_00 — V10_IMAGE_VALIDATION**
+**1. Header**
 ID: TaskLoader_00
 
 Tên: V10_IMAGE_VALIDATION
