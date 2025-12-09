@@ -80,12 +80,12 @@ Xử lý edge cases:
 Ảnh chụp 2 trang: crop trang đầu
 
 7. Workflow
-1. Nhận image_base64 → decode
-2. Tiền xử lý: grayscale, resize 1024px
-3. Chạy 10 detectors song song
-4. Tổng hợp kết quả
-5. Ra quyết định: REUPLOAD/CONTINUE/FORWARD
-6. Trả JSON với suggested_action
+      1. Nhận image_base64 → decode
+      2. Tiền xử lý: grayscale, resize 1024px
+      3. Chạy 10 detectors song song
+      4. Tổng hợp kết quả
+      5. Ra quyết định: REUPLOAD/CONTINUE/FORWARD
+      6. Trả JSON với suggested_action
    8. KPI
 Phát hiện ảnh mờ: ≥ 90%
 
@@ -138,7 +138,8 @@ Chuyển ảnh bài Toán thành text structured, hỗ trợ cả chữ in và c
 Ảnh Toán cấp 2–3, chữ viết tay học sinh Việt Nam, công thức toán cơ bản (phân số, mũ, căn, ký hiệu Hy Lạp).
 
 4. Input
-   {
+'''.json
+    {
   "image_id": "hs_001_math_001",
   "image_base64": "[base64_string]",
   "validation_result": {
@@ -149,7 +150,8 @@ Chuyển ảnh bài Toán thành text structured, hỗ trợ cả chữ in và c
     }
   }
 }
-5. Output
+'''
+6. Output
    {
   "text_raw": "Đề bài: Tính diện tích hình vuông cạnh 5cm.\nLời giải: S = a² = 5² = 25.",
   "text_clean": "Đề bài: Tính diện tích hình vuông cạnh 5cm. Lời giải: S = a² = 5² = 25.",
@@ -181,7 +183,7 @@ Chuyển ảnh bài Toán thành text structured, hỗ trợ cả chữ in và c
     }
   ]
 }
-6. Logic
+7. Logic
 Pipeline OCR 3 tầng:
 
 Tiền xử lý:
