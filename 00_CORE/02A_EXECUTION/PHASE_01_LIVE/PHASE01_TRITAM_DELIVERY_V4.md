@@ -47,7 +47,7 @@ Xử lý tất cả ảnh học sinh upload, định dạng JPG/PNG, kích thư�
 
 **4.4 Input**
 
-json
+```json
 
 {
 
@@ -70,10 +70,11 @@ json
 `  `}
 
 }
+```
 
 **4.5 Output**
 
-json
+```json
 
 {
 
@@ -120,6 +121,7 @@ json
 `  `}
 
 }
+```
 
 **4.6 Logic**
 
@@ -1672,4 +1674,5 @@ json
 **END OF DOCUMENT**
 
 \*Phiên bản 4.0 - Đã hoàn thiện toàn bộ 7 TaskLoader với chất lượng vượt bậc, sẵn sàng cho triển khai thực tế.\* 🚀
+
 
