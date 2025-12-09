@@ -18,8 +18,7 @@ Là "cửa bảo vệ" đầu tiên của pipeline, phát hiện và loại bỏ
 Áp dụng cho mọi ảnh học sinh upload, xử lý ảnh từ mobile/webcam, định dạng JPG/PNG, kích thước từ 640x480 đến 4000x3000.
 
 4. Input
-json
-{
+   {
   "image_id": "hs_001_math_001",
   "image_base64": "[base64_string]",
   "expected_subject": "toan",
@@ -30,8 +29,7 @@ json
   }
 }
 5. Output
-json
-{
+   {
   "is_valid": true,
   "reasons": [
     "image_clear",
@@ -82,14 +80,13 @@ Xử lý edge cases:
 Ảnh chụp 2 trang: crop trang đầu
 
 7. Workflow
-text
 1. Nhận image_base64 → decode
 2. Tiền xử lý: grayscale, resize 1024px
 3. Chạy 10 detectors song song
 4. Tổng hợp kết quả
 5. Ra quyết định: REUPLOAD/CONTINUE/FORWARD
 6. Trả JSON với suggested_action
-8. KPI
+   8. KPI
 Phát hiện ảnh mờ: ≥ 90%
 
 Phát hiện ảnh xoay: ≥ 95%
@@ -141,8 +138,7 @@ Chuyển ảnh bài Toán thành text structured, hỗ trợ cả chữ in và c
 Ảnh Toán cấp 2–3, chữ viết tay học sinh Việt Nam, công thức toán cơ bản (phân số, mũ, căn, ký hiệu Hy Lạp).
 
 4. Input
-json
-{
+   {
   "image_id": "hs_001_math_001",
   "image_base64": "[base64_string]",
   "validation_result": {
@@ -154,8 +150,7 @@ json
   }
 }
 5. Output
-json
-{
+   {
   "text_raw": "Đề bài: Tính diện tích hình vuông cạnh 5cm.\nLời giải: S = a² = 5² = 25.",
   "text_clean": "Đề bài: Tính diện tích hình vuông cạnh 5cm. Lời giải: S = a² = 5² = 25.",
   "lines": [
@@ -214,8 +209,7 @@ Chuẩn hóa ký tự toán (² → ^2)
 Merge broken words
 
 7. Workflow
-text
-Input (ảnh đã validate)
+   Input (ảnh đã validate)
      ↓
 Tiền xử lý (deskew, denoise, binarization)
      ↓
