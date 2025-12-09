@@ -47,81 +47,43 @@ Xử lý tất cả ảnh học sinh upload, định dạng JPG/PNG, kích thư�
 
 **4.4 Input**
 
-```json
-
 {
-
-`  `"image\_id": "hs\_001\_math\_001",
-
-`  `"image\_base64": "[base64\_string]",
-
-`  `"expected\_subject": "toan",
-
-`  `"metadata": {
-
-`    `"student\_id": "HS001",
-
-`    `"upload\_time": "2025-12-09T10:30:00Z",
-
-`    `"source": "mobile\_app",
-
-`    `"device\_type": "android/ios"
-
-`  `}
-
+  "image_id": "hs_001_math_001",
+  "image_base64": "[base64_string]",
+  "expected_subject": "toan",
+  "metadata": {
+    "student_id": "HS001",
+    "upload_time": "2025-12-09T10:30:00Z",
+    "source": "mobile_app",
+    "device_type": "android/ios"
+  }
 }
-```
 
 **4.5 Output**
 
-```json
-
 {
-
-`  `"validation\_result": {
-
-`    `"is\_valid": true,
-
-`    `"reasons": ["image\_clear", "subject\_correct", "has\_solution", "proper\_size"],
-
-`    `"flags": {
-
-`      `"blur\_score": 0.85,
-
-`      `"rotation\_angle": 0.5,
-
-`      `"is\_wrong\_subject": false,
-
-`      `"is\_wrong\_image\_type": false,
-
-`      `"has\_solution": true,
-
-`      `"contrast\_score": 0.78,
-
-`      `"text\_density": 0.32
-
-`    `},
-
-`    `"suggested\_action": "CONTINUE",
-
-`    `"confidence": 0.92,
-
-`    `"next\_task": "TaskLoader\_01",
-
-`    `"preprocessing\_required": {
-
-`      `"rotation": false,
-
-`      `"contrast\_adjustment": false,
-
-`      `"deskew": false
-
-`    `}
-
-`  `}
-
+  "validation_result": {
+    "is_valid": true,
+    "reasons": ["image_clear", "subject_correct", "has_solution", "proper_size"],
+    "flags": {
+      "blur_score": 0.85,
+      "rotation_angle": 0.5,
+      "is_wrong_subject": false,
+      "is_wrong_image_type": false,
+      "has_solution": true,
+      "contrast_score": 0.78,
+      "text_density": 0.32
+    },
+    "suggested_action": "CONTINUE",
+    "confidence": 0.92,
+    "next_task": "TaskLoader_01",
+    "preprocessing_required": {
+      "rotation": false,
+      "contrast_adjustment": false,
+      "deskew": false
+    }
+  }
 }
-```
 
 **4.6 Logic**
 
@@ -1674,6 +1636,7 @@ json
 **END OF DOCUMENT**
 
 \*Phiên bản 4.0 - Đã hoàn thiện toàn bộ 7 TaskLoader với chất lượng vượt bậc, sẵn sàng cho triển khai thực tế.\* 🚀
+
 
 
 
