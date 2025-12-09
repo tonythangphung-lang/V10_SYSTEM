@@ -79,7 +79,7 @@ Nếu V10 **không có lớp gác cổng**, mọi pipeline phía sau (OCR, LineS
 }
 
 ------
-md
+markdown
 **## 5. CƠ CHẾ XỬ LÝ (LOGIC)**
 5.1. Phát hiện “không phải bài làm Toán” (E00-01)
 
