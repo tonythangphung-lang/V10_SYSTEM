@@ -218,6 +218,7 @@ Character accuracy	≥ 85%
 Word accuracy	≥ 80%
 Formula recognition	≥ 75%
 Processing time	≤ 3s
+
 5.9 Responsible
 Vai trò	Nhiệm vụ
 OCR Engine	Tích hợp và tối ưu Tesseract
