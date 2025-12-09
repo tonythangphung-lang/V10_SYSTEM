@@ -46,7 +46,7 @@ Xác thực tính hợp lệ của ảnh đầu vào, ngăn chặn ảnh lỗi l
 Xử lý tất cả ảnh học sinh upload, định dạng JPG/PNG, kích thước 640x480 đến 4000x3000, độ phân giải tối thiểu 150 DPI.
 
 **4.4 Input**
-
+```json
 {
   "image_id": "hs_001_math_001",
   "image_base64": "[base64_string]",
@@ -58,9 +58,9 @@ Xử lý tất cả ảnh học sinh upload, định dạng JPG/PNG, kích thư�
     "device_type": "android/ios"
   }
 }
-
+```
 **4.5 Output**
-
+```json
 {
   "validation_result": {
     "is_valid": true,
@@ -84,7 +84,7 @@ Xử lý tất cả ảnh học sinh upload, định dạng JPG/PNG, kích thư�
     }
   }
 }
-
+```
 **4.6 Logic**
 
 **4.6.1 File Structure Validation**
@@ -1636,6 +1636,7 @@ json
 **END OF DOCUMENT**
 
 \*Phiên bản 4.0 - Đã hoàn thiện toàn bộ 7 TaskLoader với chất lượng vượt bậc, sẵn sàng cho triển khai thực tế.\* 🚀
+
 
 
 
