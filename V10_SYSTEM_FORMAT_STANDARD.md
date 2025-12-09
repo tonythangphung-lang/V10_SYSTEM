@@ -36,9 +36,8 @@ Một file chuẩn V10 bao gồm thứ tự sau:
   "snake_case": true
 }
 
-*(Con đã đóng block này đúng chuẩn để không nuốt markdown phía sau)*
 
-```md
+```
 ### 3.2 Quy tắc
 - JSON luôn đặt trong code block.  
 - KHÔNG lẫn markdown vào JSON.  
