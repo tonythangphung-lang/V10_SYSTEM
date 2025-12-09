@@ -43,9 +43,8 @@ Ví dụ chuẩn:
 ```
 5. Output
    
-```json
 Ví dụ chuẩn:
-
+```json
 {
   "valid": true,
   "reasons": [],
