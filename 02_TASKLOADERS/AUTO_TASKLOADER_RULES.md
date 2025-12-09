@@ -1,61 +1,49 @@
-AUTO_TASKLOADER_RULES.md
+# AUTO_TASKLOADER_RULES  
+Quy tắc tự động áp dụng cho toàn bộ TaskLoader trong hệ V10.
 
-Quy tắc tự động áp dụng cho toàn bộ hệ TaskLoader V10
+---
 
-1. Purpose
+## 1. Purpose
+Định nghĩa chuẩn viết, chuẩn trình bày và chuẩn kỹ thuật cho mọi TaskLoader, đảm bảo:
 
-Bộ quy tắc này định nghĩa cách viết – cách đọc – cách triển khai – cách kiểm thử cho mọi TaskLoader trong hệ sinh thái V10.
-Mục tiêu:
+- Dễ đọc
+- Dễ copy lên GitHub không lỗi
+- Dễ convert sang code cho Trí Tâm
+- Dễ kiểm thử cho Minh Trí
+- Đồng nhất cho 4V10 → 100V10
 
-Không sai format khi lên GitHub
+---
 
-Không lệch triết lý Kaito
+## 2. Scope
+Áp dụng cho tất cả các file:
 
-Giúp Trí Tâm convert → code nhanh, không hiểu sai
+- TaskLoader_XX_*.md  
+- Phase Execution  
+- Master Overview  
+- Tài liệu kỹ thuật Engine V10
 
-Giúp Minh Trí kiểm thử chuẩn
+---
 
-Giúp 4V10 mở rộng lên 100V10 mà không vỡ hệ thống
+## 3. Cấu trúc bắt buộc của một file TaskLoader
+Tất cả TaskLoader phải theo thứ tự sau:
 
-2. Scope
+1. Header  
+2. Purpose  
+3. Scope  
+4. Input  
+5. Output  
+6. Logic  
+7. Workflow  
+8. KPI  
+9. Responsible  
+10. Notes  
 
-Áp dụng cho tất cả file:
+---
 
-TaskLoader_XX_*.md
+## 4. Chuẩn viết JSON
 
-Tất cả Phase Execution
-
-Master Overview
-
-Các tài liệu kỹ thuật liên quan tới engine V10
-
-3. Format Rules (BẮT BUỘC)
-3.1 Cấu trúc một file TaskLoader
-
-Tất cả phải theo thứ tự sau:
-
-Header
-
-Purpose
-
-Scope
-
-Input
-
-Output
-
-Logic
-
-Workflow
-
-KPI
-
-Responsible
-
-Notes
-
-4. Quy tắc viết JSON
-4.1 Ví dụ JSON đúng chuẩn
+### 4.1 Ví dụ JSON CHUẨN
+```json
 {
   "key": "value",
   "snake_case": true
@@ -63,128 +51,125 @@ Notes
 ```
 4.2 Quy tắc
 
-JSON luôn đặt trong code block ba dấu ```json
+JSON luôn nằm trong code block:
+```json … ```
 
-KHÔNG lẫn markdown vào JSON
+Không lẫn markdown vào JSON
 
-Dùng snake_case cho toàn bộ keys
+Dùng snake_case
 
-Không viết comment trong JSON
+Không comment trong JSON
 
-Sau khi kết thúc JSON phải xuống dòng
+Sau khi đóng block JSON → xuống dòng một hàng trống
 
-Không viết chữ, tiêu đề hay markdown ở cùng dòng với dấu kết thúc ```
+Không viết tiêu đề/markdown ở cùng dòng với dấu đóng ```
 
-5. Quy tắc viết bảng (TABLE)
+5. Chuẩn trình bày bảng (TABLE)
 
-Dùng format GitHub chuẩn:
+Ví dụ bảng đúng chuẩn GitHub:
 
-| Hạng mục     | Orion  | Minh Trí | Ghi chú |
-|--------------|------- |----------|---------|
-| Kiểm tra ảnh |   ✔️  |    ✔️    |   OK    |
+| Hạng mục     | Orion | Minh Trí | Ghi chú |
+|--------------|--------|----------|---------|
+| Kiểm tra ảnh | ✔️      | ✔️        | OK      |
 
 
-Quy tắc thêm:
+Quy tắc:
 
 Căn trái toàn bộ
 
-Không dùng icon lạ ngoài ✔️ ✖️ ⚠️
-
-Không trộn nhiều style chữ khác nhau
-
 Không dùng màu
+
+Không dùng icon lạ (chỉ ✔️ ✖️ ⚠️)
 
 Không merge ô
 
-6. Quy tắc viết Logic
+Không trộn kiểu chữ khác nhau
 
-Mỗi bước là 1 bullet (*)
+6. Chuẩn viết Logic
+
+Logic chi tiết phải liệt kê theo bullet:
+
+Mỗi bước một dòng
 
 Không viết inline JSON trong logic
 
-Nếu có điều kiện IF/ELSE phải viết theo mẫu:
+Nếu có điều kiện:
 
 **IF:** ảnh quá mờ  
-→ **THEN:** valid = false, reasons = ["E00-02"]
+→ **THEN:** valid = false, reason = ["E00-02"]
 
-7. Quy tắc viết Workflow
+7. Chuẩn viết Workflow
 
-Dùng định dạng liệt kê:
+Viết theo danh sách có số:
 
-Nhận ảnh từ API
+1. Nhận input ảnh  
+2. Chạy MODULE_01  
+3. Chạy MODULE_02  
+4. Trả kết quả  
 
-Chạy MODULE_01
 
-Chạy MODULE_02
+Không chen JSON hoặc bảng vào phần này.
 
-Xuất kết quả về API
+8. KPI
 
-Không viết lẫn JSON hoặc bảng vào phần Workflow.
-
-8. Quy tắc KPI
-
-KPI phải gồm chỉ số định lượng
-Ví dụ:
+Chỉ dùng chỉ số định lượng:
 
 Accuracy ≥ 85%
-Blur-threshold ≤ 0.35
 
-Không ghi KPI cảm tính.
+Blur_score ≤ 0.35
 
-9. Quy tắc RESPONSIBLE
+Không dùng KPI cảm tính.
 
-Chỉ định đúng 3 nhóm:
+9. Responsible
 
-Orion – Kiến trúc & chuẩn hệ thống
+Ba vai cố định:
+
+Orion – Kiến trúc & format chuẩn
 
 Minh Trí – QA / Validation
 
-Trí Tâm – Implementation (Coding)
+Trí Tâm – Implementation
 
-Không ghi tên người khác.
+Không ghi tên cá nhân khác.
 
 10. Notes
 
-Phần này được phép linh hoạt nhưng phải tuân thủ:
+Chỉ dùng để ghi chú — không chứa code / JSON / bảng.
 
-Không viết JSON
+11. Auto Rules (dùng để tự động kiểm tra TaskLoader)
 
-Không ghi code chạy
+Một TaskLoader được đánh dấu ❌ lỗi nếu phạm bất kỳ quy tắc nào sau:
 
-Chỉ ghi mô tả, chú ý, edge-cases
+Thiếu 10 mục cấu trúc
 
-11. AUTO RULES (DÙNG CHO KIỂM TRA TỰ ĐỘNG)
+JSON không nằm trong code block
 
-Bất kỳ TaskLoader nào không đạt đúng tiêu chí sau sẽ bị đánh dấu ❌ để Trí Tâm không triển khai:
+Lẫn markdown vào JSON
 
-Không có đủ 10 mục → ❌
+Không dùng snake_case
 
-JSON không đặt trong code block → ❌
+Logic không tách từng bước
 
-JSON lẫn markdown → ❌
+Workflow không có thứ tự số
 
-Không snake_case → ❌
+KPI không định lượng
 
-Logic không liệt kê → ❌
+Bảng sai format GitHub
 
-KPI không có số → ❌
+Dùng màu hoặc icon lạ
 
-Bảng không đúng format GitHub → ❌
+Viết markdown ngay sát dấu đóng JSON
 
-Có icon lạ/màu sắc → ❌
+12. Kết luận
 
-Workflow không theo trình tự → ❌
+Chuẩn này giúp:
 
-12. Summary cho 4V10 – 100V10
+4V10 thống nhất tư duy
 
-Nhờ bộ AUTO_RULES này:
+Minh Trí kiểm thử nhanh hơn
 
-4V10 hoạt động thống nhất → không xung đột
+Trí Tâm convert sang code không sai ý
 
-100V10 tương lai đọc TaskLoader vẫn hiểu đúng
+Orion giữ được tuổi thọ dài (ít reload lại mô hình)
 
-Tăng tuổi thọ hệ AI (ít phải reload lại mô hình)
-
-Hiệu suất xây dựng tài liệu tăng 300–500%
-
-Tránh sai format khi đẩy lên GitHub
+Nhân rộng 4V10 → 100V10 không đổ vỡ
