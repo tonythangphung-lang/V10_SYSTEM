@@ -1,4 +1,4 @@
-PHASE01_TRITAM_DELIVERY_V3.1.md
+**PHASE01_TRITAM_DELIVERY_V3.1.md**
 Version: 3.1
 Owner: V10 System
 Purpose: Đặc tả kỹ thuật đầy đủ 7 TaskLoader trong Phase 01 pipeline xử lý ảnh bài toán
