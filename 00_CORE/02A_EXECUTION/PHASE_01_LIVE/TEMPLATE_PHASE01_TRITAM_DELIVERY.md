@@ -25,6 +25,7 @@ Kiểm tra ảnh hợp lệ trước khi vào OCR: mờ, xoay, sai môn, không 
     "source": "mobile_app"
   }
 }
+```
 ### Output
 ```json
 {
@@ -42,6 +43,7 @@ Kiểm tra ảnh hợp lệ trước khi vào OCR: mờ, xoay, sai môn, không 
   "confidence": 0.92,
   "next_task": "TaskLoader_01"
 }
+```
 ### Logic
 10 tiêu chí kiểm tra: blur, rotation, subject, image type, solution presence, contrast, size, aspect ratio, file format, text density.
 
@@ -95,6 +97,7 @@ Chữ viết tay học sinh, đề Toán cấp 2–3.
     }
   }
 }
+```
 ### Output
 ```json
 {
@@ -106,6 +109,7 @@ Chữ viết tay học sinh, đề Toán cấp 2–3.
   ],
   "confidence_overall": 0.92
 }
+```
 ### Logic
 OCR 3 tầng: preprocessing, OCR ensemble, postprocessing.
 
