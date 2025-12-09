@@ -59,7 +59,7 @@ Nếu V10 **không có lớp gác cổng**, mọi pipeline phía sau (OCR, LineS
     "expected_template_id": "optional"
   }
 }
-
+--------
 4. OUTPUT
 {
   "image_id": "string",
@@ -76,7 +76,7 @@ Nếu V10 **không có lớp gác cổng**, mọi pipeline phía sau (OCR, LineS
   "human_message_student": "Con gửi nhầm ảnh cho thầy rồi, con chụp lại bài kiểm tra giúp thầy nhé.",
   "human_message_teacher": "Ảnh này không phải bài làm Toán / sai đề / chất lượng quá thấp, hệ thống đề nghị yêu cầu HS chụp lại."
 }
-
+------
 5. CƠ CHẾ XỬ LÝ (LOGIC)
 5.1. Phát hiện “không phải bài làm Toán” (E00-01)
 
