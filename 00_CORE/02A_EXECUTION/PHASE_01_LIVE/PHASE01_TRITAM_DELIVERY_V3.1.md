@@ -56,7 +56,8 @@ Xử lý tất cả ảnh học sinh upload, định dạng JPG/PNG, kích thư�
   }
 }
 ```
-4.5 Output
+**4.5 Output**
+```json
 {
   "is_valid": true,
   "reasons": ["image_clear", "subject_correct", "has_solution"],
@@ -73,7 +74,7 @@ Xử lý tất cả ảnh học sinh upload, định dạng JPG/PNG, kích thư�
   "next_task": "TaskLoader_01"
 }
 ```
-4.6 Logic
+**4.6 Logic**
 Kiểm tra độ mờ: Tính phương sai Laplace, ngưỡng > 100
 
 Kiểm tra xoay: Phát hiện góc nghiêng > 15 độ
@@ -94,7 +95,7 @@ Kiểm tra định dạng: JPG/PNG hợp lệ
 
 Kiểm tra mật độ chữ: Mật độ chữ > 5%
 
-4.7 Workflow
+**4.7 Workflow**
 Nhận input JSON
 
 Giải mã base64 thành ảnh
@@ -109,7 +110,7 @@ Ra quyết định hành động
 
 Trả kết quả JSON
 
-4.8 KPI
+**4.8 KPI**
 Hạng mục	Mục tiêu
 Phát hiện ảnh mờ	≥ 90%
 Phát hiện ảnh xoay	≥ 95%
@@ -124,20 +125,20 @@ System Logic	Tổng hợp và ra quyết định
 4.10 Notes
 Edge cases: ảnh chụp màn hình, ảnh có watermark, ảnh vở ô vuông, ảnh bị che một phần.
 
-5. TASKLOADER_01 — V10_OCR
-5.1 Header
+**5. TASKLOADER_01 — V10_OCR**
+**5.1 Header**
 ID: TaskLoader_01
 
 Tên: V10_OCR
 
 Phiên bản: 3.1
 
-5.2 Purpose
+**5.2 Purpose**
 Chuyển đổi ảnh bài toán thành văn bản có cấu trúc, hỗ trợ cả chữ in và chữ viết tay.
 
-5.3 Scope
+**5.3 Scope**
 Ảnh bài toán cấp 2-3, chữ viết tay học sinh Việt Nam, công thức toán cơ bản.
-5.4 Input
+**5.4 Input**
 ```json
 {
   "image_id": "hs_001_math_001",
@@ -151,7 +152,7 @@ Chuyển đổi ảnh bài toán thành văn bản có cấu trúc, hỗ trợ c
   }
 }
 ```
-5.5 Output
+**5.5 Output**
 ```json
 {
   "text_raw": "Đề bài: Tính diện tích hình vuông cạnh 5cm.\\nLời giải: S = a² = 5² = 25.",
@@ -185,7 +186,7 @@ Chuyển đổi ảnh bài toán thành văn bản có cấu trúc, hỗ trợ c
   ]
 }
 ```
-5.6 Logic
+**5.6 Logic**
 Tiền xử lý ảnh dựa trên validation flags
 
 OCR Ensemble: Tesseract + Handwriting Model
@@ -196,7 +197,7 @@ Post-processing: spell check, chuẩn hóa
 
 Phân tách dòng và vùng
 
-5.7 Workflow
+**5.7 Workflow**
 Nhận ảnh đã validate
 
 Tiền xử lý: deskew, denoise, binarization
@@ -211,7 +212,7 @@ Line segmentation
 
 Xuất JSON
 
-5.8 KPI
+**5.8 KPI**
 Hạng mục	Mục tiêu
 Character accuracy	≥ 85%
 Word accuracy	≥ 80%
@@ -225,22 +226,22 @@ Post-processing	Chuẩn hóa văn bản
 5.10 Notes
 Dataset: 50,000 ảnh chữ viết tay học sinh. Giới hạn: chữ nghiêng >30°, công thức phức tạp.
 
-6. TASKLOADER_02 — V10_CROP
-6.1 Header
+**6. TASKLOADER_02 — V10_CROP**
+**6.1 Header**
 ID: TaskLoader_02
 
 Tên: V10_CROP
 
 Phiên bản: 3.1
 
-6.2 Purpose
+**6.2 Purpose**
 Tách ảnh bài toán thành các vùng chức năng riêng biệt: đề bài, lời giải, hình vẽ.
 
-6.3 Scope
+**6.3 Scope**
 Ảnh chứa nhiều vùng: đề bài, lời giải, hình vẽ, ghi chú.
 
-7. TASKLOADER_03 — V10_LINE_SEGMENTATION
-7.1 Header
+**7. TASKLOADER_03 — V10_LINE_SEGMENTATION**
+**7.1 Header**
 ID: TaskLoader_03
 
 Tên: V10_LINE_SEGMENTATION
