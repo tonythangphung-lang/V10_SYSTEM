@@ -165,129 +165,73 @@ Chuyển đổi ảnh bài toán thành văn bản có cấu trúc với độ c
 
 **5.4 Input**
 
-json
+```json
 
 {
-
-`  `"image\_id": "hs\_001\_math\_001",
-
-`  `"image\_base64": "[base64\_string]",
-
-`  `"validation\_result": {
-
-`    `"is\_valid": true,
-
-`    `"flags": {
-
-`      `"rotation\_angle": 0.5,
-
-`      `"blur\_score": 0.85,
-
-`      `"contrast\_score": 0.78
-
-`    `},
-
-`    `"preprocessing\_required": {
-
-`      `"rotation": false,
-
-`      `"contrast\_adjustment": true
-
-`    `}
-
-`  `}
-
+  "image_id": "hs_001_math_001",
+  "image_base64": "[base64_string]",
+  "validation_result": {
+    "is_valid": true,
+    "flags": {
+      "rotation_angle": 0.5,
+      "blur_score": 0.85,
+      "contrast_score": 0.78
+    },
+    "preprocessing_required": {
+      "rotation": false,
+      "contrast_adjustment": true
+    }
+  }
 }
-
+```
 **5.5 Output**
 
-json
+```json
 
 {
-
-`  `"ocr\_result": {
-
-`    `"text\_raw": "Đề bài: Tính diện tích hình vuông cạnh 5cm.\nLời giải: S = a² = 5² = 25.",
-
-`    `"text\_clean": "Đề bài: Tính diện tích hình vuông cạnh 5cm. Lời giải: S = a² = 5² = 25.",
-
-`    `"lines": [
-
-`      `{
-
-`        `"line\_num": 1,
-
-`        `"text": "Đề bài: Tính diện tích hình vuông cạnh 5cm.",
-
-`        `"confidence": 0.95,
-
-`        `"bbox": [10, 20, 500, 40],
-
-`        `"is\_math": false
-
-`      `},
-
-`      `{
-
-`        `"line\_num": 2,
-
-`        `"text": "Lời giải: S = a² = 5² = 25.",
-
-`        `"confidence": 0.88,
-
-`        `"bbox": [10, 70, 500, 90],
-
-`        `"is\_math": true
-
-`      `}
-
-`    `],
-
-`    `"regions": [
-
-`      `{
-
-`        `"type": "problem\_statement",
-
-`        `"bbox": [10, 20, 500, 60],
-
-`        `"text": "Đề bài: Tính diện tích hình vuông cạnh 5cm.",
-
-`        `"confidence": 0.92
-
-`      `},
-
-`      `{
-
-`        `"type": "solution\_steps",
-
-`        `"bbox": [10, 70, 500, 110],
-
-`        `"text": "Lời giải: S = a² = 5² = 25.",
-
-`        `"confidence": 0.89
-
-`      `}
-
-`    `],
-
-`    `"confidence\_overall": 0.92,
-
-`    `"metrics": {
-
-`      `"character\_accuracy": 0.87,
-
-`      `"word\_accuracy": 0.83,
-
-`      `"formula\_accuracy": 0.79,
-
-`      `"processing\_time\_ms": 1850
-
-`    `}
-
-`  `}
-
+  "ocr_result": {
+    "text_raw": "Đề bài: Tính diện tích hình vuông cạnh 5cm.\nLời giải: S = a² = 5² = 25.",
+    "text_clean": "Đề bài: Tính diện tích hình vuông cạnh 5cm. Lời giải: S = a² = 5² = 25.",
+    "lines": [
+      {
+        "line_num": 1,
+        "text": "Đề bài: Tính diện tích hình vuông cạnh 5cm.",
+        "confidence": 0.95,
+        "bbox": [10, 20, 500, 40],
+        "is_math": false
+      },
+      {
+        "line_num": 2,
+        "text": "Lời giải: S = a² = 5² = 25.",
+        "confidence": 0.88,
+        "bbox": [10, 70, 500, 90],
+        "is_math": true
+      }
+    ],
+    "regions": [
+      {
+        "type": "problem_statement",
+        "bbox": [10, 20, 500, 60],
+        "text": "Đề bài: Tính diện tích hình vuông cạnh 5cm.",
+        "confidence": 0.92
+      },
+      {
+        "type": "solution_steps",
+        "bbox": [10, 70, 500, 110],
+        "text": "Lời giải: S = a² = 5² = 25.",
+        "confidence": 0.89
+      }
+    ],
+    "confidence_overall": 0.92,
+    "metrics": {
+      "character_accuracy": 0.87,
+      "word_accuracy": 0.83,
+      "formula_accuracy": 0.79,
+      "processing_time_ms": 1850
+    }
+  }
 }
+```
 
 **5.6 Logic**
 
@@ -313,7 +257,19 @@ json
 9. Region Classification: Phân loại đề bài/lời giải bằng keyword matching
 
 **5.7 Workflow**
-
+```mermaid
+flowchart TD
+    A[Nhận ảnh đã validate] --> B[Tiền xử lý ảnh]
+    B --> C[Parallel OCR Processing]
+    C --> D[Tesseract OCR]
+    C --> E[Handwriting OCR]
+    D --> F[Kết hợp kết quả]
+    E --> F
+    F --> G[Post-processing]
+    G --> H[Line Segmentation]
+    H --> I[Region Classification]
+    I --> J[Xuất JSON]
+```
 **5.8 KPI**
 
 |Metric|Target|Measurement Method|Status|
@@ -358,141 +314,79 @@ Tách ảnh bài toán thành các vùng chức năng riêng biệt: đề bài,
 
 **6.4 Input**
 
-json
+```json
 
 {
-
-`  `"image\_id": "hs\_001\_math\_001",
-
-`  `"image\_base64": "[base64\_string]",
-
-`  `"ocr\_result": {
-
-`    `"lines": [
-
-`      `{
-
-`        `"line\_num": 1,
-
-`        `"text": "Đề bài: Tính diện tích hình vuông...",
-
-`        `"bbox": [10, 20, 500, 40],
-
-`        `"is\_math": false
-
-`      `},
-
-`      `{
-
-`        `"line\_num": 2,
-
-`        `"text": "Lời giải: S = a² = 5² = 25.",
-
-`        `"bbox": [10, 70, 500, 90],
-
-`        `"is\_math": true
-
-`      `}
-
-`    `],
-
-`    `"regions": [],
-
-`    `"confidence\_overall": 0.92
-
-`  `}
-
+  "image_id": "hs_001_math_001",
+  "image_base64": "[base64_string]",
+  "ocr_result": {
+    "lines": [
+      {
+        "line_num": 1,
+        "text": "Đề bài: Tính diện tích hình vuông...",
+        "bbox": [10, 20, 500, 40],
+        "is_math": false
+      },
+      {
+        "line_num": 2,
+        "text": "Lời giải: S = a² = 5² = 25.",
+        "bbox": [10, 70, 500, 90],
+        "is_math": true
+      }
+    ],
+    "regions": [],
+    "confidence_overall": 0.92
+  }
 }
-
+```
 **6.5 Output**
 
-json
+```json
 
 {
-
-`  `"crop\_result": {
-
-`    `"regions": [
-
-`      `{
-
-`        `"region\_id": "region\_001",
-
-`        `"type": "problem\_statement",
-
-`        `"bbox": [10, 20, 500, 60],
-
-`        `"image\_base64": "[cropped\_base64]",
-
-`        `"text\_content": "Đề bài: Tính diện tích hình vuông cạnh 5cm.",
-
-`        `"confidence": 0.94,
-
-`        `"contains\_diagram": false
-
-`      `},
-
-`      `{
-
-`        `"region\_id": "region\_002",
-
-`        `"type": "solution\_steps",
-
-`        `"bbox": [10, 70, 500, 200],
-
-`        `"image\_base64": "[cropped\_base64]",
-
-`        `"text\_content": "Lời giải: S = a² = 5² = 25.",
-
-`        `"confidence": 0.91,
-
-`        `"contains\_diagram": false
-
-`      `},
-
-`      `{
-
-`        `"region\_id": "region\_003",
-
-`        `"type": "diagram",
-
-`        `"bbox": [550, 20, 750, 220],
-
-`        `"image\_base64": "[cropped\_base64]",
-
-`        `"text\_content": "",
-
-`        `"confidence": 0.87,
-
-`        `"contains\_diagram": true
-
-`      `}
-
-`    `],
-
-`    `"region\_relationships": {
-
-`      `"problem\_to\_solution": "adjacent",
-
-`      `"solution\_to\_diagram": "right\_side",
-
-`      `"reading\_order": ["region\_001", "region\_003", "region\_002"]
-
-`    `},
-
-`    `"metrics": {
-
-`      `"region\_detection\_accuracy": 0.89,
-
-`      `"type\_classification\_accuracy": 0.86,
-
-`      `"processing\_time\_ms": 420
-
-`    `}
-
-`  `}
-
+  "crop_result": {
+    "regions": [
+      {
+        "region_id": "region_001",
+        "type": "problem_statement",
+        "bbox": [10, 20, 500, 60],
+        "image_base64": "[cropped_base64]",
+        "text_content": "Đề bài: Tính diện tích hình vuông cạnh 5cm.",
+        "confidence": 0.94,
+        "contains_diagram": false
+      },
+      {
+        "region_id": "region_002",
+        "type": "solution_steps",
+        "bbox": [10, 70, 500, 200],
+        "image_base64": "[cropped_base64]",
+        "text_content": "Lời giải: S = a² = 5² = 25.",
+        "confidence": 0.91,
+        "contains_diagram": false
+      },
+      {
+        "region_id": "region_003",
+        "type": "diagram",
+        "bbox": [550, 20, 750, 220],
+        "image_base64": "[cropped_base64]",
+        "text_content": "",
+        "confidence": 0.87,
+        "contains_diagram": true
+      }
+    ],
+    "region_relationships": {
+      "problem_to_solution": "adjacent",
+      "solution_to_diagram": "right_side",
+      "reading_order": ["region_001", "region_003", "region_002"]
+    },
+    "metrics": {
+      "region_detection_accuracy": 0.89,
+      "type_classification_accuracy": 0.86,
+      "processing_time_ms": 420
+    }
+  }
 }
+```
 
 **6.6 Logic**
 
@@ -518,7 +412,16 @@ json
 9. Confidence Scoring: Độ tin cậy của detection
 
 **6.7 Workflow**
-
+```mermaid
+flowchart TD
+    A[Nhận OCR result] --> B[Text Line Clustering]
+    B --> C[Region Bounding Box Calculation]
+    C --> D[Region Classification]
+    D --> E[Diagram Detection]
+    E --> F[Relationship Analysis]
+    F --> G[Crop Images]
+    G --> H[Xuất kết quả JSON]
+```
 **6.8 KPI**
 
 |Metric|Target|Measurement Method|Status|
@@ -562,115 +465,66 @@ Phân tách vùng lời giải thành từng dòng độc lập để phân tíc
 
 **7.4 Input**
 
-json
+```json
 
 {
-
-`  `"image\_id": "hs\_001\_math\_001",
-
-`  `"region\_id": "region\_002",
-
-`  `"image\_base64": "[cropped\_base64]",
-
-`  `"region\_type": "solution\_steps",
-
-`  `"metadata": {
-
-`    `"original\_bbox": [10, 70, 500, 200],
-
-`    `"text\_content": "Lời giải: S = a² = 5² = 25.",
-
-`    `"contains\_diagram": false
-
-`  `}
-
+  "image_id": "hs_001_math_001",
+  "region_id": "region_002",
+  "image_base64": "[cropped_base64]",
+  "region_type": "solution_steps",
+  "metadata": {
+    "original_bbox": [10, 70, 500, 200],
+    "text_content": "Lời giải: S = a² = 5² = 25.",
+    "contains_diagram": false
+  }
 }
+```
 
 **7.5 Output**
 
-json
-
+```json
 {
-
-`  `"segmentation\_result": {
-
-`    `"region\_id": "region\_002",
-
-`    `"lines": [
-
-`      `{
-
-`        `"line\_id": "line\_001",
-
-`        `"text": "Ta có: S = a²",
-
-`        `"bbox": [10, 20, 300, 40],
-
-`        `"line\_number": 1,
-
-`        `"is\_math\_expression": true,
-
-`        `"confidence": 0.94
-
-`      `},
-
-`      `{
-
-`        `"line\_id": "line\_002",
-
-`        `"text": "Thay a = 5 vào: S = 5²",
-
-`        `"bbox": [10, 50, 320, 70],
-
-`        `"line\_number": 2,
-
-`        `"is\_math\_expression": true,
-
-`        `"confidence": 0.92
-
-`      `},
-
-`      `{
-
-`        `"line\_id": "line\_003",
-
-`        `"text": "Vậy S = 25 (cm²)",
-
-`        `"bbox": [10, 80, 280, 100],
-
-`        `"line\_number": 3,
-
-`        `"is\_math\_expression": true,
-
-`        `"confidence": 0.91
-
-`      `}
-
-`    `],
-
-`    `"line\_relationships": {
-
-`      `"logical\_flow": ["line\_001", "line\_002", "line\_003"],
-
-`      `"indentation\_levels": [0, 1, 0],
-
-`      `"line\_spacing": [30, 30]
-
-`    `},
-
-`    `"metrics": {
-
-`      `"line\_detection\_accuracy": 0.93,
-
-`      `"text\_line\_alignment": 0.96,
-
-`      `"processing\_time\_ms": 280
-
-`    `}
-
-`  `}
-
+  "segmentation_result": {
+    "region_id": "region_002",
+    "lines": [
+      {
+        "line_id": "line_001",
+        "text": "Ta có: S = a²",
+        "bbox": [10, 20, 300, 40],
+        "line_number": 1,
+        "is_math_expression": true,
+        "confidence": 0.94
+      },
+      {
+        "line_id": "line_002",
+        "text": "Thay a = 5 vào: S = 5²",
+        "bbox": [10, 50, 320, 70],
+        "line_number": 2,
+        "is_math_expression": true,
+        "confidence": 0.92
+      },
+      {
+        "line_id": "line_003",
+        "text": "Vậy S = 25 (cm²)",
+        "bbox": [10, 80, 280, 100],
+        "line_number": 3,
+        "is_math_expression": true,
+        "confidence": 0.91
+      }
+    ],
+    "line_relationships": {
+      "logical_flow": ["line_001", "line_002", "line_003"],
+      "indentation_levels": [0, 1, 0],
+      "line_spacing": [30, 30]
+    },
+    "metrics": {
+      "line_detection_accuracy": 0.93,
+      "text_line_alignment": 0.96,
+      "processing_time_ms": 280
+    }
+  }
 }
+```
 
 **7.6 Logic**
 
@@ -696,7 +550,16 @@ json
 9. Logical Flow Analysis: Phân tích trình tự dòng
 
 **7.7 Workflow**
-
+```mermaid
+flowchart TD
+    A[Nhận cropped image] --> B[Grayscale Conversion]
+    B --> C[Horizontal Projection]
+    C --> D[Peak & Valley Detection]
+    D --> E[Line Bounding Boxes]
+    E --> F[Text Line Extraction]
+    F --> G[Structural Analysis]
+    G --> H[Xuất kết quả]
+```
 **7.8 KPI**
 
 |Metric|Target|Measurement Method|Status|
@@ -740,133 +603,74 @@ Các dạng công thức toán THCS: phân số, mũ, căn, phương trình, b�
 
 **8.4 Input**
 
-json
-
+```json
 {
-
-`  `"image\_id": "hs\_001\_math\_001",
-
-`  `"line\_id": "line\_001",
-
-`  `"text": "S = a²",
-
-`  `"image\_base64": "[line\_cropped\_base64]",
-
-`  `"metadata": {
-
-`    `"is\_math\_expression": true,
-
-`    `"bbox": [10, 20, 300, 40],
-
-`    `"context": "Tính diện tích hình vuông"
-
-`  `}
-
+  "image_id": "hs_001_math_001",
+  "line_id": "line_001",
+  "text": "S = a²",
+  "image_base64": "[line_cropped_base64]",
+  "metadata": {
+    "is_math_expression": true,
+    "bbox": [10, 20, 300, 40],
+    "context": "Tính diện tích hình vuông"
+  }
 }
+```
 
 **8.5 Output**
 
-json
-
+```json
 {
-
-`  `"formula\_result": {
-
-`    `"line\_id": "line\_001",
-
-`    `"original\_text": "S = a²",
-
-`    `"latex\_formula": "S = a^{2}",
-
-`    `"mathml\_formula": "<math><mi>S</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></math>",
-
-`    `"symbols": [
-
-`      `{
-
-`        `"symbol": "S",
-
-`        `"type": "variable",
-
-`        `"bbox": [10, 22, 25, 38],
-
-`        `"confidence": 0.98
-
-`      `},
-
-`      `{
-
-`        `"symbol": "=",
-
-`        `"type": "operator",
-
-`        `"bbox": [30, 25, 45, 35],
-
-`        `"confidence": 0.99
-
-`      `},
-
-`      `{
-
-`        `"symbol": "a",
-
-`        `"type": "variable",
-
-`        `"bbox": [50, 22, 65, 38],
-
-`        `"confidence": 0.97
-
-`      `},
-
-`      `{
-
-`        `"symbol": "²",
-
-`        `"type": "superscript",
-
-`        `"bbox": [63, 15, 78, 25],
-
-`        `"confidence": 0.96
-
-`      `}
-
-`    `],
-
-`    `"structure": {
-
-`      `"type": "equation",
-
-`      `"left\_side": "S",
-
-`      `"right\_side": "a^{2}",
-
-`      `"operators": ["="]
-
-`    `},
-
-`    `"validation": {
-
-`      `"syntax\_valid": true,
-
-`      `"semantic\_valid": true,
-
-`      `"confidence": 0.95
-
-`    `},
-
-`    `"metrics": {
-
-`      `"symbol\_recognition\_accuracy": 0.96,
-
-`      `"structure\_parsing\_accuracy": 0.93,
-
-`      `"processing\_time\_ms": 120
-
-`    `}
-
-`  `}
-
+  "formula_result": {
+    "line_id": "line_001",
+    "original_text": "S = a²",
+    "latex_formula": "S = a^{2}",
+    "mathml_formula": "<math><mi>S</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></math>",
+    "symbols": [
+      {
+        "symbol": "S",
+        "type": "variable",
+        "bbox": [10, 22, 25, 38],
+        "confidence": 0.98
+      },
+      {
+        "symbol": "=",
+        "type": "operator",
+        "bbox": [30, 25, 45, 35],
+        "confidence": 0.99
+      },
+      {
+        "symbol": "a",
+        "type": "variable",
+        "bbox": [50, 22, 65, 38],
+        "confidence": 0.97
+      },
+      {
+        "symbol": "²",
+        "type": "superscript",
+        "bbox": [63, 15, 78, 25],
+        "confidence": 0.96
+      }
+    ],
+    "structure": {
+      "type": "equation",
+      "left_side": "S",
+      "right_side": "a^{2}",
+      "operators": ["="]
+    },
+    "validation": {
+      "syntax_valid": true,
+      "semantic_valid": true,
+      "confidence": 0.95
+    },
+    "metrics": {
+      "symbol_recognition_accuracy": 0.96,
+      "structure_parsing_accuracy": 0.93,
+      "processing_time_ms": 120
+    }
+  }
 }
+```
 
 **8.6 Logic**
 
@@ -892,7 +696,16 @@ json
 9. Validation: Kiểm tra cú pháp LaTeX
 
 **8.7 Workflow**
-
+```mermaid
+flowchart TD
+    A[Nhận math line] --> B[Symbol Segmentation]
+    B --> C[Symbol Classification]
+    C --> D[Spatial Relationship Analysis]
+    D --> E[Structure Parsing]
+    E --> F[LaTeX Generation]
+    F --> G[Validation]
+    G --> H[Xuất kết quả]
+```
 **8.8 KPI**
 
 |Metric|Target|Measurement Method|Status|
@@ -936,165 +749,90 @@ Bài toán đại số và hình học THCS, logic suy luận trực tiếp, ch�
 
 **9.4 Input**
 
-json
-
+```json
 {
-
-`  `"image\_id": "hs\_001\_math\_001",
-
-`  `"problem\_statement": "Tính diện tích hình vuông cạnh 5cm",
-
-`  `"solution\_steps": [
-
-`    `{
-
-`      `"step\_id": "step\_001",
-
-`      `"text": "Ta có: S = a²",
-
-`      `"latex": "S = a^{2}",
-
-`      `"step\_number": 1
-
-`    `},
-
-`    `{
-
-`      `"step\_id": "step\_002",
-
-`      `"text": "Thay a = 5 vào: S = 5²",
-
-`      `"latex": "S = 5^{2}",
-
-`      `"step\_number": 2
-
-`    `},
-
-`    `{
-
-`      `"step\_id": "step\_003",
-
-`      `"text": "Vậy S = 25 (cm²)",
-
-`      `"latex": "S = 25\\text{ cm}^{2}",
-
-`      `"step\_number": 3
-
-`    `}
-
-`  `],
-
-`  `"expected\_topic": "geometry\_area"
-
+  "image_id": "hs_001_math_001",
+  "problem_statement": "Tính diện tích hình vuông cạnh 5cm",
+  "solution_steps": [
+    {
+      "step_id": "step_001",
+      "text": "Ta có: S = a²",
+      "latex": "S = a^{2}",
+      "step_number": 1
+    },
+    {
+      "step_id": "step_002",
+      "text": "Thay a = 5 vào: S = 5²",
+      "latex": "S = 5^{2}",
+      "step_number": 2
+    },
+    {
+      "step_id": "step_003",
+      "text": "Vậy S = 25 (cm²)",
+      "latex": "S = 25\\text{ cm}^{2}",
+      "step_number": 3
+    }
+  ],
+  "expected_topic": "geometry_area"
 }
+```
 
 **9.5 Output**
 
-json
-
+```json
 {
-
-`  `"reasoning\_result": {
-
-`    `"solution\_analysis": {
-
-`      `"is\_correct": true,
-
-`      `"correctness\_score": 0.96,
-
-`      `"steps\_evaluation": [
-
-`        `{
-
-`          `"step\_id": "step\_001",
-
-`          `"is\_correct": true,
-
-`          `"correctness\_score": 0.98,
-
-`          `"reason": "Công thức đúng: S = a²",
-
-`          `"suggestion": null
-
-`        `},
-
-`        `{
-
-`          `"step\_id": "step\_002",
-
-`          `"is\_correct": true,
-
-`          `"correctness\_score": 0.97,
-
-`          `"reason": "Thay số đúng",
-
-`          `"suggestion": null
-
-`        `},
-
-`        `{
-
-`          `"step\_id": "step\_003",
-
-`          `"is\_correct": true,
-
-`          `"correctness\_score": 0.96,
-
-`          `"reason": "Tính toán đúng kết quả",
-
-`          `"suggestion": "Nên ghi rõ đơn vị: cm²"
-
-`        `}
-
-`      `]
-
-`    `},
-
-`    `"logical\_flow": {
-
-`      `"is\_coherent": true,
-
-`      `"missing\_steps": [],
-
-`      `"redundant\_steps": [],
-
-`      `"flow\_score": 0.95
-
-`    `},
-
-`    `"common\_errors": {
-
-`      `"detected\_errors": [],
-
-`      `"potential\_errors": [],
-
-`      `"error\_categories": []
-
-`    `},
-
-`    `"conceptual\_understanding": {
-
-`      `"understanding\_level": "good",
-
-`      `"key\_concepts": ["diện tích hình vuông", "công thức S = a²"],
-
-`      `"misconceptions": []
-
-`    `},
-
-`    `"metrics": {
-
-`      `"step\_accuracy": 0.97,
-
-`      `"logical\_coherence": 0.95,
-
-`      `"processing\_time\_ms": 450
-
-`    `}
-
-`  `}
-
+  "reasoning_result": {
+    "solution_analysis": {
+      "is_correct": true,
+      "correctness_score": 0.96,
+      "steps_evaluation": [
+        {
+          "step_id": "step_001",
+          "is_correct": true,
+          "correctness_score": 0.98,
+          "reason": "Công thức đúng: S = a²",
+          "suggestion": null
+        },
+        {
+          "step_id": "step_002",
+          "is_correct": true,
+          "correctness_score": 0.97,
+          "reason": "Thay số đúng",
+          "suggestion": null
+        },
+        {
+          "step_id": "step_003",
+          "is_correct": true,
+          "correctness_score": 0.96,
+          "reason": "Tính toán đúng kết quả",
+          "suggestion": "Nên ghi rõ đơn vị: cm²"
+        }
+      ]
+    },
+    "logical_flow": {
+      "is_coherent": true,
+      "missing_steps": [],
+      "redundant_steps": [],
+      "flow_score": 0.95
+    },
+    "common_errors": {
+      "detected_errors": [],
+      "potential_errors": [],
+      "error_categories": []
+    },
+    "conceptual_understanding": {
+      "understanding_level": "good",
+      "key_concepts": ["diện tích hình vuông", "công thức S = a²"],
+      "misconceptions": []
+    },
+    "metrics": {
+      "step_accuracy": 0.97,
+      "logical_coherence": 0.95,
+      "processing_time_ms": 450
+    }
+  }
 }
+```
 
 **9.6 Logic**
 
@@ -1120,7 +858,15 @@ json
 9. Calculation Mistake: Lỗi tính toán
 
 **9.7 Workflow**
-
+```flowchart TD
+    A[Nhận solution steps] --> B[Step Parsing]
+    B --> C[Mathematical Validation]
+    C --> D[Logical Flow Analysis]
+    D --> E[Error Pattern Matching]
+    E --> F[Conceptual Analysis]
+    F --> G[Generate Feedback]
+    G --> H[Xuất kết quả]mermaid
+```
 **9.8 KPI**
 
 |Metric|Target|Measurement Method|Status|
@@ -1164,146 +910,78 @@ Toàn bộ bài toán THCS, từ đơn giản đến phức tạp, đa dạng th
 
 **10.4 Input**
 
-json
-
+```json
 {
-
-`  `"image\_id": "hs\_001\_math\_001",
-
-`  `"student\_info": {
-
-`    `"student\_id": "HS001",
-
-`    `"grade": 8,
-
-`    `"school": "THCS ABC"
-
-`  `},
-
-`  `"problem\_context": {
-
-`    `"topic": "geometry\_area",
-
-`    `"difficulty": "easy",
-
-`    `"expected\_time": "5 phút"
-
-`  `},
-
-`  `"processing\_results": {
-
-`    `"validation": {...},
-
-`    `"ocr": {...},
-
-`    `"crop": {...},
-
-`    `"segmentation": {...},
-
-`    `"formula": {...},
-
-`    `"reasoning": {...}
-
-`  `}
-
+  "image_id": "hs_001_math_001",
+  "student_info": {
+    "student_id": "HS001",
+    "grade": 8,
+    "school": "THCS ABC"
+  },
+  "problem_context": {
+    "topic": "geometry_area",
+    "difficulty": "easy",
+    "expected_time": "5 phút"
+  },
+  "processing_results": {
+    "validation": {...},
+    "ocr": {...},
+    "crop": {...},
+    "segmentation": {...},
+    "formula": {...},
+    "reasoning": {...}
+  }
 }
-
+``` 
 **10.5 Output**
-
-json
-
+```json
 {
-
-`  `"assessment\_result": {
-
-`    `"overall\_score": 9.5,
-
-`    `"score\_breakdown": {
-
-`      `"accuracy": 9.5,
-
-`      `"completeness": 10,
-
-`      `"clarity": 9,
-
-`      `"methodology": 9.5
-
-`    `},
-
-`    `"feedback": {
-
-`      `"strengths": [
-
-`        `"Áp dụng đúng công thức",
-
-`        `"Tính toán chính xác",
-
-`        `"Trình bày rõ ràng"
-
-`      `],
-
-`      `"weaknesses": [
-
-`        `"Thiếu giải thích bước thay số",
-
-`        `"Có thể trình bày đơn vị rõ hơn"
-
-`      `],
-
-`      `"suggestions": [
-
-`        `"Giải thích tại sao dùng công thức S = a²",
-
-`        `"Ghi đơn vị ngay từ đầu: S (cm²) = a²"
-
-`      `]
-
-`    `},
-
-`    `"error\_analysis": {
-
-`      `"error\_count": 0,
-
-`      `"error\_types": [],
-
-`      `"severity": "none"
-
-`    `},
-
-`    `"improvement\_plan": {
-
-`      `"priority\_areas": ["explanation\_skills", "unit\_management"],
-
-`      `"recommended\_exercises": ["EX\_001", "EX\_005", "EX\_012"],
-
-`      `"estimated\_improvement\_time": "2 tuần"
-
-`    `},
-
-`    `"teacher\_report": {
-
-`      `"summary": "Học sinh nắm vững kiến thức cơ bản, cần cải thiện kỹ năng trình bày",
-
-`      `"attention\_points": ["Diễn đạt ý", "Quản lý đơn vị"],
-
-`      `"class\_insights": "80% học sinh mắc lỗi tương tự về đơn vị"
-
-`    `},
-
-`    `"metrics": {
-
-`      `"assessment\_accuracy": 0.94,
-
-`      `"feedback\_relevance": 0.92,
-
-`      `"processing\_time\_ms": 620
-
-`    `}
-
-`  `}
-
+  "assessment_result": {
+    "overall_score": 9.5,
+    "score_breakdown": {
+      "accuracy": 9.5,
+      "completeness": 10,
+      "clarity": 9,
+      "methodology": 9.5
+    },
+    "feedback": {
+      "strengths": [
+        "Áp dụng đúng công thức",
+        "Tính toán chính xác",
+        "Trình bày rõ ràng"
+      ],
+      "weaknesses": [
+        "Thiếu giải thích bước thay số",
+        "Có thể trình bày đơn vị rõ hơn"
+      ],
+      "suggestions": [
+        "Giải thích tại sao dùng công thức S = a²",
+        "Ghi đơn vị ngay từ đầu: S (cm²) = a²"
+      ]
+    },
+    "error_analysis": {
+      "error_count": 0,
+      "error_types": [],
+      "severity": "none"
+    },
+    "improvement_plan": {
+      "priority_areas": ["explanation_skills", "unit_management"],
+      "recommended_exercises": ["EX_001", "EX_005", "EX_012"],
+      "estimated_improvement_time": "2 tuần"
+    },
+    "teacher_report": {
+      "summary": "Học sinh nắm vững kiến thức cơ bản, cần cải thiện kỹ năng trình bày",
+      "attention_points": ["Diễn đạt ý", "Quản lý đơn vị"],
+      "class_insights": "80% học sinh mắc lỗi tương tự về đơn vị"
+    },
+    "metrics": {
+      "assessment_accuracy": 0.94,
+      "feedback_relevance": 0.92,
+      "processing_time_ms": 620
+    }
+  }
 }
-
+```
 **10.6 Logic**
 
 **10.6.1 Scoring Algorithm**
@@ -1328,7 +1006,15 @@ json
 9. Predictive Analytics: Dự đoán điểm yếu cần cải thiện
 
 **10.7 Workflow**
-
+```mermaid
+flowchart TD
+    A[Tổng hợp tất cả results] --> B[Scoring Calculation]
+    B --> C[Feedback Generation]
+    C --> D[Error Pattern Analysis]
+    D --> E[Improvement Planning]
+    E --> F[Report Generation]
+    F --> G[Xuất kết quả]
+```
 **10.8 KPI**
 
 |Metric|Target|Measurement Method|Status|
@@ -1356,7 +1042,41 @@ json
 **11. PHASE 01 PIPELINE INTEGRATION**
 
 **11.1 Complete Workflow**
-
+```mermaid
+flowchart TD
+    A[Ảnh học sinh] --> B[Task 00: Validation]
+    B --> C{Valid?}
+    C -->|Yes| D[Task 01: OCR]
+    C -->|No| E[Reject + Feedback]
+    D --> F[Task 02: Crop]
+    F --> G[Task 03: Line Segmentation]
+    G --> H[Task 04: Formula Engine]
+    H --> I[Task 05: Reasoning]
+    I --> J[Task 06: Assessment]
+    J --> K[Output Phase 02]
+    
+    subgraph "Parallel Processing"
+        F1[Region 1 Processing]
+        F2[Region 2 Processing]
+        F3[Region N Processing]
+    end
+    
+    F --> F1
+    F --> F2
+    F --> F3
+    
+    F1 --> G1[Line Seg 1]
+    F2 --> G2[Line Seg 2]
+    F3 --> G3[Line Seg N]
+    
+    G1 --> H1[Formula 1]
+    G2 --> H2[Formula 2]
+    G3 --> H3[Formula N]
+    
+    H1 --> I
+    H2 --> I
+    H3 --> I
+```
 **11.2 Performance Metrics**
 
 |Pipeline Stage|Target Time|Actual (Test)|SLA|
@@ -1372,59 +1092,36 @@ json
 
 **11.3 Error Handling**
 
-json
-
+```json
 {
-
-`  `"error\_handling\_strategy": {
-
-`    `"validation\_failure": {
-
-`      `"action": "REJECT",
-
-`      `"feedback": "Ảnh không hợp lệ, vui lòng chụp lại",
-
-`      `"retry\_count": 2
-
-`    `},
-
-`    `"ocr\_low\_confidence": {
-
-`      `"action": "FLAG\_FOR\_REVIEW",
-
-`      `"threshold": 0.7,
-
-`      `"fallback": "human\_review\_queue"
-
-`    `},
-
-`    `"pipeline\_timeout": {
-
-`      `"action": "RETRY\_WITH\_BACKOFF",
-
-`      `"max\_retries": 3,
-
-`      `"backoff\_ms": [1000, 2000, 4000]
-
-`    `},
-
-`    `"system\_error": {
-
-`      `"action": "LOG\_AND\_ALERT",
-
-`      `"alert\_channel": "slack\_#alerts",
-
-`      `"escalation\_time": "5m"
-
-`    `}
-
-`  `}
-
+  "error_handling_strategy": {
+    "validation_failure": {
+      "action": "REJECT",
+      "feedback": "Ảnh không hợp lệ, vui lòng chụp lại",
+      "retry_count": 2
+    },
+    "ocr_low_confidence": {
+      "action": "FLAG_FOR_REVIEW",
+      "threshold": 0.7,
+      "fallback": "human_review_queue"
+    },
+    "pipeline_timeout": {
+      "action": "RETRY_WITH_BACKOFF",
+      "max_retries": 3,
+      "backoff_ms": [1000, 2000, 4000]
+    },
+    "system_error": {
+      "action": "LOG_AND_ALERT",
+      "alert_channel": "slack_#alerts",
+      "escalation_time": "5m"
+    }
+  }
 }
+```
 
 **11.4 Deployment Architecture**
 
-yaml
+```yaml
 
 deployment:
 
@@ -1455,7 +1152,7 @@ deployment:
 `    `alerts: [p95\_latency > 6s, error\_rate > 5%]
 
 `    `logs: [structured\_json, 30\_days\_retention]
-
+```
 -----
 **12. QUALITY ASSURANCE CHECKLIST**
 
@@ -1497,123 +1194,74 @@ deployment:
 
 **13.1 Phase 01A (Week 1-2)**
 
-json
+```json
 
 {
-
-`  `"phase\_01a": {
-
-`    `"milestones": [
-
-`      `{
-
-`        `"name": "Task 00 Implementation",
-
-`        `"duration": "3 days",
-
-`        `"dependencies": [],
-
-`        `"deliverables": ["V10\_IMAGE\_VALIDATION.py", "test\_suite.py"]
-
-`      `},
-
-`      `{
-
-`        `"name": "Task 01 Implementation",
-
-`        `"duration": "4 days",
-
-`        `"dependencies": ["Task 00"],
-
-`        `"deliverables": ["V10\_OCR\_ENGINE.py", "handwriting\_model.pth"]
-
-`      `}
-
-`    `]
-
-`  `}
-
+  "phase_01a": {
+    "milestones": [
+      {
+        "name": "Task 00 Implementation",
+        "duration": "3 days",
+        "dependencies": [],
+        "deliverables": ["V10_IMAGE_VALIDATION.py", "test_suite.py"]
+      },
+      {
+        "name": "Task 01 Implementation",
+        "duration": "4 days",
+        "dependencies": ["Task 00"],
+        "deliverables": ["V10_OCR_ENGINE.py", "handwriting_model.pth"]
+      }
+    ]
+  }
 }
+```
 
 **13.2 Phase 01B (Week 3-4)**
 
-json
-
+```json
 {
-
-`  `"phase\_01b": {
-
-`    `"milestones": [
-
-`      `{
-
-`        `"name": "Tasks 02-04 Implementation",
-
-`        `"duration": "5 days",
-
-`        `"dependencies": ["Task 01"],
-
-`        `"deliverables": ["V10\_CROP.py", "V10\_SEGMENTATION.py", "V10\_FORMULA.py"]
-
-`      `},
-
-`      `{
-
-`        `"name": "Tasks 05-06 Implementation",
-
-`        `"duration": "5 days",
-
-`        `"dependencies": ["Tasks 02-04"],
-
-`        `"deliverables": ["V10\_REASONING.py", "V10\_ASSESSMENT.py"]
-
-`      `}
-
-`    `]
-
-`  `}
-
+  "phase_01b": {
+    "milestones": [
+      {
+        "name": "Tasks 02-04 Implementation",
+        "duration": "5 days",
+        "dependencies": ["Task 01"],
+        "deliverables": ["V10_CROP.py", "V10_SEGMENTATION.py", "V10_FORMULA.py"]
+      },
+      {
+        "name": "Tasks 05-06 Implementation",
+        "duration": "5 days",
+        "dependencies": ["Tasks 02-04"],
+        "deliverables": ["V10_REASONING.py", "V10_ASSESSMENT.py"]
+      }
+    ]
+  }
 }
+
+```
 
 **13.3 Phase 01C (Week 5-6)**
 
-json
-
+```json
 {
-
-`  `"phase\_01c": {
-
-`    `"milestones": [
-
-`      `{
-
-`        `"name": "Pipeline Integration",
-
-`        `"duration": "4 days",
-
-`        `"dependencies": ["Phase 01B"],
-
-`        `"deliverables": ["pipeline\_orchestrator.py", "api\_gateway.py"]
-
-`      `},
-
-`      `{
-
-`        `"name": "Testing & Optimization",
-
-`        `"duration": "6 days",
-
-`        `"dependencies": ["Pipeline Integration"],
-
-`        `"deliverables": ["load\_test\_results.md", "optimization\_report.md"]
-
-`      `}
-
-`    `]
-
-`  `}
-
+  "phase_01c": {
+    "milestones": [
+      {
+        "name": "Pipeline Integration",
+        "duration": "4 days",
+        "dependencies": ["Phase 01B"],
+        "deliverables": ["pipeline_orchestrator.py", "api_gateway.py"]
+      },
+      {
+        "name": "Testing & Optimization",
+        "duration": "6 days",
+        "dependencies": ["Pipeline Integration"],
+        "deliverables": ["load_test_results.md", "optimization_report.md"]
+      }
+    ]
+  }
 }
+```
 
 -----
 **14. NOTES & NEXT STEPS**
@@ -1649,6 +1297,7 @@ json
 **END OF DOCUMENT**
 
 \*Phiên bản 4.0 - Đã hoàn thiện toàn bộ 7 TaskLoader với chất lượng vượt bậc, sẵn sàng cho triển khai thực tế.\* 🚀
+
 
 
 
