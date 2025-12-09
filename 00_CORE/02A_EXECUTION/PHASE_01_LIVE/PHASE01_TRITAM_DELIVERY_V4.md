@@ -107,6 +107,7 @@ Xử lý tất cả ảnh học sinh upload, định dạng JPG/PNG, kích thư�
 7. Kích thước văn bản: Chiều cao chữ 8-50 pixel
 
 **4.7 Workflow**
+
 flowchart TD
     A[Nhận input JSON] --> B[Decode base64]
     B --> C[Kiểm tra định dạng file]
@@ -1647,6 +1648,7 @@ json
 **END OF DOCUMENT**
 
 \*Phiên bản 4.0 - Đã hoàn thiện toàn bộ 7 TaskLoader với chất lượng vượt bậc, sẵn sàng cho triển khai thực tế.\* 🚀
+
 
 
 
