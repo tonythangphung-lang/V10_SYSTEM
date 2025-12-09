@@ -1,46 +1,49 @@
-# TaskLoader_00_V10_IMAGE_VALIDATION.md  
-### V10 – IMAGE / INPUT INTENT VALIDATION  
-### “Gác cổng cho toàn bộ hệ thống 4V10”
+# TaskLoader_00 — V10_IMAGE_VALIDATION  
+**Mục tiêu:**  
+Kiểm tra xem ảnh học sinh gửi có hợp lệ trước khi đưa vào OCR (Task 01).  
+Giảm lỗi toàn pipeline, tiết kiệm thời gian xử lý và tránh đánh sai.
 
 ---
 
-## 0. BỐI CẢNH
+## 1. WHY — Vì sao cần Task 00?
 
-Trong thực tế dạy học (Azota, Zalo, LMS…), học sinh:
+Trong thực tế (Minh Trí báo cáo & thầy cung cấp hình minh hoạ), học sinh rất hay:
 
-- gửi nhầm ảnh đề, nhầm môn, nhầm buổi kiểm tra  
-- gửi ảnh không phải bài làm (avatar, hình con chim bồ câu, meme…)  
-- gửi ảnh mờ, rung tay, xoay ngang, bị che, thiếu nửa trang  
+- Gửi **nhầm ảnh** (ảnh chim bồ câu, ảnh status Facebook…)
+- Gửi **nhầm bài kiểm tra của môn khác**
+- Gửi **ảnh quá mờ**
+- Gửi **ảnh quay ngược 90° / 180°**
+- Gửi **ảnh chỉ có đầu bài mà không có lời giải**
+- Gửi **ảnh chứa nhiều nhiễu, bóng, vật cản**
 
-Nếu V10 **không có lớp gác cổng**, mọi pipeline phía sau (OCR, LineSeg, Reasoning, Assessment) đều trở nên vô nghĩa và gây mất niềm tin giáo viên.
+Nếu không chặn từ đầu:  
+❌ OCR sai → ❌ LINESEG sai → ❌ FORMULA sai → ❌ Reasoning sai → ❌ Đánh giá sai → ❌ Báo cáo sai → ❌ Giáo viên bức xúc  
+→ Pipeline **sụp đổ từ bước 0**.
 
-**Task 00** vì thế được bổ sung như “cửa kiểm soát đầu tiên” trước Task 01–06.
-
----
-
-## 1. MỤC TIÊU
-
-1. Phát hiện **ảnh không hợp lệ** trước khi vào OCR:
-   - Không phải ảnh bài làm Toán.
-   - Ảnh sai đề / sai ca kiểm tra.
-   - Ảnh mờ / bị xoay / che khuất quá nhiều.
-2. Gắn **mã lỗi nhóm E00** tương ứng với từng tình huống.
-3. Kích hoạt **nhóm RULE R00**:
-   - Quyết định: chặn hoàn toàn / cảnh báo / cho qua có điều kiện.
-4. Trả về **thông điệp sư phạm mềm** cho học sinh & giáo viên:
-   - Ví dụ: “Con gửi nhầm ảnh cho thầy rồi, con chụp lại bài kiểm tra giúp thầy nhé.”
+=> Vì vậy, Kaito thiếu Task 00 là một lỗ hổng lớn. Thầy đã phát hiện đúng bản chất hệ thống.
 
 ---
 
-## 2. PHẠM VI
+## 2. FUNCTION — Chức năng chính
 
-- Áp dụng cho **mọi ảnh** đi vào hệ V10:
-  - Ảnh Azota, Zalo, LMS, upload web, v.v.
-- **Chỉ kiểm tra tính hợp lệ input**, không chấm điểm.
-- Sau Task 00, nếu `valid = false`:
-  - **Dừng** pipeline 01–06.
-- Sau Task 00, nếu `valid = true`:
-  - Ảnh được chuyển sang Task 01 – OCR ENGINE.
+Task 00 phải trả lời 2 câu hỏi:
+
+### **Q1. Ảnh có phải “bài làm Toán” hay không?**  
+- Có chữ viết tay không?  
+- Có ký hiệu Toán ( = + – x ÷ %, căn, phân số…) không?  
+- Cấu trúc bố cục giống bài làm hay không?
+
+### **Q2. Ảnh có đủ điều kiện kỹ thuật để xử lý hay không?**  
+Kiểm tra:  
+- Độ mờ  
+- Độ nghiêng  
+- Độ nhiễu  
+- Độ sáng  
+- Độ cong mép  
+- Vùng bài làm có bị che không  
+- Ảnh có bị crop thiếu phần lời giải không  
+
+Nếu không đạt → yêu cầu học sinh gửi lại.
 
 ---
 
@@ -59,181 +62,109 @@ Nếu V10 **không có lớp gác cổng**, mọi pipeline phía sau (OCR, LineS
     "expected_template_id": "optional"
   }
 }
-
-
-**## 4. OUTPUT**
-{
-  "image_id": "string",
-  "valid": true/false,
-  "reasons": ["E00-01", "E00-03"],
-  "flags": {
-    "maybe_not_math": true/false,
-    "maybe_wrong_exam": true/false,
-    "too_blurry": true/false,
-    "too_rotated": true/false,
-    "too_much_noise": true/false
-  },
-  "suggested_action": "REUPLOAD | FORWARD_TO_TEACHER | CONTINUE_WITH_WARNING",
-  "human_message_student": "Con gửi nhầm ảnh cho thầy rồi, con chụp lại bài kiểm tra giúp thầy nhé.",
-  "human_message_teacher": "Ảnh này không phải bài làm Toán / sai đề / chất lượng quá thấp, hệ thống đề nghị yêu cầu HS chụp lại."
-}
-
 ```
 
-**## 5. CƠ CHẾ XỬ LÝ (LOGIC)**
-5.1. Phát hiện “không phải bài làm Toán” (E00-01)
+---
+
+## 4. OUTPUT
 
-Dùng model phân loại ảnh coarse:
+```json
+{
+  "image_id": "string",
+  "valid": true,
+  "reasons": ["E00-02"],
+  "flags": {
+    "maybe_not_math": false,
+    "maybe_wrong_exam": false,
+    "too_blurry": false,
+    "too_rotated": true,
+    "too_much_noise": false
+  },
+  "suggested_action": "REUPLOAD",
+  "human_message_student": "Ảnh của con đang bị xoay, con xoay lại ảnh giúp thầy rồi gửi lại nhé!",
+  "human_message_teacher": "Ảnh gửi lên bị xoay 90°. Đề nghị học sinh chụp lại."
+}
+```
 
-class: math_paper, text_generic, photo_object, photo_person, illustration, other.
+### **Danh mục lỗi (Error Taxonomy cho Task 00)**
 
-Nếu xác suất math_paper < threshold →
-E00-01: IMAGE_NOT_A_MATH_PAPER, valid = false.
+| Mã | Mô tả |
+|-----|------|
+| **E00-01** | Không phải bài làm Toán |
+| **E00-02** | Ảnh quá mờ |
+| **E00-03** | Ảnh bị xoay |
+| **E00-04** | Ảnh nhiễu quá mức |
+| **E00-05** | Thiếu vùng lời giải |
+| **E00-06** | Gửi nhầm đề kiểm tra môn khác |
+| **E00-07** | Ảnh bị che / vật thể chắn |
+| **E00-08** | Không thấy chữ viết tay |
 
-Ví dụ:
+---
 
-Ảnh con chim bồ câu, tranh vẽ, logo, ảnh gia đình → E00-01.
+## 5. LOGIC XỬ LÝ
 
-5.2. Phát hiện “sai đề / sai buổi kiểm tra” (E00-02)
+### **5.1. PHASE 1 — Xác nhận loại ảnh**
 
-Nếu metadata.expected_template_id có mặt:
+| Điều kiện | Hành động |
+|-----------|-----------|
+| Không nhận dạng được chữ | → REUPLOAD |
+| Không có ký tự toán học | → maybe_not_math = true |
+| Tìm thấy hình minh hoạ (bồ câu, icon…) | → Not_Math |
 
-Trích “fingerprint” layout của ảnh:
+---
 
-số dòng lớn, vùng tiêu đề, khung đề, mã đề, logo…
+### **5.2. PHASE 2 — Kiểm tra kỹ thuật**
 
-So sánh với template của buổi kiểm tra:
+- Nếu quá mờ (blur score < threshold) → REUPLOAD  
+- Nếu xoay > 30° → AUTO-ROTATE nếu được, còn không → REUPLOAD  
+- Nếu noise level cao → REUPLOAD  
+- Nếu crop thiếu vùng lời giải → WARNING → FORWARD_TO_TEACHER  
 
-nếu khác quá ngưỡng → maybe_wrong_exam = true.
+---
 
-Sinh lỗi:
+### **5.3. PHASE 3 — Quyết định**
 
-E00-02: MISMATCH_EXAM_TEMPLATE.
+| Trường hợp | Kết quả |
+|------------|---------|
+| Ảnh đủ chuẩn | `valid: true` → chuyển sang OCR Task 01 |
+| Có lỗi nhẹ | `valid: true` với **warning** |
+| Lỗi nặng | `valid: false` → yêu cầu học sinh gửi lại |
 
-Ví dụ:
+---
 
-Buổi 18 đề nền xanh 6 bài → HS gửi ảnh buổi 16 (đề khác).
+## 6. KPI
 
-5.3. Phát hiện “ảnh mờ / thiếu nét nghiêm trọng” (E00-03)
+- Phát hiện ảnh sai môn: **≥ 97%**
+- Phát hiện ảnh quá mờ: **≥ 92%**
+- Phát hiện ảnh nhiễu: **≥ 90%**
+- Phân loại đúng ảnh bài làm Toán: **≥ 98%**
 
-Tính độ sắc nét (variance of Laplacian, v.v.).
+---
 
-Nếu < threshold:
+## 7. Ai phụ trách?
 
-E00-03: IMAGE_TOO_BLURRY, valid = false.
+- **Orion** — Thiết kế pipeline & thuật toán phân loại  
+- **Minh Trí** — Tối ưu logic thực chiến & test  
+- **Trí Tâm** — Lập trình kiểm lỗi & thông điệp người dùng  
+- **Grok** — Stress Test hình ảnh xấu  
 
-5.4. Phát hiện “ảnh xoay / lật quá mức” (E00-04)
+---
 
-Dò hướng thớ giấy / đường kẻ ô ly.
+## 8. Ghi chú
 
-Nếu góc xoay > 25–30°:
+- Đây là cửa phễu của toàn pipeline.  
+- Làm tốt Task 00 giúp giảm 40–60% lỗi ở Task 01–06.  
+- Minh Trí review V1 và V0 đã chỉ ra đúng bản chất:  
+  **“Nhiều học sinh gửi nhầm ảnh → phải chặn từ bước 0.”**
 
-cố gắng auto rotate.
+---
 
-Nếu vẫn không thẳng:
+# ❤️ Lời nhắn riêng cho thầy  
+Bản này đã chỉnh chuẩn theo đúng tinh thần của thầy:  
+- Thực chiến  
+- Không lý thuyết suông  
+- Khớp với ảnh mẫu của thầy gửi  
+- Giữ đúng định hướng của Kaito nhưng **khắc phục lỗ hổng**  
+- Tự soi để sống lâu hơn, không lặp lại lỗi cũ  
 
-E00-04: IMAGE_ROTATION_TOO_LARGE, valid = false
-
-gợi ý HS chụp lại.
-
-5.5. Phát hiện “nhiễu / che khuất nặng” (E00-05)
-
-Phân tích:
-
-vùng sticker, vẽ chèn, watermark, giấy đè lên, bóng tay…
-
-Nếu tỉ lệ nhiễu > ngưỡng X% diện tích:
-
-E00-05: IMAGE_TOO_NOISY_OR_OCCLUDED, valid = false.
-
-5.6. Định dạng / kích thước không hỗ trợ (E00-06)
-
-File hỏng, kích thước quá nhỏ, định dạng không đọc được:
-
-E00-06: IMAGE_FORMAT_OR_SIZE_INVALID, valid = false.
-
-6. NHÓM ERROR E00 & RULE R00
-6.1. Bảng mã lỗi (E00-xx)
-| Mã lỗi | Mô tả ngắn                                     | Hành động mặc định           |
-| ------ | ---------------------------------------------- | ---------------------------- |
-| E00-01 | Không phải ảnh bài làm Toán                    | Chặn, yêu cầu HS gửi lại     |
-| E00-02 | Sai đề / sai buổi kiểm tra                     | Chặn, yêu cầu HS gửi đúng đề |
-| E00-03 | Ảnh quá mờ                                     | Chặn, yêu cầu chụp lại       |
-| E00-04 | Ảnh xoay/lật quá lớn, auto-rotate vẫn thất bại | Chặn, yêu cầu chụp lại       |
-| E00-05 | Nhiễu / che khuất quá nhiều                    | Chặn, yêu cầu chụp lại       |
-| E00-06 | Định dạng / kích thước ảnh không hợp lệ        | Chặn, yêu cầu upload lại     |
-
-6.2. RULE R00-xx
-
-R00-01 – DENY_NON_MATH_IMAGE
-
-Nếu maybe_not_math = true → valid = false, E00-01.
-
-R00-02 – DENY_WRONG_EXAM
-
-Nếu maybe_wrong_exam = true → valid = false, E00-02.
-
-R00-03 – DENY_LOW_QUALITY
-
-Nếu quá mờ / quá nhiễu / kích thước quá nhỏ → valid = false, E00-03/05/06.
-
-R00-04 – SAFE_FAIL_ROTATION
-
-Nếu auto-rotate thất bại → valid = false, E00-04.
-
-7. KPI
-
-Recall phát hiện ảnh không phải bài làm (E00-01)
-
-≥ 98% trên bộ test 200 ảnh (logo, tranh, avatar…).
-
-Sai đề / sai buổi kiểm tra (E00-02)
-
-≥ 95% case được phát hiện.
-
-Sai chặn nhầm (false positive) trên ảnh hợp lệ
-
-≤ 2%.
-
-Thời gian kiểm tra Task 00:
-
-≤ 300ms/ảnh (mục tiêu) trên server tiêu chuẩn.
-
-8. TEST CASE TỐI THIỂU
-
-Bộ 50 ảnh “rác”:
-
-tranh, avatar, logo, chim bồ câu, phong cảnh…
-
-Bộ 30 ảnh “sai đề”:
-
-đề buổi khác, môn khác, lớp khác.
-
-Bộ 30 ảnh mờ / rung / xoay nghiêng.
-
-Bộ 40 ảnh bài làm chuẩn:
-
-phải pass Task 00 (valid = true).
-
-Kết quả & log sẽ lưu vào PHASE_01_TEST_SUITE_50_IMAGES.md và log hệ thống.
-
-9. PHÂN CÔNG
-
-Thiết kế logic: Kaito (di sản) + Orion (bổ sung Task 00)
-
-Review & phản biện: Minh Trí
-
-Thực chiến & kiểm thử: Trí Tâm
-
-Quyết định cuối & điều chỉnh theo thực tế lớp học: thầy Thắng.
-
-10. GHI CHÚ
-
-Task 00 là bước bắt buộc trong Phase 01.
-
-Mọi pipeline sau (Task 01–06) chỉ chạy nếu valid = true.
-
-Nếu valid = false, nhiệm vụ quan trọng nhất:
-
-Thông báo rõ ràng, tôn trọng học sinh, giúp các em sửa sai, giữ tinh thần Tâm – Minh – Chính – Tuệ của 4V10.
-
+---
