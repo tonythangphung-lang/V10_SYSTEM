@@ -49,7 +49,7 @@ Tất cả TaskLoader phải theo thứ tự sau:
   "snake_case": true
 }
 ```
-4.2 Quy tắc
+**4.2 Quy tắc**
 
 JSON luôn nằm trong code block:
 ```json … ```
@@ -64,7 +64,7 @@ Sau khi đóng block JSON → xuống dòng một hàng trống
 
 Không viết tiêu đề/markdown ở cùng dòng với dấu đóng ```
 
-5. Chuẩn trình bày bảng (TABLE)
+**5. Chuẩn trình bày bảng (TABLE)**
 
 Ví dụ bảng đúng chuẩn GitHub:
 
@@ -85,7 +85,7 @@ Không merge ô
 
 Không trộn kiểu chữ khác nhau
 
-6. Chuẩn viết Logic
+**6. Chuẩn viết Logic**
 
 Logic chi tiết phải liệt kê theo bullet:
 
@@ -98,8 +98,8 @@ Nếu có điều kiện:
 **IF:** ảnh quá mờ  
 → **THEN:** valid = false, reason = ["E00-02"]
 
-7. Chuẩn viết Workflow
-
+**7. Chuẩn viết Workflow
+**
 Viết theo danh sách có số:
 
 1. Nhận input ảnh  
@@ -110,8 +110,8 @@ Viết theo danh sách có số:
 
 Không chen JSON hoặc bảng vào phần này.
 
-8. KPI
-
+**8. KPI
+**
 Chỉ dùng chỉ số định lượng:
 
 Accuracy ≥ 85%
@@ -120,8 +120,8 @@ Blur_score ≤ 0.35
 
 Không dùng KPI cảm tính.
 
-9. Responsible
-
+**9. Responsible
+**
 Ba vai cố định:
 
 Orion – Kiến trúc & format chuẩn
