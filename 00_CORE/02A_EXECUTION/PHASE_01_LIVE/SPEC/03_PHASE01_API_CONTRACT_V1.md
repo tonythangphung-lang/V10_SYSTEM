@@ -1,5 +1,7 @@
-📄 03_PHASE01_API_CONTRACT_V1_FULL.md
+# 📄 03_PHASE01_API_CONTRACT_V1_FULL.md
+
 FULL CONTENT — Version 2 (Optimized Cost Edition)
+
 Owner: Minh Trí V2 — Hybrid System (GPT + Kaito + Trí Tâm + Grok)
 # 0. Purpose
 
