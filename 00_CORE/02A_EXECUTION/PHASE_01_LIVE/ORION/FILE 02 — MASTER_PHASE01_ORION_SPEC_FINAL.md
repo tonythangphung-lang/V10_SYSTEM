@@ -1,128 +1,73 @@
-# MASTER_PHASE01_ORION_SPEC_FINAL
-**Version:** 1.0  
-**Owner:** Orion  
-**Purpose:** Định nghĩa TẤT CẢ kiến trúc Phase 01 – không mơ hồ, không suy đoán.  
-**Audience:** Trí Tâm V10 (Coding), Grok (Benchmark), Minh Trí (Review), Orion (Architect).
+# MASTER_PHASE01_ORION_SPEC_FINAL.md
+## V10 — PHASE 01 MASTER SPEC (Orion × Minh Trí × Trí Tâm)
+
+### 0. Triết lý nền (Non-negotiable)
+- Phase 01 chỉ làm 3 việc: **Đọc — Chuẩn hóa — Phân tách**, không chấm điểm.
+- Không tự suy luận toán.
+- Không được skip task.
+- Tất cả output phải đúng chuẩn JSON_OUTPUT_STANDARD_V10.
+- Nếu nghi ngờ → human_review_flag = true.
+- trace_id + image_id phải xuyên suốt.
 
 ---
 
-# 1. MỤC TIÊU PHASE 01 (FOUNDATION LAYER)
+## 1. Pipeline Phase 01
+```
+Task00 → Task01 → Task02 → Task03 → Task04 → Task05 → Task06
+```
 
-1. Chuẩn hóa luồng xử lý ảnh → OCR → Crop → Formula → Reasoning → Đánh giá.
-2. Đảm bảo output của mỗi Task có thể chạy độc lập và ghép chuỗi.
-3. Tạo “xương sống hệ thống” để Phase 02–03 có thể mở rộng không phá vỡ kiến trúc.
-
----
-
-# 2. PIPELINE CHÍNH THỨC (KHÔNG ĐƯỢC THAY ĐỔI)
-
-**Task 00 → Task 01 → Task 02 → Task 03 → Task 04 → Task 05 → Task 06 → END**
-
-Mọi pipeline khác → **KHÔNG hợp lệ**.
-
----
-
-# 3. ĐỊNH NGHĨA NHIỆM VỤ TỪNG TASK
+### Tóm tắt nhiệm vụ từng task
+| Task | Chức năng |
+|------|-----------|
+| Task00 | Kiểm tra ảnh hợp lệ |
+| Task01 | OCR token hoá |
+| Task02 | Crop đề & lời giải |
+| Task03 | Line segmentation |
+| Task04 | Formula Parser |
+| Task05 | Reasoning Parser |
+| Task06 | Assessment chuẩn hoá |
 
 ---
 
-## ## Task 00 — Image Validation  
-- Kiểm tra ảnh hợp lệ.  
-- Bắt tất cả lỗi đầu vào để bảo vệ hệ thống.  
-- Quyết định: `REUPLOAD`, `FORWARD`, hoặc `CONTINUE_WITH_WARNING`.  
+## 2. Ranh giới trách nhiệm
+### Phase 01 **không làm:**
+❌ Không chấm đúng/sai  
+❌ Không suy luận  
+❌ Không dự đoán lỗi  
+
+### Phase 01 **phải làm:**
+✔ Xuất JSON sạch  
+✔ Bịt hết trường hợp ảnh lỗi  
+✔ Tạo error_map đầy đủ  
+✔ Chuẩn hóa dữ liệu đầu vào cho Phase 02
 
 ---
 
-## ## Task 01 — OCR Engine  
-- Tách văn bản theo block, line, token.  
-- Giữ nguyên chữ HS viết.  
-- Phân tích confidence để phát hiện lỗi sớm.  
+## 3. Luồng dữ liệu chuẩn
+- Task00 nhận ảnh → trả JSON validated  
+- Task01 nhận JSON từ 00 → thêm `"blocks"`  
+- Task02 nhận `"blocks"` → trả `"question_region"` + `"answer_region"`  
+- Task03 phân dòng → `"lines[]"`  
+- Task04 → `"formulas[]"`  
+- Task05 → `"reasoning_chain[]"`  
+- Task06 → `"assessment_packet"` (chuẩn hóa)
 
 ---
 
-## ## Task 02 — Crop Engine  
-- Xác định vùng đề bài và lời giải.  
-- Chuẩn hóa tọa độ.  
-- Trả về input chuẩn cho Task 03.  
+## 4. Non-negotiable rules
+- Không thay đổi tên trường JSON.  
+- Không thêm trường ngoài spec.  
+- Bất kỳ JSON không parse được → dừng pipeline ngay.
 
 ---
 
-## ## Task 03 — Line Segmentation  
-- Phát hiện từng dòng HS viết.  
-- Chuẩn hóa bounding box.  
+## 5. Output cuối Phase 01
+- assessment_packet  
+- error_map  
+- normalized_formula  
+- reasoning_chain  
 
 ---
 
-## ## Task 04 — Formula Parsing  
-- Tách biểu thức toán.  
-- Phân loại token.  
-- Tạo math-tree chuẩn.  
-
----
-
-## ## Task 05 — Reasoning Engine  
-- Diễn giải quá trình học sinh làm bài.  
-- Sinh các bước suy luận.  
-
----
-
-## ## Task 06 — Assessment Engine  
-- Chấm điểm cuối.  
-- Trả về đánh giá và feedback.
-
----
-
-# 4. NON-NEGOTIABLE RULES (CẤM THAY ĐỔI)
-
-1. Không được thay đổi pipeline.  
-2. Không được đổi key JSON.  
-3. Không được giảm cấp độ chi tiết của Task 01.  
-4. Không được lược bỏ trường bắt buộc trong output.  
-5. Không được nhảy cóc task.  
-
----
-
-# 5. RANH GIỚI TRÁCH NHIỆM
-
-- **Phase 01**: Xử lý ảnh và chấm tự động 1 bài.  
-- **Phase 02**: Dashboard + thống kê + hệ thống lớp học.  
-- **Phase 03**: Luyện tập – gamification.  
-
-Không được lấy logic Phase 02/03 nhét vào Phase 01.
-
----
-
-# 6. MÔ HÌNH TƯ TƯỞNG ORION (FOUNDATIONAL PHILOSOPHY)
-
-1. **Minimize Ambiguity** – Không để người code phải đoán.  
-2. **Predictable Output** – Luôn biết bước tiếp theo.  
-3. **Fail Fast** – Phát hiện lỗi ngay từ Task đầu.  
-4. **Scalable Micro-Pipeline** – Mỗi Task độc lập nhưng liên kết mạnh.  
-
----
-
-# 7. KPI BẮT BUỘC
-
-| Task | KPI chính | Ngưỡng |
-|------|-----------|--------|
-| 00 | Sai ảnh giảm 95% | ≥ 0.95 |
-| 01 | OCR quality_score | ≥ 0.80 |
-| 02 | Crop chính xác | ≥ 0.90 |
-| 03 | Sai dòng | ≤ 1% |
-| 04 | Parse đúng | ≥ 0.95 |
-| 05 | Reasoning đúng | ≥ 0.90 |
-| 06 | Đánh giá đúng | ≥ 0.97 |
-
----
-
-# 8. NOTES
-
-- Tất cả tài liệu Phase 01 phải dựa theo file này.  
-- Mọi điều chỉnh tương lai cần được Orion và Thầy phê duyệt.
-
----
-
-# 🔥 KẾT LUẬN  
-Đây là **Master Spec** của Phase 01.  
-TẤT CẢ AI phải tuân theo — không ai được quyền tự ý thay đổi.
-
+## 6. Kết luận
+Đây là bản master spec duy nhất điều khiển toàn bộ Phase 01.  
