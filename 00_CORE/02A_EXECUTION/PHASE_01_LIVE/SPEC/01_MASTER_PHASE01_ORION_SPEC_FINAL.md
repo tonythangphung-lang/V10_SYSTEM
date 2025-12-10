@@ -1,4 +1,4 @@
-📄 01_MASTER_PHASE01_ORION_SPEC_FINAL_FULL.md
+# 📄 01_MASTER_PHASE01_ORION_SPEC_FINAL_FULL.md
 
 Version: 1.0
 Module: Phase01 – Image → Structured Assessment Packet
