@@ -1,8 +1,11 @@
-📄 08_PHASE01_ERROR_MAP_V1_FULL.md
+# 📄 08_PHASE01_ERROR_MAP_V1_FULL.md
 
 Version: 1.0
+
 Module: Phase01 Error Map
+
 Owner: error_management_team
+
 Status: FINAL
 
 # 1. PURPOSE
@@ -47,7 +50,7 @@ Không chứa placeholder
 # 3. GLOBAL STRUCTURE
 
 Một entry trong Error Map có dạng:
-
+```json
 {
   "error_code": "E03-01",
   "task": "task03_line_segmentation",
@@ -57,13 +60,14 @@ Một entry trong Error Map có dạng:
   "expected_behavior": "Orchestrator retry 1 lần; nếu tiếp tục fail → dừng pipeline.",
   "human_review_flag": true
 }
-
+```
 # 4. ERROR MAP — FULL LIST
 
 Dưới đây là toàn bộ lỗi chuẩn của Phase01.
 
 # 5. TASK00 — IMAGE QUALITY ERRORS
 E00-01 — Image too dark
+```json
 {
   "error_code": "E00-01",
   "task": "task00_image_quality_gate",
@@ -73,8 +77,9 @@ E00-01 — Image too dark
   "expected_behavior": "Fail-fast; không chạy OCR.",
   "human_review_flag": false
 }
-
+```
 E00-02 — Image too skewed
+```json
 {
   "error_code": "E00-02",
   "task": "task00_image_quality_gate",
@@ -84,8 +89,9 @@ E00-02 — Image too skewed
   "expected_behavior": "Reject ảnh; không retry.",
   "human_review_flag": false
 }
-
+```
 E00-03 — Image too blurry
+```json
 {
   "error_code": "E00-03",
   "task": "task00_image_quality_gate",
@@ -95,8 +101,9 @@ E00-03 — Image too blurry
   "expected_behavior": "Fail-fast.",
   "human_review_flag": false
 }
-
+```
 E00-04 — Content too small
+```json
 {
   "error_code": "E00-04",
   "task": "task00_image_quality_gate",
@@ -106,9 +113,10 @@ E00-04 — Content too small
   "expected_behavior": "Fail-fast.",
   "human_review_flag": false
 }
-
+```
 # 6. TASK01 — OCR ERRORS
 E01-01 — OCR empty output
+```json
 {
   "error_code": "E01-01",
   "task": "task01_ocr",
@@ -118,8 +126,9 @@ E01-01 — OCR empty output
   "expected_behavior": "Retry 1 lần; nếu tiếp tục fail → dừng.",
   "human_review_flag": true
 }
-
+```
 E01-02 — OCR timeout
+```json
 {
   "error_code": "E01-02",
   "task": "task01_ocr",
@@ -129,8 +138,9 @@ E01-02 — OCR timeout
   "expected_behavior": "Retry 1 lần; nếu tiếp tục fail → dừng pipeline.",
   "human_review_flag": true
 }
-
+```
 E01-03 — OCR noise too high
+```json
 {
   "error_code": "E01-03",
   "task": "task01_ocr",
@@ -140,9 +150,10 @@ E01-03 — OCR noise too high
   "expected_behavior": "Tiếp tục; downstream xử lý.",
   "human_review_flag": false
 }
-
+```
 # 7. TASK02 — REGION DETECTION ERRORS
 E02-01 — No region detected
+```json
 {
   "error_code": "E02-01",
   "task": "task02_region_detection",
@@ -152,8 +163,9 @@ E02-01 — No region detected
   "expected_behavior": "Dừng pipeline; không retry.",
   "human_review_flag": true
 }
-
+```
 E02-02 — Region misaligned
+```json
 {
   "error_code": "E02-02",
   "task": "task02_region_detection",
@@ -163,9 +175,10 @@ E02-02 — Region misaligned
   "expected_behavior": "Tiếp tục nhưng downstream có thể sai.",
   "human_review_flag": false
 }
-
+```
 # 8. TASK03 — LINE SEGMENTATION ERRORS
 E03-01 — No lines detected
+```json
 {
   "error_code": "E03-01",
   "task": "task03_line_segmentation",
@@ -175,8 +188,9 @@ E03-01 — No lines detected
   "expected_behavior": "Retry 1 lần; nếu fail → dừng.",
   "human_review_flag": true
 }
-
+```
 E03-02 — Line order inconsistent
+```json
 {
   "error_code": "E03-02",
   "task": "task03_line_segmentation",
@@ -186,9 +200,10 @@ E03-02 — Line order inconsistent
   "expected_behavior": "Tiếp tục; warning.",
   "human_review_flag": false
 }
-
+```
 # 9. TASK04 — FORMULA PARSING ERRORS
 E04-01 — Cannot parse formula
+```json
 {
   "error_code": "E04-01",
   "task": "task04_formula_parsing",
@@ -198,8 +213,9 @@ E04-01 — Cannot parse formula
   "expected_behavior": "Retry 1 lần; nếu fail → dừng.",
   "human_review_flag": true
 }
-
+```
 E04-02 — AST invalid
+```json
 {
   "error_code": "E04-02",
   "task": "task04_formula_parsing",
@@ -209,9 +225,10 @@ E04-02 — AST invalid
   "expected_behavior": "Tiếp tục; downstream có thể thiếu dữ liệu.",
   "human_review_flag": false
 }
-
+```
 # 10. TASK05 — REASONING ERRORS
 E05-01 — reasoning chain empty
+```json
 {
   "error_code": "E05-01",
   "task": "task05_reasoning_parsing",
@@ -221,9 +238,10 @@ E05-01 — reasoning chain empty
   "expected_behavior": "Tiếp tục (vì packet vẫn có formula).",
   "human_review_flag": false
 }
-
+```
 # 11. TASK06 — ASSESSMENT PACKET ERRORS
 E06-01 — insufficient packet data
+```json
 {
   "error_code": "E06-01",
   "task": "task06_assessment_packet_builder",
@@ -233,7 +251,7 @@ E06-01 — insufficient packet data
   "expected_behavior": "Dừng pipeline.",
   "human_review_flag": true
 }
-
+```
 # 12. ERROR LOOKUP TABLE (TOP-LEVEL)
 
 Bảng ánh xạ dùng cho UI + Orchestrator:
