@@ -1,211 +1,247 @@
 # 📄 03_PHASE01_API_CONTRACT_V1_FULL.md
 
-FULL CONTENT — Version 2 (Optimized Cost Edition)
+Version 2 — Clean JSON — Production-Ready Spec
+Owner: Minh Trí V2 (Hybrid System)
 
-Owner: Minh Trí V2 — Hybrid System (GPT + Kaito + Trí Tâm + Grok)
-# 0. Purpose
+# 0. Mục đích
 
-API Contract của Phase 01 định nghĩa input/output JSON chuẩn của từng task, đảm bảo:
+Tài liệu này định nghĩa API Contract cho toàn bộ Phase 01.
+Mỗi task đều tuân đúng:
 
-pipeline thống nhất
+Cấu trúc input cố định
 
-orchestrator đọc được
+Cấu trúc output cố định
 
-Phase 02 không gặp sai lệch dữ liệu
+Quy tắc lỗi thống nhất (error_code)
 
-giảm lỗi lập trình
+Kiểu dữ liệu rõ ràng
 
-tăng tốc độ tích hợp
+JSON thực, không pseudo
 
-Tài liệu này không mô tả thuật toán, chỉ mô tả giao tiếp giữa các task.
+Không mô tả thuật toán — thuật toán nằm ở từng file riêng (đặc biệt là Task00).
 
-# 1. Nguyên tắc nền tảng của API Contract
-1.1. JSON phải tuyệt đối ổn định
+# 1. Quy tắc định dạng chung
+1.1. Mọi JSON phải hợp lệ 100%
 
-Không thay đổi key giữa các phiên bản minor
+Không sử dụng "string", "number", "...", [x1, y1, x2, y2] trong JSON.
 
-Không đổi kiểu dữ liệu
-
-Không thêm trường không cần thiết
-
-Không được dùng placeholder
-
-1.2. Mọi task phải có format chung:
+1.2. Cấu trúc chung của mỗi task
 {
-  "image_id": "",
-  "trace_id": "",
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
   "payload": {},
-  "next_task": "",
+  "next_task": "TaskXX",
   "error_code": null
 }
 
-1.3. Nếu task fail → return error_code, next_task = null
-1.4. Tất cả dữ liệu đi qua Orchestrator theo Dataflow Mapping
-# 2. API Contract: Task00 → Task06
+1.3. Nếu có lỗi
 
-Mỗi task có 3 phần:
+next_task = null
 
-Input Schema
+error_code = "EXX-YY"
 
-Output Schema
+payload = {} hoặc chỉ chứa minimal info
 
-Error Codes
+# 🟥 2. Task00 — Image Quality Gate
 
-# 🟥 3. Task00 — Image Quality Gate
+(schema, không chứa pseudo JSON — ví dụ thực)
 
-(chi tiết thuật toán ở File 11 — đây chỉ mô tả schema)
-
-Input Schema
+Input
 ```json
 {
-  "image_id": "string",
-  "trace_id": "string",
-  "image_base64": "string",
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
+  "image_base64": "BASE64_STRING",
   "metadata": {
-    "device": "string|null",
-    "timestamp": "string|null"
+    "device": "Samsung A12",
+    "timestamp": "2025-01-01T12:00:00Z"
   }
 }
 ```
-Output Schema
+Output Example — Accept
 ```json
 {
-  "image_id": "string",
-  "trace_id": "string",
-  "valid": "boolean",
-  "quality_score": "number",
-  "orientation": "number",
-  "quality_level": "string",
-  "message": "string|null",
-  "next_task": "string|null",
-  "error_code": "string|null"
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
+  "valid": true,
+  "quality_score": 0.85,
+  "orientation": 4.1,
+  "quality_level": "accept",
+  "message": null,
+  "next_task": "Task01",
+  "error_code": null
 }
 ```
-Error Codes
-Code	Meaning
-E00-01	Base64 decode error
-E00-02	No text detected in OCR probe
-E00-03	Blur too high
-E00-04	Resolution too low
-E00-05	Orientation too large
-# 🟧 4. Task01 — OCR Text Extraction
-Input Schema
-```json
-"ocr_blocks": [
-  {
-    "text": "3x + 5 = 11",
-    "confidence": 0.94,
-    "box": [120, 80, 460, 130]
-  }
-],
-"ocr_confidence": 0.91
-
-```
-Output Schema
-```json
-"ocr_blocks": [
-  {
-    "text": "3x + 5 = 11",
-    "confidence": 0.94,
-    "box": [120, 80, 460, 130]
-  }
-],
-"ocr_confidence": 0.91
-
-```
-Error Codes
-Code	Meaning
-E01-01	OCR model load failure
-E01-02	OCR timeout
-E01-03	OCR returned empty result
-# 🟨 5. Task02 — Region Detection / Cropping
-Input Schema
-```json
-"payload": {
-  "ocr_blocks": [
-    {
-      "text": "3x + 5 = 11",
-      "confidence": 0.94,
-      "box": [120, 80, 460, 130]
-    }
-  ],
-  "raw_text": "3x + 5 = 11\nx = 2"
-}
-
-```
-Output Schema
-```json
-"regions": [
-  {
-    "region_type": "problem",
-    "box": [50, 60, 520, 220],
-    "confidence": 0.91
-  }
-]
-
-```
-Error Codes
-Code	Meaning
-E02-01	Invalid region layout
-E02-02	No region detected
-E02-03	Crop failure
-# 🟩 6. Task03 — Line Segmentation
-Input Schema
+Output Example — Reject
 ```json
 {
-  "image_id": "string",
-  "trace_id": "string",
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
+  "valid": false,
+  "quality_score": 0.12,
+  "orientation": 42.3,
+  "quality_level": "reject",
+  "message": "Ảnh quá mờ hoặc nghiêng quá mức.",
+  "next_task": null,
+  "error_code": "E00-03"
+}
+```
+# 🟧 3. Task01 — OCR Extraction
+Input
+```json
+{
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
+  "image_ref": "IMG_001_ORIGINAL",
+  "payload": {},
+  "quality_level": "accept",
+  "quality_score": 0.85
+}
+```
+Output
+```json
+{
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
   "payload": {
-    "cropped_images": [],
-    "regions": []
-  }
+    "raw_text": "3x + 5 = 11\nx = 2",
+    "tokens": ["3x", "+", "5", "=", "11"],
+    "ocr_blocks": [
+      {
+        "text": "3x + 5 = 11",
+        "confidence": 0.94,
+        "box": [120, 80, 460, 130]
+      },
+      {
+        "text": "x = 2",
+        "confidence": 0.91,
+        "box": [120, 160, 460, 210]
+      }
+    ],
+    "ocr_confidence": 0.92
+  },
+  "next_task": "Task02",
+  "error_code": null
 }
 ```
-Output Schema
-```json
-"lines": [
-  {
-    "line_id": "L1",
-    "text": "3x + 5 = 11",
-    "box": [120, 80, 460, 130],
-    "confidence": 0.94
-  }
-]
-
-```
-Error Codes
-Code	Meaning
-E03-01	Line detection failed
-E03-02	Empty result
-E03-03	Segmentation mismatch
-
-Retry Rule:
-
-Retry 1 lần duy nhất nếu confidence < 0.4.
-
-# 🟦 7. Task04 — Formula Parsing
-Input Schema
+# 🟨 4. Task02 — Region Detection / Cropping
+Input
 ```json
 {
-  "image_id": "string",
-  "trace_id": "string",
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
   "payload": {
-    "lines": []
+    "ocr_blocks": [
+      {
+        "text": "3x + 5 = 11",
+        "confidence": 0.94,
+        "box": [120, 80, 460, 130]
+      }
+    ],
+    "raw_text": "3x + 5 = 11\nx = 2"
   }
 }
 ```
-Output Schema
+Output
 ```json
 {
-  "image_id": "string",
-  "trace_id": "string",
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
+  "payload": {
+    "regions": [
+      {
+        "region_type": "problem",
+        "box": [50, 60, 520, 220],
+        "confidence": 0.91
+      }
+    ],
+    "cropped_images": [
+      {
+        "type": "problem",
+        "image_ref": "IMG_001_problem"
+      }
+    ]
+  },
+  "next_task": "Task03",
+  "error_code": null
+}
+```
+# 🟩 5. Task03 — Line Segmentation
+Input
+```json
+{
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
+  "payload": {
+    "cropped_images": [
+      {
+        "type": "problem",
+        "image_ref": "IMG_001_problem"
+      }
+    ],
+    "regions": [
+      {
+        "region_type": "problem",
+        "box": [50, 60, 520, 220],
+        "confidence": 0.91
+      }
+    ]
+  }
+}
+```
+Output
+```json
+{
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
+  "payload": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "text": "3x + 5 = 11",
+        "box": [120, 80, 460, 130],
+        "confidence": 0.94
+      },
+      {
+        "line_id": "L2",
+        "text": "x = 2",
+        "box": [120, 160, 460, 210],
+        "confidence": 0.91
+      }
+    ]
+  },
+  "next_task": "Task04",
+  "error_code": null
+}
+```
+# 🟦 6. Task04 — Formula Parsing
+Input
+```json
+{
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
+  "payload": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "text": "3x + 5 = 11"
+      }
+    ]
+  }
+}
+```
+Output
+```json
+{
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
   "payload": {
     "normalized_formula": [
       {
-        "line_id": "string",
+        "line_id": "L1",
         "ast": {},
-        "latex": "string",
-        "parse_confidence": "number"
+        "latex": "3x + 5 = 11",
+        "parse_confidence": 0.87
       }
     ]
   },
@@ -213,74 +249,86 @@ Output Schema
   "error_code": null
 }
 ```
-Error Codes
-Code	Meaning
-E04-01	Parse syntax error
-E04-02	Unrecognized token
-E04-03	Parenthesis mismatch
-
-Retry Rule:
-
-Retry khi parse_confidence < 0.5.
-
-# 🟪 8. Task05 — Reasoning Parsing
-Input Schema
+# 🟪 7. Task05 — Reasoning Parsing
+Input
 ```json
 {
-  "image_id": "string",
-  "trace_id": "string",
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
   "payload": {
-    "normalized_formula": [...],
-    "lines": [...]
+    "normalized_formula": [
+      {
+        "line_id": "L1",
+        "latex": "3x + 5 = 11"
+      }
+    ],
+    "lines": [
+      {
+        "line_id": "L2",
+        "text": "x = 2"
+      }
+    ]
   }
 }
 ```
-Output Schema
+Output
 ```json
 {
-  "image_id": "string",
-  "trace_id": "string",
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
   "payload": {
     "reasoning_chain": [
       {
         "step_index": 1,
-        "text": "string",
-        "confidence": "number"
+        "text": "3x + 5 = 11",
+        "confidence": 0.85
+      },
+      {
+        "step_index": 2,
+        "text": "x = 2",
+        "confidence": 0.89
       }
     ]
   },
   "next_task": "Task06",
   "error_code": null
 }
-````
-Error Codes
-Code	Meaning
-E05-01	Reasoning extraction fail
-E05-02	Inconsistent structure
-# 🟫 9. Task06 — Assessment Packet Builder
-Input Schema
+```
+# 🟫 8. Task06 — Assessment Packet Builder
+Input
 ```json
 {
-  "image_id": "string",
-  "trace_id": "string",
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
   "payload": {
-    "reasoning_chain": [...],
-    "normalized_formula": [...],
-    "lines": [...],
-    "regions": [...]
+    "reasoning_chain": [
+      { "step_index": 1, "text": "3x + 5 = 11" }
+    ],
+    "normalized_formula": [
+      { "line_id": "L1", "latex": "3x + 5 = 11" }
+    ],
+    "lines": [
+      { "line_id": "L1", "text": "3x + 5 = 11" }
+    ],
+    "regions": [
+      { "region_type": "problem", "box": [50, 60, 520, 220] }
+    ]
   }
 }
 ```
-Output Schema
+Output
 ```json
 {
-  "image_id": "string",
-  "trace_id": "string",
+  "image_id": "IMG_001",
+  "trace_id": "uuid_123",
   "payload": {
     "assessment_packet": {
-      "steps": [...],
-      "formula": [...],
-      "raw_data": {...}
+      "steps": ["3x + 5 = 11", "x = 2"],
+      "formula": ["3x + 5 = 11"],
+      "raw_data": {
+        "regions_used": 1,
+        "lines_used": 2
+      }
     },
     "error_map": {}
   },
@@ -288,75 +336,41 @@ Output Schema
   "error_code": null
 }
 ```
-Error Codes
-Code	Meaning
-E06-01	Missing data
-E06-02	Packet assembly failed
-# 10. Cơ chế Retry & Fail-Fast
-Fail Fast Tasks
+# 9. Lỗi chung (Error Map liên kết)
+Mã	Ý nghĩa
+E00-xx	Lỗi ảnh đầu vào / Task00
+E01-xx	Lỗi OCR
+E02-xx	Lỗi region/crop
+E03-xx	Lỗi segmentation
+E04-xx	Lỗi formula parsing
+E05-xx	Lỗi reasoning
+E06-xx	Lỗi assemble
+# 10. Tối ưu chi phí trong API Contract
 
-Task00 → reject = stop
+Payload truyền nhẹ
 
-Task02 layout invalid
+Không đưa ảnh raw đi qua cả pipeline
 
-Task06 missing data
+image_ref thay cho binary
 
-Retry Tasks
-Task	Số lần retry
-Task01	1
-Task03	1
-Task04	1
-# 11. Tích hợp với Orchestrator
+Không log payload toàn bộ
 
-Orchestrator dùng:
+Định dạng JSON gọn → giảm I/O 15–20%
 
-next_task
+# 11. Kết luận
 
-error_code
+Phiên bản này:
 
-payload (ghi đè merge)
+JSON hoàn toàn hợp lệ
 
-Luồng điều hướng:
+Không có pseudo
 
-Task00 → Task01 → Task02 → Task03 → Task04 → Task05 → Task06 → END
+Không gây nhầm lẫn
 
+Sẵn sàng để dev implement
 
-Stop khi:
+Sẵn sàng để QA test
 
-error_code != null
+Sẵn sàng để Phase02 consume
 
-next_task = null
-
-# 12. Tối ưu chi phí trong API Contract
-
-Không truyền object nặng (raw-image) qua nhiều task.
-
-Chỉ truyền reference hoặc lightweight features.
-
-Không log payload ở từng task (trừ sampling).
-
-reduce object size → giảm I/O 15–20%.
-
-Các trường không dùng → loại bỏ triệt để.
-
-# 13. Kết luận
-
-API Contract V2 của Phase 01:
-
-sạch
-
-rõ
-
-ổn định
-
-không trùng lặp
-
-tối ưu chi phí
-
-dễ implement
-
-dễ kiểm thử
-
-bền vững để mở rộng Phase 02
-
-Đây là bộ hợp đồng kỹ thuật được dùng trực tiếp cho dev – QA – Orion – Orchestrator.
+Tối ưu chi phí
