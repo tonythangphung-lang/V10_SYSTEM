@@ -123,7 +123,7 @@ Tăng version khi thay đổi output JSON: v1 → v1.1
 Không được thay đổi cấu trúc cũ; chỉ mở rộng.
 
 # 5. TIMEOUT / RETRY POLICY
-```mermaid
+```yaml
 Task	Timeout	Retry
 00	1.5s	0
 01	3s	1
