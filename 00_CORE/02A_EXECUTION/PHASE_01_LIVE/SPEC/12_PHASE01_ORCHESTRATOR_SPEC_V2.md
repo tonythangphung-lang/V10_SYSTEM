@@ -29,8 +29,8 @@ Thực hiện chiến lược fail_fast và retry để tối ưu chi phí.
 Orchestrator không xử lý ảnh, không làm OCR, không parse công thức.
 Orchestrator chỉ quyết định gọi task nào, khi nào dừng, và trả output cuối cùng cho Phase 02.
 
-### 3. Scope
-3.1 In scope
+## 3. Scope
+### 3.1 In scope
 
 Nhận input Phase 01 từ lớp ingestion.
 
@@ -58,7 +58,7 @@ Xử lý error_code từ từng task.
 
 Phát sinh event cho hệ thống observability.
 
-3.2 Out of scope
+### 3.2 Out of scope
 
 Logic nội bộ bên trong từng task.
 
