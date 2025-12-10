@@ -26,15 +26,15 @@ Một ảnh xấu mà lọt qua → các task sau tốn compute vô ích.
 ## 1. Output chuẩn của Task00
 ```json
 {
-  "image_id": "IMG_XXXX",
-  "trace_id": "uuid_xxxx",
-  "valid": true/false,
-  "quality_score": 0–1,
-  "orientation": angle_degree,
-  "quality_level": "reject" | "warn" | "accept",
-  "message": "...",
-  "next_task": "Task01" or null,
-  "error_code": null or "E00-XX"
+  "image_id": "IMG_0001",
+  "trace_id": "uuid_1234",
+  "valid": true,
+  "quality_score": 0.82,
+  "orientation": 3.5,
+  "quality_level": "warn",
+  "message": "Ảnh hơi mờ, kết quả có thể không tối ưu. Vui lòng chụp rõ hơn.",
+  "next_task": "Task01",
+  "error_code": null
 }
 ```
 Lưu ý:
