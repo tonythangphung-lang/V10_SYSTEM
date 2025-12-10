@@ -156,29 +156,22 @@ Input Schema
   "image_id": "string",
   "trace_id": "string",
   "payload": {
-    "cropped_images": [...],
-    "regions": [...]
+    "cropped_images": [],
+    "regions": []
   }
 }
 ```
 Output Schema
 ```json
-{
-  "image_id": "string",
-  "trace_id": "string",
-  "payload": {
-    "lines": [
-      {
-        "line_id": "string",
-        "text": "string",
-        "box": [x1, y1, x2, y2],
-        "confidence": "number"
-      }
-    ]
-  },
-  "next_task": "Task04",
-  "error_code": null
-}
+"lines": [
+  {
+    "line_id": "L1",
+    "text": "3x + 5 = 11",
+    "box": [120, 80, 460, 130],
+    "confidence": 0.94
+  }
+]
+
 ```
 Error Codes
 Code	Meaning
@@ -197,7 +190,7 @@ Input Schema
   "image_id": "string",
   "trace_id": "string",
   "payload": {
-    "lines": [...]
+    "lines": []
   }
 }
 ```
