@@ -47,7 +47,7 @@ Tất cả 7 task phải tuân theo schema tổng quát này:
   "next_task": "Task02"
 }
 ```
-3. CHUẨN OUTPUT CHO TỪNG TASK
+# 3. CHUẨN OUTPUT CHO TỪNG TASK
 ## Task 00 — Image Validation
 ```json
 {
@@ -100,4 +100,13 @@ Tất cả 7 task phải tuân theo schema tổng quát này:
   "trace_id": "uuid_1234"
 }
 ```
-
+## Task 02 — CROP ENGINE
+```json
+{
+  "question_region": { "x": 41, "y": 80, "width": 705, "height": 210 },
+  "answer_region": { "x": 41, "y": 290, "width": 705, "height": 240 },
+  "confidence": 0.92,
+  "next_task": "Task03",
+  "trace_id": "uuid_1234"
+}
+```
