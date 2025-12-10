@@ -1,13 +1,14 @@
 # PHASE01_ERROR_MAP_V1
 
+### (File cực quan trọng cho tracking lỗi)
 ---
 
-# 1. ERROR CODE FORMAT  
+## 1. ERROR CODE FORMAT  
 ERR_[TASK]_[ID]
 
 ---
 
-# 2. DANH SÁCH LỖI CHUẨN
+## 2. DANH SÁCH LỖI CHUẨN
 
 | Code | Task | Ý nghĩa |
 |------|------|---------|
