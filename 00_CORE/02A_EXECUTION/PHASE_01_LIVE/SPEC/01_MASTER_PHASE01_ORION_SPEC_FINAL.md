@@ -1,710 +1,358 @@
-# 📄 01\_MASTER\_PHASE01\_ORION\_SPEC\_FINAL\_V2.md
+# 📄 01_MASTER_PHASE01_ORION_SPEC_FINAL_V2.md
 
-# FULL CONTENT — Version 2 (Optimized Cost Edition)
+FULL CONTENT — Version 2 (Optimized Cost Edition)
 
-# Owner: Minh Trí V2 — Hybrid System (GPT + Kaito + Trí Tâm + Grok)
+Owner: Minh Trí V2 — Hybrid System (GPT + Kaito + Trí Tâm + Grok)
 
-# \# 0. MỤC TIÊU TỔNG QUAN PHASE 01
+# 0. MỤC TIÊU TỔNG QUAN PHASE 01
 
-# 
+Phase 01 chịu trách nhiệm tiền xử lý ảnh bài làm của học sinh, chuyển ảnh thành cấu trúc JSON sạch để Phase 02 (phân tích đúng/sai) sử dụng.
 
-# Phase 01 chịu trách nhiệm tiền xử lý ảnh bài làm của học sinh, chuyển ảnh thành cấu trúc JSON sạch để Phase 02 (phân tích đúng/sai) sử dụng.
+Nhiệm vụ chính của Phase 01:
 
-# 
+Kiểm tra ảnh đầu vào (Task00 – Quality Gate)
 
-# Nhiệm vụ chính của Phase 01:
+OCR & phân tách dòng chữ
 
-# 
+Xác định layout đề – lời giải
 
-# Kiểm tra ảnh đầu vào (Task00 – Quality Gate)
+Tách dòng – tách công thức
 
-# 
+Chuẩn hóa công thức
 
-# OCR \& phân tách dòng chữ
+Phân tích reasoning draft
 
-# 
+Trả về JSON chuẩn → Phase 02
 
-# Xác định layout đề – lời giải
+Tầm nhìn kiến trúc:
 
-# 
+Bền vững, dễ mở rộng
 
-# Tách dòng – tách công thức
+Chi phí thấp ngay từ giai đoạn thiết kế
 
-# 
+Không phụ thuộc model nặng
 
-# Chuẩn hóa công thức
+Không để lỗi Task01–Task06 phát sinh vì input xấu
 
-# 
+# 1. KIẾN TRÚC CAO CẤP (HIGH-LEVEL ARCHITECTURE)
+Client → Ingestion Layer → Task00 (Quality Gate)
+       → Task01 OCR
+       → Task02 Crop/Region Detection
+       → Task03 Line Segmentation
+       → Task04 Formula Parsing
+       → Task05 Reasoning Parsing
+       → Task06 Assessment Packet Builder
+       → Phase02 Consumer
 
-# Phân tích reasoning draft
+Thành phần quan trọng:
 
-# 
+Orchestrator: điều phối luồng Task00–Task06
 
-# Trả về JSON chuẩn → Phase 02
+Observability Layer: log, event, metrics
 
-# 
+Error Map: quy chuẩn lỗi
 
-# Tầm nhìn kiến trúc:
+Risk Matrix: đánh giá rủi ro pipeline
 
-# 
+Task00: CỬA GÁC chi phí (chiếm 70% tối ưu toàn hệ thống)
 
-# Bền vững, dễ mở rộng
+# 2. TASK PIPELINE (TASK00–TASK06)
+Task00 — Image Quality Gate (tử huyệt chi phí)
 
-# 
+Reject / Warn / Accept
 
-# Chi phí thấp ngay từ giai đoạn thiết kế
+Cơ chế reject giúp giảm 20–40% chi phí
 
-# 
+Ngưỡng chất lượng định nghĩa rõ trong File 11
 
-# Không phụ thuộc model nặng
+Output chuẩn JSON
 
-# 
+Chi tiết thuật toán nằm trong file số 11: PHASE01_TASK00_IMAGE_QUALITY_GATE_V1.md
 
-# Không để lỗi Task01–Task06 phát sinh vì input xấu
+Task01 — OCR (Text Extraction)
 
-# 
+Nhận input từ Task00 → chạy OCR một lần:
 
-# \# 1. KIẾN TRÚC CAO CẤP (HIGH-LEVEL ARCHITECTURE)
+Output:
 
-# Client → Ingestion Layer → Task00 (Quality Gate)
+raw_text
 
-# &nbsp;      → Task01 OCR
+token_list
 
-# &nbsp;      → Task02 Crop/Region Detection
+confidence_score
 
-# &nbsp;      → Task03 Line Segmentation
+ocr_blocks
 
-# &nbsp;      → Task04 Formula Parsing
+Task02 — Region Detection / Cropping
 
-# &nbsp;      → Task05 Reasoning Parsing
+Phân chia ảnh thành đề – lời giải – ghi chú
 
-# &nbsp;      → Task06 Assessment Packet Builder
+Dùng lightweight layout classifier
 
-# &nbsp;      → Phase02 Consumer
+Output:
 
-# 
+region_boxes
 
-# Thành phần quan trọng:
+region_type
 
-# 
+cropping_status
 
-# Orchestrator: điều phối luồng Task00–Task06
+Task03 — Line Segmentation
 
-# 
+Tách từng dòng công thức
 
-# Observability Layer: log, event, metrics
+Chuẩn bị cho parsing
 
-# 
+Output:
 
-# Error Map: quy chuẩn lỗi
+line_boxes
 
-# 
+line_text
 
-# Risk Matrix: đánh giá rủi ro pipeline
+line_confidence
 
-# 
+Task04 — Formula Parsing
 
-# Task00: CỬA GÁC chi phí (chiếm 70% tối ưu toàn hệ thống)
+Chuyển từng dòng thành AST (Abstract Syntax Tree):
 
-# 
+Output:
 
-# \# 2. TASK PIPELINE (TASK00–TASK06)
+normalized_formula[]
 
-# Task00 — Image Quality Gate (tử huyệt chi phí)
+parse_errors[] (nếu có)
 
-# 
+latex_string
 
-# Reject / Warn / Accept
+Retry 1 lần nếu lỗi nhẹ.
 
-# 
+Task05 — Reasoning Parsing
 
-# Cơ chế reject giúp giảm 20–40% chi phí
+Trích xuất chuỗi suy luận
 
-# 
+Chuẩn hóa → token logic
 
-# Ngưỡng chất lượng định nghĩa rõ trong File 11
+Output:
 
-# 
+reasoning_chain[]
 
-# Output chuẩn JSON
+reasoning_step_confidence
 
-# 
+Task06 — Assessment Packet Builder
 
-# Chi tiết thuật toán nằm trong file số 11: PHASE01\_TASK00\_IMAGE\_QUALITY\_GATE\_V1.md
+Gộp tất cả thông tin từ Task01–05
 
-# 
+Chuẩn hóa định dạng JSON
 
-# Task01 — OCR (Text Extraction)
+Trả JSON cho Phase02
 
-# 
+Output:
 
-# Nhận input từ Task00 → chạy OCR một lần:
+assessment_packet{}
 
-# 
+final_error_map{}
 
-# Output:
+next_task = null
 
-# 
+# 3. OUTPUT CUỐI CÙNG CỦA PHASE 01
 
-# raw\_text
+Dạng JSON:
+```json
+{
+  "image_id": "IMG_123",
+  "trace_id": "uuid_456",
+  "payload": {
+    "assessment_packet": {...},
+    "error_map": {...},
+    "normalized_formula": [...],
+    "reasoning_chain": [...]
+  },
+  "next_task": null,
+  "error_code": null,
+  "human_review_flag": false
+}
+```
+# 4. VAI TRÒ ORCHESTRATOR
 
-# 
+Orchestrator điều khiển toàn bộ pipeline, phụ trách:
 
-# token\_list
+gọi đúng 7 task
 
-# 
+merge payload
 
-# confidence\_score
+xử lý retry / fail-fast
 
-# 
+bắn log
 
-# ocr\_blocks
+xử lý error map
 
-# 
+tôn trọng rule reject/warn/accept của Task00
 
-# Task02 — Region Detection / Cropping
+QUAN TRỌNG:
 
-# 
+Nếu Task00 = reject → STOP pipeline
 
-# Phân chia ảnh thành đề – lời giải – ghi chú
+Nếu Task00 = warn → log + continue
 
-# 
+Nếu Task00 = accept → continue
 
-# Dùng lightweight layout classifier
+Chi tiết Orchestrator nằm trong file ORCHESTRATOR_SPEC_V2.md
 
-# 
+# 5. CHUẨN DỮ LIỆU PHASE 01 (JSON STANDARD)
 
-# Output:
+Được định nghĩa trong file số 02.
 
-# 
+Nguyên tắc:
 
-# region\_boxes
+Không được thay đổi key
 
-# 
+Không đổi structure giữa các task
 
-# region\_type
+Không thêm field tùy tiện
 
-# 
+Hệ thống Phase 02 phải đọc đúng 100%
 
-# cropping\_status
+Orchestrator merge theo đúng Dataflow Mapping.
 
-# 
+# 6. ERROR MAP (TỪ FILE 08)
 
-# Task03 — Line Segmentation
+Error của Phase 01 gồm 7 nhóm chính:
 
-# 
+Nhóm	Mã	Miêu tả
+E00	Input Image	lỗi ảnh đầu vào
+E01	OCR	không nhận dạng được
+E02	Crop	vùng crop sai
+E03	Line Segment	tách dòng thất bại
+E04	Formula Parser	lỗi parse công thức
+E05	Reasoning	lỗi suy luận
+E06	Assessment Builder	lỗi assemble
 
-# Tách từng dòng công thức
+Task00 mapping lỗi:
 
-# 
+E00-01: decode error
 
-# Chuẩn bị cho parsing
+E00-02: no text
 
-# 
+E00-03: blur too high
 
-# Output:
+E00-04: resolution too low
 
-# 
+E00-05: angle too large
 
-# line\_boxes
+# 7. RISK MATRIX (TỪ FILE 06)
 
-# 
+Phase 01 có 18 rủi ro, chia thành:
 
-# line\_text
+High Impact → dừng pipeline
 
-# 
+Medium Impact → retry 1
 
-# line\_confidence
+Low Impact → ghi log
 
-# 
+Rủi ro chính ảnh hưởng chi phí:
 
-# Task04 — Formula Parsing
+R02: Ảnh mờ → reject
 
-# 
+R11: OCR timeout → retry 1 lần
 
-# Chuyển từng dòng thành AST (Abstract Syntax Tree):
+R18: segmentation lệch → warn
 
-# 
+# 8. OBSERVABILITY (FILE 05)
+Quy tắc tối ưu chi phí:
 
-# Output:
+Sampling log 30–50%
 
-# 
+Error log 100%
 
-# normalized\_formula\[]
+Task latency log đơn giản hóa (chỉ ms, không lưu input/output_size)
 
-# 
+Emit event:
 
-# parse\_errors\[] (nếu có)
+task00_reject_low_quality
+task00_warn_suboptimal_image
 
-# 
+# 9. TEST KIT (FILE 07)
 
-# latex\_string
+Test Kit chứa:
 
-# 
+6 test case Task00
 
-# Retry 1 lần nếu lỗi nhẹ.
+50 test case kết hợp Task01–Task06
 
-# 
+Daily: 12 ảnh
 
-# Task05 — Reasoning Parsing
+Weekly: full suite
 
-# 
+# 10. DELIVERY CHECKLIST (FILE 09)
 
-# Trích xuất chuỗi suy luận
+Phase 01 được phép bàn giao nếu:
 
-# 
+50/50 test pass
 
-# Chuẩn hóa → token logic
+Task00 reject đúng 95% trường hợp
 
-# 
+Không JSON nào malformed
 
-# Output:
+Risk High có owner & mitigation
 
-# 
+Performance < 1200ms tổng
 
-# reasoning\_chain\[]
+# 11. TÍCH HỢP TASK00 VÀO MASTER SPEC
 
-# 
+Master Spec reference trực tiếp:
 
-# reasoning\_step\_confidence
+“Chi tiết thuật toán và tiêu chuẩn Reject/Warn/Accept được mô tả trong PHASE01_TASK00_IMAGE_QUALITY_GATE_V1.md.”
 
-# 
+Task00 là nền tảng để:
 
-# Task06 — Assessment Packet Builder
+giảm chi phí
 
-# 
+ổn định pipeline
 
-# Gộp tất cả thông tin từ Task01–05
+hạn chế lỗi dây chuyền
 
-# 
+làm nhẹ load cho Orchestrator
 
-# Chuẩn hóa định dạng JSON
+# 12. TƯ DUY TỐI ƯU CHI PHÍ TRONG PHASE 01
+12.1. Cost Driver lớn nhất: Task01–Task06
 
-# 
+→ Giảm số ảnh vào các task này = giảm 20–40% chi phí.
 
-# Trả JSON cho Phase02
+12.2. Task00 reject early = hiệu quả nhất
 
-# 
+→ reject ảnh mờ, nghiêng, sáng tối bất thường, noise nặng.
 
-# Output:
+12.3. Logging sampling
 
-# 
+→ Giảm 15–20% chi phí storage.
 
-# assessment\_packet{}
+12.4. Retry tối ưu
 
-# 
+Chỉ retry Task01 & Task03.
 
-# final\_error\_map{}
+12.5. Test kit chia daily/weekly
 
-# 
+→ Giảm compute CI/CD.
 
-# next\_task = null
+12.6. Non-heavy architecture
 
-# 
+Không dùng model nặng trong Phase01.
 
-# \# 3. OUTPUT CUỐI CÙNG CỦA PHASE 01
+# 13. KẾT LUẬN
 
-# 
+Master Spec V2 là khung kiến trúc hoàn chỉnh của Phase 01:
 
-# Dạng JSON:
+ổn định
 
-# ```json
+nhẹ
 
-# {
+tối ưu chi phí
 
-# &nbsp; "image\_id": "IMG\_123",
+dễ mở rộng
 
-# &nbsp; "trace\_id": "uuid\_456",
+dễ lập trình
 
-# &nbsp; "payload": {
+dễ QA
 
-# &nbsp;   "assessment\_packet": {...},
+dễ chạy thật ở quy mô 200–5000 ảnh/ngày
 
-# &nbsp;   "error\_map": {...},
-
-# &nbsp;   "normalized\_formula": \[...],
-
-# &nbsp;   "reasoning\_chain": \[...]
-
-# &nbsp; },
-
-# &nbsp; "next\_task": null,
-
-# &nbsp; "error\_code": null,
-
-# &nbsp; "human\_review\_flag": false
-
-# }
-
-# ```
-
-# \# 4. VAI TRÒ ORCHESTRATOR
-
-# 
-
-# Orchestrator điều khiển toàn bộ pipeline, phụ trách:
-
-# 
-
-# gọi đúng 7 task
-
-# 
-
-# merge payload
-
-# 
-
-# xử lý retry / fail-fast
-
-# 
-
-# bắn log
-
-# 
-
-# xử lý error map
-
-# 
-
-# tôn trọng rule reject/warn/accept của Task00
-
-# 
-
-# QUAN TRỌNG:
-
-# 
-
-# Nếu Task00 = reject → STOP pipeline
-
-# 
-
-# Nếu Task00 = warn → log + continue
-
-# 
-
-# Nếu Task00 = accept → continue
-
-# 
-
-# Chi tiết Orchestrator nằm trong file ORCHESTRATOR\_SPEC\_V2.md
-
-# 
-
-# \# 5. CHUẨN DỮ LIỆU PHASE 01 (JSON STANDARD)
-
-# 
-
-# Được định nghĩa trong file số 02.
-
-# 
-
-# Nguyên tắc:
-
-# 
-
-# Không được thay đổi key
-
-# 
-
-# Không đổi structure giữa các task
-
-# 
-
-# Không thêm field tùy tiện
-
-# 
-
-# Hệ thống Phase 02 phải đọc đúng 100%
-
-# 
-
-# Orchestrator merge theo đúng Dataflow Mapping.
-
-# 
-
-# \# 6. ERROR MAP (TỪ FILE 08)
-
-# 
-
-# Error của Phase 01 gồm 7 nhóm chính:
-
-# 
-
-# Nhóm	Mã	Miêu tả
-
-# E00	Input Image	lỗi ảnh đầu vào
-
-# E01	OCR	không nhận dạng được
-
-# E02	Crop	vùng crop sai
-
-# E03	Line Segment	tách dòng thất bại
-
-# E04	Formula Parser	lỗi parse công thức
-
-# E05	Reasoning	lỗi suy luận
-
-# E06	Assessment Builder	lỗi assemble
-
-# 
-
-# Task00 mapping lỗi:
-
-# 
-
-# E00-01: decode error
-
-# 
-
-# E00-02: no text
-
-# 
-
-# E00-03: blur too high
-
-# 
-
-# E00-04: resolution too low
-
-# 
-
-# E00-05: angle too large
-
-# 
-
-# \# 7. RISK MATRIX (TỪ FILE 06)
-
-# 
-
-# Phase 01 có 18 rủi ro, chia thành:
-
-# 
-
-# High Impact → dừng pipeline
-
-# 
-
-# Medium Impact → retry 1
-
-# 
-
-# Low Impact → ghi log
-
-# 
-
-# Rủi ro chính ảnh hưởng chi phí:
-
-# 
-
-# R02: Ảnh mờ → reject
-
-# 
-
-# R11: OCR timeout → retry 1 lần
-
-# 
-
-# R18: segmentation lệch → warn
-
-# 
-
-# \# 8. OBSERVABILITY (FILE 05)
-
-# Quy tắc tối ưu chi phí:
-
-# 
-
-# Sampling log 30–50%
-
-# 
-
-# Error log 100%
-
-# 
-
-# Task latency log đơn giản hóa (chỉ ms, không lưu input/output\_size)
-
-# 
-
-# Emit event:
-
-# 
-
-# task00\_reject\_low\_quality
-
-# task00\_warn\_suboptimal\_image
-
-# 
-
-# \# 9. TEST KIT (FILE 07)
-
-# 
-
-# Test Kit chứa:
-
-# 
-
-# 6 test case Task00
-
-# 
-
-# 50 test case kết hợp Task01–Task06
-
-# 
-
-# Daily: 12 ảnh
-
-# 
-
-# Weekly: full suite
-
-# 
-
-# \# 10. DELIVERY CHECKLIST (FILE 09)
-
-# 
-
-# Phase 01 được phép bàn giao nếu:
-
-# 
-
-# 50/50 test pass
-
-# 
-
-# Task00 reject đúng 95% trường hợp
-
-# 
-
-# Không JSON nào malformed
-
-# 
-
-# Risk High có owner \& mitigation
-
-# 
-
-# Performance < 1200ms tổng
-
-# 
-
-# \# 11. TÍCH HỢP TASK00 VÀO MASTER SPEC
-
-# 
-
-# Master Spec reference trực tiếp:
-
-# 
-
-# “Chi tiết thuật toán và tiêu chuẩn Reject/Warn/Accept được mô tả trong PHASE01\_TASK00\_IMAGE\_QUALITY\_GATE\_V1.md.”
-
-# 
-
-# Task00 là nền tảng để:
-
-# 
-
-# giảm chi phí
-
-# 
-
-# ổn định pipeline
-
-# 
-
-# hạn chế lỗi dây chuyền
-
-# 
-
-# làm nhẹ load cho Orchestrator
-
-# 
-
-# \# 12. TƯ DUY TỐI ƯU CHI PHÍ TRONG PHASE 01
-
-# 12.1. Cost Driver lớn nhất: Task01–Task06
-
-# 
-
-# → Giảm số ảnh vào các task này = giảm 20–40% chi phí.
-
-# 
-
-# 12.2. Task00 reject early = hiệu quả nhất
-
-# 
-
-# → reject ảnh mờ, nghiêng, sáng tối bất thường, noise nặng.
-
-# 
-
-# 12.3. Logging sampling
-
-# 
-
-# → Giảm 15–20% chi phí storage.
-
-# 
-
-# 12.4. Retry tối ưu
-
-# 
-
-# Chỉ retry Task01 \& Task03.
-
-# 
-
-# 12.5. Test kit chia daily/weekly
-
-# 
-
-# → Giảm compute CI/CD.
-
-# 
-
-# 12.6. Non-heavy architecture
-
-# 
-
-# Không dùng model nặng trong Phase01.
-
-# 
-
-# \# 13. KẾT LUẬN
-
-# 
-
-# Master Spec V2 là khung kiến trúc hoàn chỉnh của Phase 01:
-
-# 
-
-# ổn định
-
-# 
-
-# nhẹ
-
-# 
-
-# tối ưu chi phí
-
-# 
-
-# dễ mở rộng
-
-# 
-
-# dễ lập trình
-
-# 
-
-# dễ QA
-
-# 
-
-# dễ chạy thật ở quy mô 200–5000 ảnh/ngày
-
-# 
-
-# Task00 đóng vai trò tử huyệt — Orchestrator là não bộ — JSON Standard là xương sống.
-
+Task00 đóng vai trò tử huyệt — Orchestrator là não bộ — JSON Standard là xương sống.
