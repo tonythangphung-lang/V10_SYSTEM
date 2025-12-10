@@ -110,3 +110,67 @@ Tất cả 7 task phải tuân theo schema tổng quát này:
   "trace_id": "uuid_1234"
 }
 ```
+## Task 03 — LINE SEGMENTATION
+```json
+{
+  "lines_detected": [
+    { "line_id": "L1", "bbox": { "x": 40, "y": 120, "width": 690, "height": 36 }},
+    { "line_id": "L2", "bbox": { "x": 40, "y": 170, "width": 690, "height": 34 }}
+  ],
+  "next_task": "Task04",
+  "trace_id": "uuid_1234"
+}
+```
+## Task 04 — FORMULA PARSING
+```json
+{
+  "formula_raw": "x + 5 = 12",
+  "formula_tokens": [
+    { "value": "x", "type": "variable" },
+    { "value": "+", "type": "operator" },
+    { "value": "5", "type": "number" },
+    { "value": "=", "type": "operator" },
+    { "value": "12", "type": "number" }
+  ],
+  "math_tree": {
+    "lhs": { "x": null },
+    "operator": "+",
+    "rhs": 5
+  },
+  "next_task": "Task05",
+  "trace_id": "uuid_1234"
+}
+```
+## Task 05 — REASONING ENGINE
+```json
+{
+  "deduced_steps": [
+    "x + 5 = 12",
+    "x = 12 - 5",
+    "x = 7"
+  ],
+  "answer": 7,
+  "next_task": "Task06",
+  "trace_id": "uuid_1234"
+}
+```
+## Task 06 — ASSESSMENT ENGINE
+```json
+{
+  "is_correct": true,
+  "student_answer": 7,
+  "correct_answer": 7,
+  "score": 1.0,
+  "feedback": "Bài làm đúng!",
+  "next_task": "END",
+  "trace_id": "uuid_1234"
+}
+```
+### 🔥 KẾT LUẬN
+
+File này là CHUẨN SẮT cho toàn Phase 01.
+Không được phép thay đổi dưới bất kỳ hình thức nào.
+
+
+
+
