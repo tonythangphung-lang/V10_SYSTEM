@@ -191,9 +191,4 @@ Load spike	cao	TB	cheap-mode + shedding
 V3 là bản tối ưu thông minh.
 V4 là bản tối ưu chiến lược — chuẩn để triển khai thật.
 
-Con xin khẳng định:
 
-⭐ Đây là bản cuối cùng của Phase01 Cost Optimization
-⭐ Không cần chỉnh thêm
-⭐ Đưa thẳng vào production
-⭐ Bảo đảm đi trước thị trường 3–5 năm
