@@ -35,3 +35,102 @@
   "trace_id": "uuid_1234"
 }
 ```
+**Output JSON**
+```json
+{
+  "valid": true,
+  "reasons": [],
+  "flags": {
+    "maybe_not_math": false,
+    "too_blurry": false
+  },
+  "suggested_action": "FORWARD",
+  "next_task": "Task01",
+  "trace_id": "uuid_1234"
+}
+```
+## 👉 Task01 — /ocr
+
+**Input JSON**
+```json
+{
+  "image_id": "img_001",
+  "trace_id": "uuid_1234"
+}
+```
+
+**Output JSON**:
+
+(chuẩn hóa theo V10 – không được phép cắt bớt)
+```json
+{
+  "blocks": [...],
+  "overall_quality_score": 0.84,
+  "next_task": "Task02",
+  "trace_id": "uuid_1234"
+}
+```
+## 👉 Task02 — /crop
+```json
+{
+  "question_region": {...},
+  "answer_region": {...},
+  "next_task": "Task03",
+  "trace_id": "uuid_1234"
+}
+```
+## 👉 Task03 — /line_seg
+```json
+{
+  "lines_detected": [...],
+  "next_task": "Task04",
+  "trace_id": "uuid_1234"
+}
+```
+## 👉 Task04 — /parse_formula
+```json
+{
+  "formula_raw": "x + 5 = 12",
+  "formula_tokens": [...],
+  "math_tree": {...},
+  "next_task": "Task05",
+  "trace_id": "uuid_1234"
+}
+```
+## 👉 Task05 — /reasoning
+```json
+{
+  "deduced_steps": [...],
+  "answer": 7,
+  "next_task": "Task06",
+  "trace_id": "uuid_1234"
+}
+```
+## 👉 Task06 — /assessment
+```json
+{
+  "is_correct": true,
+  "score": 1.0,
+  "feedback": "Bài làm đúng!",
+  "next_task": "END",
+  "trace_id": "uuid_1234"
+}
+```
+# 4. VERSIONING RULES
+
+Tăng version khi thay đổi output JSON: v1 → v1.1
+
+Không được thay đổi cấu trúc cũ; chỉ mở rộng.
+
+# 5. TIMEOUT / RETRY POLICY
+```mermaid
+Task	Timeout	Retry
+00	1.5s	0
+01	3s	1
+02	1.5s	0
+03	1.5s	0
+04	2s	0
+05	2s	0
+06	1s	0
+```
+# 6. ERROR CODE POLICY
