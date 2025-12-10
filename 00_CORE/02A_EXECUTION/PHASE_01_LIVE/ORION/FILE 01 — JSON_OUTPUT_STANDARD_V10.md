@@ -166,7 +166,7 @@ Tất cả 7 task phải tuân theo schema tổng quát này:
   "trace_id": "uuid_1234"
 }
 ```
-### 🔥 KẾT LUẬN
+# 🔥 KẾT LUẬN
 
 File này là CHUẨN SẮT cho toàn Phase 01.
 Không được phép thay đổi dưới bất kỳ hình thức nào.
