@@ -115,3 +115,37 @@ Output là 1 JSON chứa metadata và danh sách `lines`. Mỗi `line` chứa `l
   }
 }
 ```
+## 4. Example minimal output
+```json
+{
+  "image_id": "student_001_page1.jpg",
+  "ocr_version": "V10",
+  "meta": {
+    "page_width": 2480,
+    "page_height": 3508,
+    "engine": "hybrid",
+    "timestamp": "2025-12-01T08:00:00Z",
+    "processing_time_ms": 320
+  },
+  "lines": [
+    {
+      "line_id": "L001",
+      "bbox": [0, 10, 2480, 60],
+      "tokens": [
+        {"id":"T1","text":"M","type":"letter","bbox":[10,12,40,58],"conf":0.98,"conf_6A":0.96,"conf_7A":0.99}
+      ],
+      "final_conf": 0.98,
+      "source": "7A",
+      "flags": []
+    }
+  ],
+  "human_flag": false,
+  "human_flag_reasons": [],
+  "diagnostics": {"lines_processed": 12, "lines_to_7A": 2, "processing_ms": 320}
+}
+```
+## 5. Governance
+
+Schema must be published at repo root: /00_CORE/ocr_v10_output_schema.json.
+
+Any change to schema must be versioned and include migration notes.
