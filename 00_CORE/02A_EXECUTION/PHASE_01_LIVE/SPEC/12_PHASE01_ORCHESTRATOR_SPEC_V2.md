@@ -94,7 +94,7 @@ metadata: thông tin thêm phục vụ quan sát và debug.
 
 Output cuối cùng của Orchestrator sau khi pipeline Phase 01 kết thúc (thành công hoặc thất bại).
 
-5.1 Trường bắt buộc
+### 5.1 Trường bắt buộc
 ```json
 {
   "image_id": "IMG_001",
@@ -114,7 +114,7 @@ error_code: null nếu pipeline thành công, hoặc mã lỗi chuẩn nếu d�
 
 human_review_flag: TRUE nếu cần người kiểm tra, FALSE nếu không.
 
-5.2 Ví dụ output thành công
+### 5.2 Ví dụ output thành công
 ```json
 {
   "image_id": "IMG_001",
@@ -141,7 +141,7 @@ human_review_flag: TRUE nếu cần người kiểm tra, FALSE nếu không.
   "human_review_flag": false
 }
 ```
-5.3 Ví dụ output khi Task00 reject
+### 5.3 Ví dụ output khi Task00 reject
 
 ```json
 {
@@ -153,7 +153,7 @@ human_review_flag: TRUE nếu cần người kiểm tra, FALSE nếu không.
   "human_review_flag": false
 }
 ```
-5.4 Ví dụ output khi task khác lỗi
+### 5.4 Ví dụ output khi task khác lỗi
 
 ```json
 {
@@ -166,7 +166,7 @@ human_review_flag: TRUE nếu cần người kiểm tra, FALSE nếu không.
 }
 ```
 ## 6. Logic
-6.1 Task order
+### 6.1 Task order
 
 Orchestrator luôn gọi task theo thứ tự cố định:
 
@@ -186,7 +186,7 @@ task06_assessment_packet_builder
 
 Không có cơ chế bỏ qua task. next_task trong output của từng task phải khớp với thứ tự này, ngoại trừ khi có lỗi hoặc Task00 reject.
 
-6.2 Task00 quality gate logic
+### 6.2 Task00 quality gate logic
 
 Sau khi gọi Task00, Orchestrator xử lý theo:
 
@@ -212,7 +212,7 @@ Không event đặc biệt.
 
 Tiếp tục gọi Task01.
 
-6.3 Successful flow
+### 6.3 Successful flow
 
 Một pipeline Phase 01 được coi là thành công khi:
 
@@ -222,7 +222,7 @@ Task06 trả next_task = null.
 
 Orchestrator trả error_code = null.
 
-6.4 Error handling
+### 6.4 Error handling
 
 Nếu một task trả về error_code khác null:
 
@@ -238,7 +238,7 @@ TRUE nếu lỗi thuộc nhóm cần người kiểm tra theo Risk Matrix.
 
 FALSE nếu lỗi thuộc nhóm reject ngay (ví dụ ảnh mờ ở Task00).
 
-6.5 Retry rules
+### 6.5 Retry rules
 
 Orchestrator áp dụng retry cho một số task:
 
@@ -254,7 +254,7 @@ Nếu error_code thuộc nhóm cho phép retry và retry_count < max_retry → g
 
 Nếu vẫn lỗi → dừng pipeline như mục 6.4.
 
-6.6 Payload merge rules
+### 6.6 Payload merge rules
 
 Sau mỗi task, Orchestrator merge payload như sau:
 
@@ -271,7 +271,7 @@ Không truyền ảnh gốc dưới dạng base64 qua lại giữa các task, ch
 assessment_packet và error_map chỉ được tạo ở Task06.
 
 ## 7. Workflow
-7.1 Step-by-step
+### 7.1 Step-by-step
 
 Nhận input từ ingestion (mục 4).
 
@@ -297,7 +297,7 @@ Gửi output cho Phase 02.
 
 Ghi log và event tương ứng trong hệ thống observability.
 
-7.2 Fail-fast workflow
+### 7.2 Fail-fast workflow
 
 Nếu Task00 đánh giá ảnh không đạt → pipeline dừng ở bước 3.
 
