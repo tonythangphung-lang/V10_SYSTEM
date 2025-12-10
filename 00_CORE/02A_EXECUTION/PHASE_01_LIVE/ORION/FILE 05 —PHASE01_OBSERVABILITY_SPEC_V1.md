@@ -3,7 +3,7 @@
 (Chuẩn log — monitoring — tracing để chạy production)
 ---
 
-# 1. LOG FORMAT CHUẨN
+## 1. LOG FORMAT CHUẨN
 
 ```json
 {
