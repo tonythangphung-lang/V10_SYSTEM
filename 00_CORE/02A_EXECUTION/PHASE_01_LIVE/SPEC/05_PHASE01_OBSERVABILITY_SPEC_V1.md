@@ -1,8 +1,11 @@
 # 📄 05_PHASE01_OBSERVABILITY_SPEC_V1_FULL.md
 
 Version: 1.0
+
 Module: Phase01 Observability
+
 Owner: observability_team
+
 Status: FINAL
 
 # 1. PURPOSE
@@ -62,14 +65,16 @@ Ví dụ:
 Phase01 phát ra 9 loại event chuẩn hóa.
 
 4.1 pipeline_start
+```json
 {
   "event": "pipeline_start",
   "trace_id": "uuid_123",
   "image_id": "IMG_001",
   "timestamp": "2025-01-01T12:00:00Z"
 }
-
+```
 4.2 task_start
+```json
 {
   "event": "task_start",
   "task": "task02_region_detection",
@@ -77,8 +82,10 @@ Phase01 phát ra 9 loại event chuẩn hóa.
   "image_id": "IMG_001",
   "timestamp": "2025-01-01T12:00:01Z"
 }
+```
 
 4.3 task_end
+```
 {
   "event": "task_end",
   "task": "task02_region_detection",
@@ -88,8 +95,9 @@ Phase01 phát ra 9 loại event chuẩn hóa.
   "image_id": "IMG_001",
   "timestamp": "2025-01-01T12:00:01Z"
 }
-
+```
 4.4 task_fail
+```json
 {
   "event": "task_fail",
   "task": "task03_line_segmentation",
@@ -98,8 +106,9 @@ Phase01 phát ra 9 loại event chuẩn hóa.
   "image_id": "IMG_001",
   "timestamp": "2025-01-01T12:00:02Z"
 }
-
+```
 4.5 task_retry
+```json
 {
   "event": "task_retry",
   "task": "task01_ocr",
@@ -108,8 +117,9 @@ Phase01 phát ra 9 loại event chuẩn hóa.
   "trace_id": "uuid_123",
   "image_id": "IMG_001"
 }
-
+```
 4.6 task00_reject_low_quality
+```json
 {
   "event": "task00_reject_low_quality",
   "quality_score": 0.12,
@@ -117,8 +127,9 @@ Phase01 phát ra 9 loại event chuẩn hóa.
   "trace_id": "uuid_123",
   "image_id": "IMG_002"
 }
-
+```
 4.7 task00_warn_suboptimal_image
+```json
 {
   "event": "task00_warn_suboptimal_image",
   "quality_score": 0.42,
@@ -126,15 +137,16 @@ Phase01 phát ra 9 loại event chuẩn hóa.
   "trace_id": "uuid_321",
   "image_id": "IMG_007"
 }
-
+```
 4.8 pipeline_end_success
+```json
 {
   "event": "pipeline_end_success",
   "duration_ms": 736,
   "trace_id": "uuid_123",
   "image_id": "IMG_001"
 }
-
+```
 4.9 pipeline_end_fail
 {
   "event": "pipeline_end_fail",
@@ -148,6 +160,7 @@ Phase01 phát ra 9 loại event chuẩn hóa.
 Có 3 loại log:
 
 5.1 request_log (ghi input của mỗi task)
+```json
 {
   "log_type": "task_request",
   "task": "task04_formula_parsing",
@@ -155,7 +168,7 @@ Có 3 loại log:
   "image_id": "IMG_001",
   "payload_size": 1120
 }
-
+```
 5.2 response_log (ghi output của mỗi task)
 {
   "log_type": "task_response",
@@ -165,8 +178,9 @@ Có 3 loại log:
   "status": "success",
   "error_code": null
 }
-
+```
 5.3 error_log
+```json
 {
   "log_type": "error",
   "task": "task04_formula_parsing",
@@ -175,7 +189,7 @@ Có 3 loại log:
   "trace_id": "uuid_123",
   "image_id": "IMG_001"
 }
-
+```
 # 6. METRIC MODEL
 
 Hệ thống phải ghi lại các metric sau:
