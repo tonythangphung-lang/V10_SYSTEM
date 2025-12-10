@@ -91,14 +91,15 @@ E00-05	Orientation too large
 # 🟧 4. Task01 — OCR Text Extraction
 Input Schema
 ```json
-{
-  "image_id": "string",
-  "trace_id": "string",
-  "image": "binary|object",
-  "payload": {},
-  "quality_level": "accept|warn",
-  "quality_score": "number"
-}
+"ocr_blocks": [
+  {
+    "text": "3x + 5 = 11",
+    "confidence": 0.94,
+    "box": [120, 80, 460, 130]
+  }
+],
+"ocr_confidence": 0.91
+
 ```
 Output Schema
 ```json
@@ -129,38 +130,28 @@ E01-03	OCR returned empty result
 # 🟨 5. Task02 — Region Detection / Cropping
 Input Schema
 ```json
-{
-  "image_id": "string",
-  "trace_id": "string",
-  "payload": {
-    "ocr_blocks": [...],
-    "raw_text": "string"
-  }
+"payload": {
+  "ocr_blocks": [
+    {
+      "text": "3x + 5 = 11",
+      "confidence": 0.94,
+      "box": [120, 80, 460, 130]
+    }
+  ],
+  "raw_text": "3x + 5 = 11\nx = 2"
 }
+
 ```
 Output Schema
 ```json
-{
-  "image_id": "string",
-  "trace_id": "string",
-  "payload": {
-    "regions": [
-      {
-        "region_type": "problem|solution|note",
-        "box": [x1, y1, x2, y2],
-        "confidence": "number"
-      }
-    ],
-    "cropped_images": [
-      {
-        "type": "string",
-        "image_ref": "string"
-      }
-    ]
-  },
-  "next_task": "Task03",
-  "error_code": null
-}
+"regions": [
+  {
+    "region_type": "problem",
+    "box": [50, 60, 520, 220],
+    "confidence": 0.91
+  }
+]
+
 ```
 Error Codes
 Code	Meaning
