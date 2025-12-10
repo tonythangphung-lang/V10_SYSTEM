@@ -52,7 +52,7 @@ Performance benchmark (được tách riêng)
 # 3. TEST DATA REQUIREMENTS
 
 Mỗi test cần có:
-
+```json
 {
   "test_id": "TC01",
   "description": "Text mô tả",
@@ -64,13 +64,14 @@ Mỗi test cần có:
   },
   "expected_output": {}
 }
-
+```
 
 Lưu ý:
 Không được dùng [ ... ], "string", "number", hoặc placeholder.
 
 # 4. TASK00 TEST CASES — IMAGE QUALITY GATE
 TC00_01 — Ảnh mờ phải bị reject
+```json
 {
   "test_id": "TC00_01",
   "description": "Reject ảnh mờ quality_score < 0.3",
@@ -86,8 +87,9 @@ TC00_01 — Ảnh mờ phải bị reject
     "human_review_flag": false
   }
 }
-
+```
 TC00_02 — Ảnh nghiêng nhưng đủ tốt → warn
+```json
 {
   "test_id": "TC00_02",
   "description": "Warn ảnh nghiêng nhưng quality_score >= 0.3",
@@ -102,9 +104,10 @@ TC00_02 — Ảnh nghiêng nhưng đủ tốt → warn
     "error_code": null
   }
 }
-
+```
 # 5. TASK01 TEST CASES — OCR
 TC01_01 — OCR trả rỗng → retry
+```json
 {
   "test_id": "TC01_01",
   "description": "OCR output empty → retry",
@@ -119,8 +122,9 @@ TC01_01 — OCR trả rỗng → retry
     "human_review_flag": true
   }
 }
-
+```
 TC01_02 — OCR nhận dạng tốt
+```json
 {
   "test_id": "TC01_02",
   "description": "OCR tốt với confidence cao",
@@ -135,9 +139,10 @@ TC01_02 — OCR nhận dạng tốt
     "error_code": null
   }
 }
-
+```
 # 6. TASK02 TEST CASES — REGION DETECTION
 TC02_01 — Không tìm thấy region
+```json
 {
   "test_id": "TC02_01",
   "description": "region = [] thì task02 phải fail",
@@ -153,8 +158,9 @@ TC02_01 — Không tìm thấy region
     "human_review_flag": true
   }
 }
-
+```
 TC02_02 — Tìm được region hợp lệ
+```json
 {
   "test_id": "TC02_02",
   "description": "region detection thành công",
@@ -169,9 +175,10 @@ TC02_02 — Tìm được region hợp lệ
     "error_code": null
   }
 }
-
+```
 # 7. TASK03 TEST CASES — LINE SEGMENTATION
 TC03_01 — segmentation rỗng → retry
+```json
 {
   "test_id": "TC03_01",
   "description": "Segmentation empty → retry",
@@ -186,8 +193,9 @@ TC03_01 — segmentation rỗng → retry
     "human_review_flag": true
   }
 }
-
+```
 TC03_02 — segmentation đúng
+```json
 {
   "test_id": "TC03_02",
   "description": "Lines detected OK",
@@ -202,9 +210,10 @@ TC03_02 — segmentation đúng
     "error_code": null
   }
 }
-
+```
 # 8. TASK04 TEST CASES — FORMULA PARSING
 TC04_01 — parse fail → retry
+```json
 {
   "test_id": "TC04_01",
   "description": "normalized_formula = []",
@@ -219,8 +228,9 @@ TC04_01 — parse fail → retry
     "human_review_flag": true
   }
 }
-
+```
 TC04_02 — parse tốt
+```json
 {
   "test_id": "TC04_02",
   "description": "AST và LaTeX parse OK",
@@ -235,9 +245,10 @@ TC04_02 — parse tốt
     "error_code": null
   }
 }
-
+```
 # 9. TASK05 TEST CASES — REASONING PARSING
 TC05_01 — reasoning rỗng
+```json
 {
   "test_id": "TC05_01",
   "description": "reasoning_chain empty",
@@ -252,8 +263,9 @@ TC05_01 — reasoning rỗng
     "error_code": null
   }
 }
-
+```
 TC05_02 — reasoning tốt
+```json
 {
   "test_id": "TC05_02",
   "description": "reasoning_chain đầy đủ",
@@ -268,9 +280,10 @@ TC05_02 — reasoning tốt
     "error_code": null
   }
 }
-
+```
 # 10. TASK06 TEST CASES — ASSESSMENT PACKET
 TC06_01 — packet thiếu dữ liệu → lỗi
+```json
 {
   "test_id": "TC06_01",
   "description": "Thiếu steps hoặc formula",
@@ -286,8 +299,9 @@ TC06_01 — packet thiếu dữ liệu → lỗi
     "human_review_flag": true
   }
 }
-
+```
 TC06_02 — packet hoàn chỉnh
+```json
 {
   "test_id": "TC06_02",
   "description": "Assessment packet đủ cấu trúc",
@@ -302,9 +316,10 @@ TC06_02 — packet hoàn chỉnh
     "next_task": null
   }
 }
-
+```
 # 11. FULL PIPELINE TESTS
 TC_PIPE_01 — pipeline hoàn chỉnh không lỗi
+```json
 {
   "test_id": "TC_PIPE_01",
   "description": "Ảnh đạt chuẩn → pipeline chạy tới Task06",
@@ -320,8 +335,9 @@ TC_PIPE_01 — pipeline hoàn chỉnh không lỗi
     "human_review_flag": false
   }
 }
-
+```
 TC_PIPE_02 — lỗi ở Task03 → dừng pipeline
+```json
 {
   "test_id": "TC_PIPE_02",
   "description": "Segmentation fail → pipeline dừng",
@@ -337,7 +353,7 @@ TC_PIPE_02 — lỗi ở Task03 → dừng pipeline
     "human_review_flag": true
   }
 }
-
+```
 # 12. NOTES
 
 Test Kit phải chạy tự động mỗi lần build.
