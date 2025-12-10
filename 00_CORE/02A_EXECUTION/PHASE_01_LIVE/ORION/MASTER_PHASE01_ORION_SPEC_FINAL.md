@@ -79,8 +79,9 @@ Loại bỏ ảnh không đủ điều kiện để pipeline chạy tiếp.
 }
 ```
 
-TASK 01 — OCR ENGINE
-Mục tiêu:
+##**TASK 01 — OCR ENGINE**
+
+##**Mục tiêu:**
 
 Đọc văn bản trong ảnh.
 
@@ -92,7 +93,8 @@ Trích xuất vùng đề và lời giải riêng biệt.
 
 Xuất OCR block-level + line-level.
 
-Output chuẩn:
+##**Output chuẩn:**
+
 ```json
 {
   "blocks": [...],
