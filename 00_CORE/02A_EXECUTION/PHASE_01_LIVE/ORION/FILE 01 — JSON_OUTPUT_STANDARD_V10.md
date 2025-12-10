@@ -1,6 +1,6 @@
-✅ FILE 01 — JSON_OUTPUT_STANDARD_V10.md
-
+# ✅ FILE 01 — JSON_OUTPUT_STANDARD_V10.md
 (Chuẩn JSON đầu ra duy nhất cho toàn hệ thống Phase 01)
+
 # JSON_OUTPUT_STANDARD_V10
 **Version:** 1.0  
 **Owner:** Orion  
