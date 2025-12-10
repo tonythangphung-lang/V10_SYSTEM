@@ -45,7 +45,7 @@ Orchestrator là trung tâm điều phối toàn bộ.
 # 3. GLOBAL INPUT FORMAT
 
 Input từ client gửi vào:
-
+```json
 {
   "image_id": "IMG_001",
   "trace_id": "uuid_001",
@@ -55,7 +55,7 @@ Input từ client gửi vào:
     "timestamp": "2025-01-01T12:00:00Z"
   }
 }
-
+```
 
 Không dùng [ ... ], "string" placeholder hoặc "number".
 
@@ -65,35 +65,40 @@ Dưới đây mô tả chi tiết từng task: input → output → error flow.
 
 # 4.1 TASK00 — IMAGE QUALITY GATE
 Input
+```json
 {
   "image_id": "IMG_001",
   "trace_id": "uuid_001",
   "image_base64": "BASE64_STRING"
 }
-
+```
 Output (Pass)
+```json
 {
   "next_task": "task01_ocr",
   "error_code": null,
   "quality_score": 0.82,
   "orientation": 4.5
 }
-
+```
 Output (Reject)
+```json
 {
   "next_task": null,
   "error_code": "E00-03"
 }
-
+```
 # 4.2 TASK01 — OCR
 Input
+```json
 {
   "image_id": "IMG_001",
   "trace_id": "uuid_001",
   "image_base64": "BASE64_STRING"
 }
-
+```
 Output
+```json
 {
   "next_task": "task02_region_detection",
   "error_code": null,
@@ -110,23 +115,26 @@ Output
     }
   ]
 }
-
+```
 Error
+```json
 {
   "next_task": null,
   "error_code": "E01-01"
 }
-
+```
 # 4.3 TASK02 — REGION DETECTION
 Input
+```json
 {
   "image_id": "IMG_001",
   "trace_id": "uuid_001",
   "ocr_blocks": [],
   "image_base64": "BASE64_STRING"
 }
-
+```
 Output
+```json
 {
   "next_task": "task03_line_segmentation",
   "error_code": null,
@@ -143,22 +151,25 @@ Output
     }
   ]
 }
-
+```
 Error
+```json
 {
   "next_task": null,
   "error_code": "E02-01"
 }
-
+```
 # 4.4 TASK03 — LINE SEGMENTATION
 Input
+```json
 {
   "image_id": "IMG_001",
   "trace_id": "uuid_001",
   "regions": []
 }
-
+```
 Output
+```json
 {
   "next_task": "task04_formula_parsing",
   "error_code": null,
@@ -185,22 +196,25 @@ Output
     }
   ]
 }
-
+```
 Error
+```json
 {
   "next_task": null,
   "error_code": "E03-01"
 }
-
+```
 # 4.5 TASK04 — FORMULA PARSING
 Input
+```json
 {
   "image_id": "IMG_001",
   "trace_id": "uuid_001",
   "lines": []
 }
-
+```
 Output
+```json
 {
   "next_task": "task05_reasoning_parsing",
   "error_code": null,
@@ -220,22 +234,25 @@ Output
     }
   ]
 }
-
+```
 Error
+```json
 {
   "next_task": null,
   "error_code": "E04-01"
 }
-
+```
 # 4.6 TASK05 — REASONING PARSING
 Input
+```json
 {
   "image_id": "IMG_001",
   "trace_id": "uuid_001",
   "lines": []
 }
-
+```
 Output
+```json
 {
   "next_task": "task06_assessment_packet_builder",
   "error_code": null,
@@ -250,23 +267,26 @@ Output
     }
   ]
 }
-
+```
 Error
+```json
 {
   "next_task": "task06_assessment_packet_builder",
   "error_code": "E05-01"
 }
-
+```
 # 4.7 TASK06 — ASSESSMENT PACKET BUILDER
 Input
+```json
 {
   "image_id": "IMG_001",
   "trace_id": "uuid_001",
   "reasoning_chain": [],
   "normalized_formula": []
 }
-
+```
 Output
+```json
 {
   "next_task": null,
   "error_code": null,
@@ -285,13 +305,14 @@ Output
     ]
   }
 }
-
+```
 Error
+```json
 {
   "next_task": null,
   "error_code": "E06-01"
 }
-
+```
 # 5. END-TO-END DATAFLOW SUMMARY
 Dòng dữ liệu khi PASS
 Task00 → Task01 → Task02 → Task03 → Task04 → Task05 → Task06 → DONE
