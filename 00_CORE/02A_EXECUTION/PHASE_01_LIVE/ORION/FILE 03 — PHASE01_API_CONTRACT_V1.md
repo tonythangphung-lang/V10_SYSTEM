@@ -125,12 +125,13 @@ Không được thay đổi cấu trúc cũ; chỉ mở rộng.
 # 5. TIMEOUT / RETRY POLICY
 ```yaml
 Task	Timeout	Retry
-00	1.5s	0
-01	3s	1
-02	1.5s	0
-03	1.5s	0
-04	2s	0
-05	2s	0
-06	1s	0
+00	    1.5s	0
+01	      3s	1
+02	    1.5s	0
+03	    1.5s	0
+04	      2s	0
+05	      2s	0
+06	      1s	0
 ```
 # 6. ERROR CODE POLICY
+Mọi lỗi đều map về file PHASE01_ERROR_MAP_V1.md.
