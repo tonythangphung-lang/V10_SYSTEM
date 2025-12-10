@@ -82,7 +82,7 @@
 ## 👉 Task03 — /line_seg
 ```json
 {
-  "lines_detected": [...],
+  "lines_detected": [],
   "next_task": "Task04",
   "trace_id": "uuid_1234"
 }
