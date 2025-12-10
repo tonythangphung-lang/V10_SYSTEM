@@ -1,47 +1,42 @@
-# PHASE01_TEST_KIT_V1
-
-### (Bộ kiểm thử 7 TaskLoader — chạy 1 lần là biết đúng sai)
----
-
-## 1. TEST CHO TASK 00
-- Ảnh mờ  
-- Ảnh quay 90°  
-- Ảnh không phải bài Toán  
-- Ảnh crop mất mép  
-
-Expected output: `valid = false` hoặc flags bật.
+# PHASE01_TEST_KIT_V1.md
+## Bộ kiểm thử Phase 01
 
 ---
 
-## 2. TEST CHO TASK 01
-- OCR block detection  
-- Token types  
-- quality_score >= 0.8  
+# 1. Thành phần Test Kit
+- 30 ảnh edge-case  
+- 10 ảnh chuẩn  
+- 10 ảnh borderline  
+- 7 JSON chuẩn mẫu  
+- Script kiểm thử tự động  
+- Schema validator  
 
 ---
 
-## 3. TEST CHO TASK 02
-- Crop đúng bounding box  
-- Không lệch quá 10px  
+# 2. Checklist test bắt buộc
+
+### ✔ JSON validity  
+### ✔ Schema pass  
+### ✔ Error Map đúng  
+### ✔ API Contract đúng  
+### ✔ Edge-case fail đúng task  
+### ✔ Không skip task  
+### ✔ Performance < 200ms/task  
 
 ---
 
-## 4. TEST CHO TASK 03
-- Phát hiện đúng số dòng  
+# 3. Command mẫu
+```bash
+python3 run_phase01_test.py --input test_images/
+```
 
 ---
 
-## 5. TEST CHO TASK 04
-- Parse đúng 10 biểu thức cơ bản  
-
----
-
-## 6. TEST CHO TASK 05
-- Reasoning đúng từng bước  
-
----
-
-## 7. TEST CHO TASK 06
-- Đánh giá đúng bài mẫu (10 case)  
-
-
+# 4. Output kỳ vọng
+```json
+{
+  "total_tests": 50,
+  "passed": 50,
+  "failed": 0
+}
+```
