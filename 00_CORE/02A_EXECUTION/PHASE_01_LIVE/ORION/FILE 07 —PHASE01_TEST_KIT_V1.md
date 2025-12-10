@@ -1,5 +1,6 @@
 # PHASE01_TEST_KIT_V1
 
+### (Bộ kiểm thử 7 TaskLoader — chạy 1 lần là biết đúng sai)
 ---
 
 ## 1. TEST CHO TASK 00
