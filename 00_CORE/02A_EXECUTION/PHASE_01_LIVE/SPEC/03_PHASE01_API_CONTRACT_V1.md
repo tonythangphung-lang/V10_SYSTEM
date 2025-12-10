@@ -103,24 +103,15 @@ Input Schema
 ```
 Output Schema
 ```json
-{
-  "image_id": "string",
-  "trace_id": "string",
-  "payload": {
-    "raw_text": "string",
-    "tokens": ["string"],
-    "ocr_blocks": [
-      {
-        "text": "string",
-        "confidence": "number",
-        "box": [x1, y1, x2, y2]
-      }
-    ],
-    "ocr_confidence": "number"
-  },
-  "next_task": "Task02",
-  "error_code": null
-}
+"ocr_blocks": [
+  {
+    "text": "3x + 5 = 11",
+    "confidence": 0.94,
+    "box": [120, 80, 460, 130]
+  }
+],
+"ocr_confidence": 0.91
+
 ```
 Error Codes
 Code	Meaning
