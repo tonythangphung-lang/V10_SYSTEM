@@ -1,13 +1,10 @@
 
-# ✅ **4. PHASE01_RISK_MATRIX_V1.md**  
-*(Ma trận rủi ro chuẩn doanh nghiệp — có mitigation rõ ràng)*
-
-```md
 # PHASE01_RISK_MATRIX_V1
 
+*(Ma trận rủi ro chuẩn doanh nghiệp — có mitigation rõ ràng)*
 ---
 
-# 1. BẢNG RỦI RO
+## 1. BẢNG RỦI RO
 
 | ID | Risk | Impact | Likelihood | Risk Level | Mitigation |
 |----|------|---------|-------------|------------|-------------|
@@ -22,7 +19,7 @@
 
 ---
 
-# 2. TRIẾT LÝ THIẾT KẾ RỦI RO
+## 2. TRIẾT LÝ THIẾT KẾ RỦI RO
 - “Fail early” — chết ở Task00, không lan sang Task sau.  
 - “Predictable Failure” — lỗi biết tên ngay lập tức.  
 - “Human-in-the-loop” — bật review đúng lúc.  
