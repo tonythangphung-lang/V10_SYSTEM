@@ -1,4 +1,4 @@
-```md
+
 # MASTER_PHASE01_ORION_SPEC_FINAL.md
 BẢN KIẾN TRÚC TỔNG TỐI HẬU — PHASE 01 (V10)
 
@@ -38,7 +38,6 @@ Không được sửa lỗi học sinh theo kiểu AI.
 IMAGE → Task00 → Task01 → Task02 → Task03 → Task04 → Task05 → Task06 → OUTPUT
 
 7 TaskLoader = 7 tầng xử lý độc lập nhưng khép kín:
-```
 ```yaml
 | Task | Tên | Chức năng | Output chính |
 |------|------|------------|---------------|
