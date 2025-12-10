@@ -1,7 +1,7 @@
 
 # PHASE01_RISK_MATRIX_V1
 
-*(Ma trận rủi ro chuẩn doanh nghiệp — có mitigation rõ ràng)*
+(Ma trận rủi ro chuẩn doanh nghiệp — có mitigation rõ ràng)
 ---
 
 ## 1. BẢNG RỦI RO
