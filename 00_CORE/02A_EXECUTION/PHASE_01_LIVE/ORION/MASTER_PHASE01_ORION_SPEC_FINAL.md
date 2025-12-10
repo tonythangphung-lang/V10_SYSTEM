@@ -78,7 +78,7 @@ Loại bỏ ảnh không đủ điều kiện để pipeline chạy tiếp.
   "confidence": 0.92
 }
 ```
-```md
+
 TASK 01 — OCR ENGINE
 Mục tiêu:
 
@@ -93,6 +93,7 @@ Trích xuất vùng đề và lời giải riêng biệt.
 Xuất OCR block-level + line-level.
 
 Output chuẩn:
+```json
 {
   "blocks": [...],
   "text_raw": "HS viết…",
