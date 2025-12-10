@@ -63,6 +63,7 @@ Dưới đây là ma trận rủi ro đầy đủ cho toàn bộ Phase 01.
 
 # 6. TASK00 RISKS – IMAGE QUALITY GATE
 RISK 01 — ẢNH MỜ HOÀN TOÀN
+```json
 {
   "risk_id": "R00_01",
   "task": "task00_image_quality_gate",
@@ -73,8 +74,9 @@ RISK 01 — ẢNH MỜ HOÀN TOÀN
   "error_code": "E00-03",
   "human_review_flag": false
 }
-
+```
 RISK 02 — ẢNH NGHIÊNG > 30°
+```json
 {
   "risk_id": "R00_02",
   "task": "task00_image_quality_gate",
@@ -85,8 +87,9 @@ RISK 02 — ẢNH NGHIÊNG > 30°
   "error_code": "E00-02",
   "human_review_flag": false
 }
-
+```
 RISK 03 — BÀI QUÁ XA / PHẦN TRẮNG CHIẾM > 80%
+```json
 {
   "risk_id": "R00_03",
   "task": "task00_image_quality_gate",
@@ -97,9 +100,10 @@ RISK 03 — BÀI QUÁ XA / PHẦN TRẮNG CHIẾM > 80%
   "error_code": "E00-04",
   "human_review_flag": false
 }
-
+```
 # 7. TASK01 RISKS – OCR
 RISK 04 — OCR TRẢ RỖNG
+```json
 {
   "risk_id": "R01_01",
   "task": "task01_ocr",
@@ -110,8 +114,9 @@ RISK 04 — OCR TRẢ RỖNG
   "error_code": "E01-01",
   "human_review_flag": true
 }
-
+```
 RISK 05 — OCR NHIỄU NẶNG (CONFIDENCE < 0.45)
+```json
 {
   "risk_id": "R01_02",
   "task": "task01_ocr",
@@ -122,9 +127,10 @@ RISK 05 — OCR NHIỄU NẶNG (CONFIDENCE < 0.45)
   "error_code": null,
   "human_review_flag": false
 }
-
+```
 # 8. TASK02 RISKS – REGION DETECTION
 RISK 06 — KHÔNG TÌM THẤY REGION
+```json
 {
   "risk_id": "R02_01",
   "task": "task02_region_detection",
@@ -135,8 +141,9 @@ RISK 06 — KHÔNG TÌM THẤY REGION
   "error_code": "E02-01",
   "human_review_flag": true
 }
-
+```
 RISK 07 — NHẦM NOTE THÀNH SOLUTION
+```json
 {
   "risk_id": "R02_02",
   "task": "task02_region_detection",
@@ -147,9 +154,10 @@ RISK 07 — NHẦM NOTE THÀNH SOLUTION
   "error_code": null,
   "human_review_flag": false
 }
-
+```
 # 9. TASK03 RISKS – LINE SEGMENTATION
 RISK 08 — SEGMENTATION TRẢ RỖNG
+```json
 {
   "risk_id": "R03_01",
   "task": "task03_line_segmentation",
@@ -160,8 +168,9 @@ RISK 08 — SEGMENTATION TRẢ RỖNG
   "error_code": "E03-01",
   "human_review_flag": true
 }
-
+```
 RISK 09 — SAI THỨ TỰ DÒNG
+```json
 {
   "risk_id": "R03_02",
   "task": "task03_line_segmentation",
@@ -172,9 +181,10 @@ RISK 09 — SAI THỨ TỰ DÒNG
   "error_code": null,
   "human_review_flag": false
 }
-
+```
 # 10. TASK04 RISKS – FORMULA PARSING
 RISK 10 — KHÔNG PARSE ĐƯỢC FORMULA
+```json
 {
   "risk_id": "R04_01",
   "task": "task04_formula_parsing",
@@ -185,8 +195,9 @@ RISK 10 — KHÔNG PARSE ĐƯỢC FORMULA
   "error_code": "E04-01",
   "human_review_flag": true
 }
-
+```
 RISK 11 — AST SAI CẤU TRÚC
+```json
 {
   "risk_id": "R04_02",
   "task": "task04_formula_parsing",
@@ -197,9 +208,10 @@ RISK 11 — AST SAI CẤU TRÚC
   "error_code": null,
   "human_review_flag": false
 }
-
+```
 # 11. TASK05 RISKS – REASONING PARSING
 RISK 12 — REASONING CHUỖI RỜI RẠC
+```json
 {
   "risk_id": "R05_01",
   "task": "task05_reasoning_parsing",
@@ -210,8 +222,9 @@ RISK 12 — REASONING CHUỖI RỜI RẠC
   "error_code": null,
   "human_review_flag": false
 }
-
+```
 RISK 13 — STEP KHÔNG CÓ NGHĨA
+```json
 {
   "risk_id": "R05_02",
   "task": "task05_reasoning_parsing",
@@ -222,9 +235,10 @@ RISK 13 — STEP KHÔNG CÓ NGHĨA
   "error_code": null,
   "human_review_flag": false
 }
-
+```
 # 12. TASK06 RISKS – ASSESSMENT PACKET
 RISK 14 — PACKET THIẾU THÔNG TIN
+```json
 {
   "risk_id": "R06_01",
   "task": "task06_assessment_packet_builder",
@@ -235,7 +249,7 @@ RISK 14 — PACKET THIẾU THÔNG TIN
   "error_code": "E06-01",
   "human_review_flag": true
 }
-
+```
 # 13. HUMAN REVIEW DECISION TABLE
 error_code	human_review_flag	Lý do
 E00-xx	FALSE	ảnh quá kém → không ai xem lại để làm gì
