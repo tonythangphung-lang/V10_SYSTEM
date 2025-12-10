@@ -1,7 +1,6 @@
 # ✅ **2. PHASE01_EDGE_CASE_LIBRARY_V1.md**  
 *(Thư viện edge-case thực chiến giúp tránh sai lầm khi code)*
 
-```md
 # PHASE01_EDGE_CASE_LIBRARY_V1
 **Version:** 1.0  
 **Owner:** Orion  
