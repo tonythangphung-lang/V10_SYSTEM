@@ -63,8 +63,9 @@ Full cấu trúc của blocks được mô tả chi tiết trong file JSON_OUTPU
   "blocks": [],
   "trace_id": "uuid_1234"
 }
-
-Output JSON
+```
+### Output JSON
+```json
 {
   "question_region": {
     "x": 10,
@@ -139,8 +140,9 @@ Output JSON
   "formula_blocks": [],
   "trace_id": "uuid_1234"
 }
-
-Output JSON
+```
+### Output JSON
+```json
 {
   "steps": [
     {
@@ -193,7 +195,7 @@ Output JSON
 }
 ```
 # 4. CHÍNH SÁCH RETRY – TIMEOUT – FAILOVER
-``` Retry
+ Retry
 
 Mỗi task được retry tối đa 2 lần nếu lỗi 5xx.
 
@@ -212,7 +214,7 @@ Reasoning: 10s
 Assessment: 6s
 
 Report: 3s
-```
+
 Failover
 
 Nếu lỗi lặp lại → gán human_review_flag = true và kết thúc pipeline.
