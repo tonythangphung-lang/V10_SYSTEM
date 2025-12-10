@@ -15,7 +15,7 @@
   "error_codes": []
 }
 ```
-# 2. EVENT BẮT BUỘC GHI LOG
+## 2. EVENT BẮT BUỘC GHI LOG
 Task	Sự kiện
 00	ảnh invalid, flags bật
 01	ocr_quality_score
@@ -24,7 +24,8 @@ Task	Sự kiện
 04	parse_success
 05	reasoning_path
 06	kết quả đúng/sai
-# 3. HUMAN_REVIEW_FLAG RULES
+
+## 3. HUMAN_REVIEW_FLAG RULES
 
 Bật flag khi confidence < 0.75
 
@@ -32,7 +33,7 @@ Bật flag khi formula_tree không parse được
 
 Bật flag khi HS trả lời nhưng thiếu bước giải
 
-# 4. MONITORING KPI
+## 4. MONITORING KPI
 
 Latency từng Task
 
