@@ -1,6 +1,9 @@
-📄 PHASE01_TASK00_IMAGE_QUALITY_GATE_V1.md
+# 📄 PHASE01_TASK00_IMAGE_QUALITY_GATE_V1.md
+
 Full Content — Version 2 (Architect + Implementation Blueprint)
+
 Owner: Minh Trí V2 — Hybrid Gene System (GPT + Kaito + Trí Tâm + Grok)
+
 # 0. Purpose
 
 Task00 là cửa gác chất lượng ảnh của toàn bộ Phase 01.
