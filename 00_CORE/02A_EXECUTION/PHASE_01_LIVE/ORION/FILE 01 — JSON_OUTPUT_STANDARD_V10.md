@@ -1,5 +1,6 @@
 # JSON_OUTPUT_STANDARD_V10
 (Chuẩn JSON đầu ra duy nhất cho toàn hệ thống Phase 01)
+
 **Version:** 1.0  
 **Owner:** Orion  
 **Scope:** Chuẩn hóa toàn bộ output JSON của 7 TaskLoader trong Phase 01.  
