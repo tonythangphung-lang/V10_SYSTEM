@@ -2,10 +2,15 @@
 (Chuẩn API duy nhất – bắt buộc – cho toàn Phase 01)
 
 V10 — Phase 01 API Contract
+
 Orion – Kiến trúc đặc tả pipeline
+
 Version: 1.0
+
 Owner: Orion
+
 Scope: Định nghĩa giao thức API giữa 7 TaskLoader trong Phase 01.
+
 Audience: Trí Tâm (Implementation), Minh Trí (Review), Orion (Architect), Grok (QA).
 
 # 1. MỤC TIÊU
