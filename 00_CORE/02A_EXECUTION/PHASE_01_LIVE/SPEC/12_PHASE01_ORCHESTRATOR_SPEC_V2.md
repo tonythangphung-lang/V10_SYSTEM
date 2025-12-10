@@ -1,40 +1,46 @@
-# PHASE01_ORCHESTRATOR_SPEC_V2.md
+📄 PHASE01_ORCHESTRATOR_SPEC_V2 — FULL V10_SYSTEM VERSION
 
-## 1. Header
+(Đây là bản hoàn chỉnh thầy có thể copy thẳng vào GitHub không sợ lỗi)
 
-Title: Phase 01 Orchestrator Specification
+# 1. HEADER
 
-Version: 2.0
+title: PHASE 01 ORCHESTRATOR SPECIFICATION
 
-Phase: 01 – Image to Structured Packet
+version: 2.0
 
-Owner: phase01_orchestrator_team
+module: phase01_execution_layer
 
-Status: LIVE
+owner: orchestrator_backend_team
 
-## 2. Purpose
+status: LIVE
 
-Tài liệu này định nghĩa hành vi của Orchestrator trong Phase 01:
+# 2. PURPOSE
 
-Điều phối luồng thực thi từ task00 đến task06.
+Tài liệu này mô tả toàn bộ hành vi vận hành của Orchestrator trong Phase 01.
 
-Quản lý trạng thái pipeline, chuyển tiếp next_task.
+Mục đích:
 
-Quản lý error_code, human_review_flag.
+Điều phối pipeline từ task00 đến task06.
 
-Hợp nhất payload giữa các task theo Dataflow Mapping.
+Quản lý trạng thái pipeline: chạy – dừng – lỗi.
 
-Thực hiện chiến lược fail_fast và retry để tối ưu chi phí.
+Kiểm soát next_task, error_code, human_review_flag.
 
-Orchestrator không xử lý ảnh, không làm OCR, không parse công thức.
-Orchestrator chỉ quyết định gọi task nào, khi nào dừng, và trả output cuối cùng cho Phase 02.
+Gộp payload giữa các task theo chuẩn Dataflow Mapping.
 
-## 3. Scope
-### 3.1 In scope
+Áp dụng chiến lược fail_fast và retry để tối ưu chi phí.
 
-Nhận input Phase 01 từ lớp ingestion.
+Tạo output chuẩn để chuyển sang Phase 02.
 
-Gọi lần lượt các task:
+Orchestrator không trực tiếp xử lý ảnh, OCR, parsing hay reasoning.
+Orchestrator chỉ quyết định task nào được chạy, khi nào dừng, và trả output cuối cùng.
+
+# 3. SCOPE
+3.1 IN SCOPE
+
+Nhận input Phase 01 từ ingestion layer.
+
+Gọi và điều phối lần lượt các task:
 
 task00_image_quality_gate
 
@@ -50,25 +56,25 @@ task05_reasoning_parsing
 
 task06_assessment_packet_builder
 
-Merge payload giữa các task.
+Xử lý error_code và next_task.
 
-Xử lý quy tắc reject / warn / accept của Task00.
+Merge payload incremental sau mỗi task.
 
-Xử lý error_code từ từng task.
+Áp dụng retry rule.
 
-Phát sinh event cho hệ thống observability.
+Trả output cuối cùng cho Phase 02.
 
-### 3.2 Out of scope
+3.2 OUT OF SCOPE
 
 Logic nội bộ bên trong từng task.
 
-Định nghĩa chi tiết JSON của từng task (nằm trong API Contract).
+Chi tiết API input/output của task (được mô tả riêng trong File 03 – API Contract).
 
-Triển khai hạ tầng queue, worker, hay scaling.
+Kết nối hạ tầng queue, load balancing, worker scaling.
 
-## 4. Input (JSON)
+# 4. INPUT STRUCTURE
 
-Input này được gửi từ hệ thống ingestion sang Orchestrator khi tạo một phiên xử lý Phase 01.
+Input mà Orchestrator nhận từ ingestion:
 ```json
 {
   "image_id": "IMG_001",
@@ -81,40 +87,8 @@ Input này được gửi từ hệ thống ingestion sang Orchestrator khi tạ
   }
 }
 ```
-
-image_id: mã định danh duy nhất cho ảnh.
-
-trace_id: mã định danh duy nhất cho phiên pipeline.
-
-image_base64: nội dung ảnh đã mã hóa base64.
-
-metadata: thông tin thêm phục vụ quan sát và debug.
-
-## 5. Output (JSON)
-
-Output cuối cùng của Orchestrator sau khi pipeline Phase 01 kết thúc (thành công hoặc thất bại).
-
-### 5.1 Trường bắt buộc
-```json
-{
-  "image_id": "IMG_001",
-  "trace_id": "uuid_123",
-  "payload": {},
-  "next_task": null,
-  "error_code": null,
-  "human_review_flag": false
-}
-```
-
-payload: chứa assessment_packet, error_map và các trường đã chuẩn hóa cần thiết cho Phase 02.
-
-next_task: luôn là null khi Phase 01 kết thúc.
-
-error_code: null nếu pipeline thành công, hoặc mã lỗi chuẩn nếu dừng giữa chừng.
-
-human_review_flag: TRUE nếu cần người kiểm tra, FALSE nếu không.
-
-### 5.2 Ví dụ output thành công
+# 5. OUTPUT STRUCTURE
+5.1 OUTPUT SUCCESS
 ```json
 {
   "image_id": "IMG_001",
@@ -141,8 +115,7 @@ human_review_flag: TRUE nếu cần người kiểm tra, FALSE nếu không.
   "human_review_flag": false
 }
 ```
-### 5.3 Ví dụ output khi Task00 reject
-
+5.2 OUTPUT WHEN TASK00 REJECTS
 ```json
 {
   "image_id": "IMG_002",
@@ -153,8 +126,7 @@ human_review_flag: TRUE nếu cần người kiểm tra, FALSE nếu không.
   "human_review_flag": false
 }
 ```
-### 5.4 Ví dụ output khi task khác lỗi
-
+5.3 OUTPUT WHEN OTHER TASK FAILS
 ```json
 {
   "image_id": "IMG_003",
@@ -165,10 +137,10 @@ human_review_flag: TRUE nếu cần người kiểm tra, FALSE nếu không.
   "human_review_flag": true
 }
 ```
-## 6. Logic
-### 6.1 Task order
+# 6. WORKFLOW LOGIC
+6.1 TASK ORDER
 
-Orchestrator luôn gọi task theo thứ tự cố định:
+Thứ tự thực thi cố định:
 
 task00_image_quality_gate
 
@@ -184,189 +156,127 @@ task05_reasoning_parsing
 
 task06_assessment_packet_builder
 
-Không có cơ chế bỏ qua task. next_task trong output của từng task phải khớp với thứ tự này, ngoại trừ khi có lỗi hoặc Task00 reject.
+Không được bỏ qua task hoặc nhảy task trừ khi pipeline dừng bởi lỗi.
 
-### 6.2 Task00 quality gate logic
+6.2 TASK00 QUALITY GATE LOGIC
 
-Sau khi gọi Task00, Orchestrator xử lý theo:
+Task00 trả về 3 loại trạng thái: accept, warn, reject.
 
-Nếu quality_level = "reject":
+a. Nếu quality_level = "reject":
 
-Gán error_code nhận từ Task00.
+Pipeline dừng ngay.
 
-Đặt human_review_flag = FALSE.
+Không gọi task nào sau đó.
 
-Không gọi thêm task nào khác.
+human_review_flag = false.
 
-Trả output cuối cùng.
+Orchestrator trả output lỗi (mục 5.2).
 
-Nếu quality_level = "warn":
+b. Nếu quality_level = "warn":
 
 Ghi event task00_warn_suboptimal_image.
 
-Tiếp tục gọi Task01.
+Pipeline vẫn tiếp tục gọi Task01.
 
-Nếu quality_level = "accept":
-
-Không event đặc biệt.
+c. Nếu quality_level = "accept":
 
 Tiếp tục gọi Task01.
 
-### 6.3 Successful flow
+6.3 ERROR HANDLING
 
-Một pipeline Phase 01 được coi là thành công khi:
+Khi bất kỳ task nào trả:
 
-Tất cả task từ Task00 tới Task06 chạy xong mà không trả error_code.
+error_code ≠ null
 
-Task06 trả next_task = null.
 
-Orchestrator trả error_code = null.
+Orchestrator thực hiện:
 
-### 6.4 Error handling
+Dừng pipeline.
 
-Nếu một task trả về error_code khác null:
+Gán next_task = null.
 
-Orchestrator dừng pipeline.
+Chọn human_review_flag:
 
-Ghi event task_fail với task_name và error_code.
+TRUE nếu mã lỗi nằm trong nhóm yêu cầu duyệt người.
 
-Đặt next_task = null.
+FALSE nếu lỗi thuộc nhóm reject ngay (như Task00).
 
-Đặt human_review_flag:
+Trả output cuối cùng.
 
-TRUE nếu lỗi thuộc nhóm cần người kiểm tra theo Risk Matrix.
+6.4 RETRY RULES
 
-FALSE nếu lỗi thuộc nhóm reject ngay (ví dụ ảnh mờ ở Task00).
+Orchestrator cho phép retry duy nhất 1 lần cho các task:
 
-### 6.5 Retry rules
+Task	Số lần retry	Điều kiện
+Task01 OCR	1	OCR timeout hoặc OCR rỗng
+Task03 Line Segmentation	1	segmentation_confidence < 0.4
+Task04 Formula Parsing	1	parse_confidence < 0.5
 
-Orchestrator áp dụng retry cho một số task:
+Pseudo logic chuẩn V10:
 
-task01_ocr: tối đa 1 lần retry nếu lỗi timeout hoặc OCR rỗng.
+if task_error and retryable and retry_count < max_retry:
+    retry task
+else:
+    stop pipeline
 
-task03_line_segmentation: tối đa 1 lần retry nếu segmentation confidence thấp.
+# 7. DATAFLOW / PAYLOAD MERGING
+7.1 PRINCIPLES
 
-task04_formula_parsing: tối đa 1 lần retry nếu parsing confidence thấp.
+Payload được gộp theo hướng tích lũy.
 
-Pseudo logic:
+Không ghi đè dữ liệu trước đó trừ khi cùng key và cần cập nhật.
 
-Nếu error_code thuộc nhóm cho phép retry và retry_count < max_retry → gọi lại task.
+Không truyền image_base64 giữa các task.
 
-Nếu vẫn lỗi → dừng pipeline như mục 6.4.
+Không truyền file lớn trong payload.
 
-### 6.6 Payload merge rules
+Dùng image_ref hoặc cropped_image_ref để thay thế.
 
-Sau mỗi task, Orchestrator merge payload như sau:
-
-Bắt đầu với payload trống {}.
-
-Sau mỗi task, hợp nhất payload mới bằng quy tắc:
-
-Nếu key chưa tồn tại → thêm mới.
-
-Nếu key đã tồn tại và là map → merge theo từng field con.
-
-Không truyền ảnh gốc dưới dạng base64 qua lại giữa các task, chỉ dùng image_ref hoặc cropped_image_ref.
-
-assessment_packet và error_map chỉ được tạo ở Task06.
-
-## 7. Workflow
-### 7.1 Step-by-step
-
-Nhận input từ ingestion (mục 4).
-
-Gọi Task00, nhận kết quả quality gate.
-
-Nếu Task00 reject → dừng tại bước này, trả output lỗi.
-
-Nếu Task00 warn hoặc accept → gọi Task01.
-
-Gọi lần lượt các task 01 → 06 theo thứ tự.
+7.2 MERGE RULE
 
 Sau mỗi task:
 
-Kiểm tra error_code.
+Lấy payload hiện tại (current_payload).
 
-Nếu có lỗi → xử lý theo 6.4.
+Lấy payload của task vừa chạy (new_payload).
 
-Nếu không lỗi → merge payload.
+Merge theo quy tắc:
 
-Khi Task06 hoàn thành, build output cuối cùng (mục 5).
+if key not exists: add
+if key exists and is object: merge field-by-field
+if key exists and is list: append
 
-Gửi output cho Phase 02.
+# 8. OBSERVABILITY
 
-Ghi log và event tương ứng trong hệ thống observability.
+Các event phải được emit:
 
-### 7.2 Fail-fast workflow
+Event	Điều kiện kích hoạt
+pipeline_start	Khi nhận input từ ingestion
+task00_reject_low_quality	Khi quality_level = reject
+task00_warn_suboptimal_image	Khi quality_level = warn
+task_fail	Khi bất kỳ task nào trả error_code
+pipeline_end_success	Khi Task06 hoàn tất và không lỗi
+pipeline_end_fail	Khi pipeline dừng bởi lỗi
 
-Nếu Task00 đánh giá ảnh không đạt → pipeline dừng ở bước 3.
+Sampling logs:
 
-Không gọi Task01–Task06 trong trường hợp này.
+Error logs: 100%
 
-Điều này giúp giảm 20–40 phần trăm chi phí compute cho các ảnh kém chất lượng.
+Normal logs: 30–50%
 
-## 8. KPI
+# 9. KPI
+KPI	Mục tiêu
+Phase01 Latency (P95)	≤ 1200 ms
+Success Rate	≥ 95%
+Reject Accuracy Task00	≥ 95%
+Retry Rate	≤ 10%
+Compute Cost Reduction	≥ 20% so với thiết kế ban đầu
+# 10. NOTES
 
-Các KPI chính mà Orchestrator phải đạt:
+Tài liệu này là lõi của toàn bộ Phase01.
 
-Latency tổng Phase 01
+Mọi file khác (Dataflow, Error Map, Test Kit…) phải tuân theo logic của Orchestrator.
 
-P95 latency ≤ 1200 ms mỗi ảnh.
+Chỉ được thay đổi cấu trúc khi có approval từ architect.
 
-Tỷ lệ pipeline thành công
-
-Tỷ lệ chạy hoàn tất Task06 mà không lỗi ≥ 95 phần trăm.
-
-Tỷ lệ reject hợp lý của Task00
-
-Tỷ lệ reject đúng (ảnh thực sự không thể xử lý) ≥ 95 phần trăm trong bộ test chuẩn.
-
-Chi phí trung bình mỗi ảnh
-
-Sau tối ưu, chi phí compute trung bình mỗi ảnh giảm tối thiểu 20 phần trăm so với thiết kế ban đầu.
-
-Tỷ lệ retry
-
-Tỷ lệ request phải retry ≤ 10 phần trăm.
-
-## 9. Responsible
-
-orchestrator_backend_team
-
-Triển khai logic gọi task, retry, fail_fast, payload merge.
-
-ml_task_owner_team
-
-Đảm bảo từng task tuân thủ API Contract, trả đúng next_task và error_code.
-
-observability_team
-
-Thu thập event, log, metric từ Orchestrator.
-
-qa_phase01_team
-
-Xây và chạy Test Kit dựa trên spec này.
-
-## 10. Notes
-
-Tài liệu này phải được đọc cùng với:
-
-03_PHASE01_API_CONTRACT_V1.md
-
-10_PHASE01_DATAFLOW_MAPPING_V1.md
-
-11_PHASE01_TASK00_IMAGE_QUALITY_GATE_V1.md
-
-05_PHASE01_OBSERVABILITY_SPEC_V1.md
-
-06_PHASE01_RISK_MATRIX_V1.md
-
-08_PHASE01_ERROR_MAP_V1.md
-
-07_PHASE01_TEST_KIT_V1.md
-
-09_PHASE01_DELIVERY_CHECKLIST_V1.md
-
-Bất kỳ thay đổi nào làm thay đổi thứ tự task, cách xử lý Task00, hoặc format output cuối cùng đều phải cập nhật vào tài liệu này trước khi triển khai.
-
-Mọi JSON ví dụ trong tài liệu đều là JSON hợp lệ, có thể dùng làm mẫu cho unit test.
+Mọi JSON trong tài liệu đều là JSON thực — có thể dùng trực tiếp trong test.
