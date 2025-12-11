@@ -1,6 +1,6 @@
 # GANTT_CHART_90D.md
 ## Biểu đồ tiến độ 90 ngày – V10 Thương mại 1.0
-
+```yaml
 | Giai đoạn | Công việc chính | Ngày bắt đầu | Ngày kết thúc | Mốc hoàn thành |
 |----------|-----------------|--------------|----------------|----------------|
 | FOUNDATIONAL BUILD | Xây CORE V10 & pipeline nền | 1 | 30 | Accuracy 80–85% |
@@ -17,3 +17,4 @@
 | ├─ Tuần 9–10 | Tối ưu tốc độ, tài liệu hóa | 61 | 75 | Beta 1 |
 | ├─ Tuần 11 | Kiểm thử thị trường | 76 | 83 | Stable 1.0 |
 | └─ Tuần 12 | Soft-launch → Launch | 84 | 90 | Ra mắt |
+```
