@@ -10,11 +10,11 @@
 | └─ Tuần 4 | Tối ưu & kiểm thử nội bộ | 22 | 30 | Accuracy ~85% |
 
 | CONTROLLED EXPANSION | Cho GV thân cận test & cải thiện | 31 | 60 | Accuracy 88% |
-| ├─ Tuần 5–6 | Chạy thật 3 GV, sửa lỗi | 31 | 45 | Vòng phản hồi 1 |
-| └─ Tuần 7–8 | Phân tích sâu, nâng độ tinh tế | 46 | 60 | Error Engine 2.0 |
+| ├─ Tuần 5–6          | Chạy thật 3 GV, sửa lỗi          | 31 | 45 | Vòng phản hồi 1 |
+| └─ Tuần 7–8          | Phân tích sâu, nâng độ tinh tế   | 46 | 60 | Error Engine 2.0 |
 
-| COMMERCIAL READY | Đóng gói thương mại | 61 | 90 | Launch 1.0 |
-| ├─ Tuần 9–10 | Tối ưu tốc độ, tài liệu hóa | 61 | 75 | Beta 1 |
-| ├─ Tuần 11 | Kiểm thử thị trường | 76 | 83 | Stable 1.0 |
-| └─ Tuần 12 | Soft-launch → Launch | 84 | 90 | Ra mắt |
+| COMMERCIAL READY | Đóng gói thương mại         | 61 | 90 | Launch 1.0 |
+| ├─ Tuần 9–10     | Tối ưu tốc độ, tài liệu hóa | 61 | 75 | Beta 1 |
+| ├─ Tuần 11       | Kiểm thử thị trường         | 76 | 83 | Stable 1.0 |
+| └─ Tuần 12       | Soft-launch → Launch        | 84 | 90 | Ra mắt |
 ```
