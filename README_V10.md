@@ -44,7 +44,7 @@ Mỗi V10 chỉ làm **1 nhiệm vụ duy nhất**, không chồng chéo:
 ---
 
 ## 4. Kiến trúc thư mục tổng thể (BigMap 1.5)
-
+```yaml
 V10_SYSTEM/
 ├── 01_CORE/              # Lõi suy luận V10 (Chính – Minh – Tuệ – Tâm)
 │   ├── V10_CHINH/        # Đọc – hiểu – phân tích bài toán
@@ -76,7 +76,7 @@ V10_SYSTEM/
 └── 06_ARSENAL/           # “Vũ khí” bổ trợ – HIỆN TẠM KHÓA (không là trục chính)
     ├── MODULES/          # Các module hỗ trợ (OCR cũ, line_seg V7.7, v.v.)
     └── TRAINING/         # Giáo trình huấn luyện Arsenal (sẽ mở sau)
-
+```
 Hệ thống V10 gồm 10 TaskLoader chính:
 
 1. OCR  
