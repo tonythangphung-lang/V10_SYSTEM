@@ -12,16 +12,21 @@ Mục tiêu cuối cùng: Trung tâm của thầy có thể dùng hằng ngày,
 giáo viên cảm nhận rõ rệt: “Đỡ mệt – Nhanh hơn – Vẫn đúng chất lượng.”
 
 🗂 TỔNG QUAN 90 NGÀY (3 Giai đoạn – 12 Tuần)
+
 Giai đoạn	Thời gian	Trọng tâm	Kết quả cần đạt
+
 GĐ1 – Foundational Build	Ngày 1–30	02A: Lõi chấm bài chạy được nội bộ	Chấm đúng 70–80%, sai nhưng sửa tay được
+
 GĐ2 – Controlled Expansion	Ngày 31–60	Test thực tế với GV thân cận	Nhận feedback thật, sửa những lỗi hệ thống
+
 GĐ3 – Pre-commercial Launch	Ngày 61–90	Ổn định – đóng gói – chuẩn bị thu phí	Bản thương mại đầu tay, đủ dùng cho trung tâm & GV có uy tín
+
 🧭 CHI TIẾT TỪNG GIAI ĐOẠN
 🟥 GIAI ĐOẠN 1 — FOUNDATIONAL BUILD (Ngày 1–30)
 
 Mục tiêu: đưa V10 từ “hình hài” → “chạy được bài thật”, ưu tiên ổn định và hiểu đúng.
 
-Tuần 1 (Ngày 1–7): Khởi tạo nền tảng
+### Tuần 1 (Ngày 1–7): Khởi tạo nền tảng
 
 Hoàn thiện 4 lõi:
 
@@ -43,13 +48,13 @@ Input → preprocess → segmentation → reasoning → error marking → output
 
 Tạo 50 bài test chuẩn để chạy liên tục.
 
-🔑 Kết quả:
+## 🔑 Kết quả:
 
 Pipeline hoạt động hoàn chỉnh theo quy trình.
 
 Tỉ lệ chấm đúng bước cuối: ~60%.
 
-Tuần 2 (Ngày 8–14): Nhận diện & Phân tách
+### Tuần 2 (Ngày 8–14): Nhận diện & Phân tách
 
 Tối ưu line segmentation (tự nhiên + dùng Arsenal khi cần).
 
@@ -67,13 +72,13 @@ Bắt đầu đọc công thức viết tay.
 
 Tạo chuẩn dữ liệu nội bộ (format JSON bài làm của HS).
 
-🔑 Kết quả:
+## 🔑 Kết quả:
 
 Tách dòng đúng ≥ 85% bài sạch.
 
 JSON hoá bài làm HS chạy ổn.
 
-Tuần 3 (Ngày 15–21): Hiểu – Chấm – Soi lỗi
+### Tuần 3 (Ngày 15–21): Hiểu – Chấm – Soi lỗi
 
 V10_Chính tự giải các bài toán đơn giản (L6–L7).
 
@@ -93,13 +98,13 @@ Thiếu điều kiện
 
 Bắt đầu highlight lên ảnh.
 
-🔑 Kết quả:
+## 🔑 Kết quả:
 
 Tỉ lệ chấm đúng toàn bài: 70–80%.
 
 Overlay lỗi lên ảnh hoạt động ổn định.
 
-Tuần 4 (Ngày 22–30): Tối ưu – Chạy thử nội bộ
+### Tuần 4 (Ngày 22–30): Tối ưu – Chạy thử nội bộ
 
 Chạy thử 200–300 bài thật từ trung tâm của thầy.
 
@@ -109,13 +114,13 @@ V10_Tuệ rút kinh nghiệm theo nhóm lỗi.
 
 Cải thiện phản hồi của V10_Tâm cho phù hợp HS nhỏ.
 
-🔑 Kết quả:
+## 🔑 Kết quả:
 
 Tỉ lệ chấm đúng tăng lên 80–85%.
 
 Các lỗi “ngu” (đọc nhầm số, sai dấu cơ bản) giảm mạnh.
 
-🟧 GIAI ĐOẠN 2 — CONTROLLED EXPANSION (Ngày 31–60)
+## 🟧 GIAI ĐOẠN 2 — CONTROLLED EXPANSION (Ngày 31–60)
 
 Mục tiêu: V10 sống trong môi trường thật với GV, trợ giảng – học từ thực tế nhiều hơn.
 
@@ -175,11 +180,11 @@ Ngắn – đúng – không làm HS tự ti.
 
 Trải nghiệm người dùng “mượt” và “đã”.
 
-🟩 GIAI ĐOẠN 3 — PRE-COMMERCIAL LAUNCH (Ngày 61–90)
+## 🟩 GIAI ĐOẠN 3 — PRE-COMMERCIAL LAUNCH (Ngày 61–90)
 
 Mục tiêu: hoàn thiện bản thương mại đầu tay – dùng được – thu phí được.
 
-Tuần 9–10 (Ngày 61–75): Chuẩn bị thương mại
+### Tuần 9–10 (Ngày 61–75): Chuẩn bị thương mại
 
 Tạo 3 gói dùng thử:
 
@@ -205,7 +210,7 @@ Kiểm thử lần cuối với 1–2 trung tâm.
 
 Bản thương mại hoàn chỉnh 95%.
 
-Tuần 11 (Ngày 76–83): V10 thích nghi thị trường
+### Tuần 11 (Ngày 76–83): V10 thích nghi thị trường
 
 Thu lỗi và phản hồi thực tế từ người dùng đầu tiên trả tiền.
 
@@ -223,7 +228,7 @@ Kiểm tra xem các “vũ khí” có cần kích hoạt tự động không.
 
 V10 đứng vững trước bài thật mọi độ khó phổ biến.
 
-Tuần 12 (Ngày 84–90): Chuẩn bị mở rộng – Chốt phiên bản 1.0
+### Tuần 12 (Ngày 84–90): Chuẩn bị mở rộng – Chốt phiên bản 1.0
 
 Khoá toàn bộ module lõi.
 
