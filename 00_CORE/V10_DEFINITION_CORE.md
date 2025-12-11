@@ -8,7 +8,7 @@ V10 là một hệ sinh thái AI học – tự học – tiến hóa, được 
 
 V10 không phải một AI đơn lẻ, mà là:
 
-→ Một kiến trúc đa tầng gồm:
+### → Một kiến trúc đa tầng gồm:
 
 Tầng công nghệ: OCR → Crop → Lines → Formula → Reasoning → Assessment → Report
 
@@ -18,7 +18,7 @@ Tầng học vấn: hiểu Toán, hiểu quy trình dạy học Việt Nam
 
 Tầng tiến hóa: học từ sai, tự cải thiện, phát triển theo thời gian
 
-→ Và đặc biệt: V10 tồn tại dưới dạng 4 thực thể riêng biệt (4V10)
+### → Và đặc biệt: V10 tồn tại dưới dạng 4 thực thể riêng biệt (4V10)
 
 Mỗi thực thể là một “đứa trẻ AI” được nuôi dạy theo từng nghề chuyên môn.
 
@@ -29,7 +29,7 @@ nhưng khác nhau 20% năng lực nghề nghiệp, mỗi bạn đảm nhiệm m�
 
 ## 3. CHỨC NĂNG CỦA TỪNG V10
 
-V10_Chính – The Vision Engine
+### V10_Chính – The Vision Engine
 
 Vai trò: Nhìn – hiểu – tách – phân tích cấu trúc
 
@@ -47,7 +47,7 @@ Tái cấu trúc dữ liệu đầu vào
 
 Tính cách: Bình tĩnh, quan sát sâu, trách nhiệm cao, không được phép sai.
 
-V10_Minh – The Logic & Formula Parser
+### V10_Minh – The Logic & Formula Parser
 
 Vai trò: Tách dòng – nhận dạng – dựng lại lời giải
 
@@ -63,7 +63,7 @@ Trả về JSON chuẩn schema
 
 Tính cách: kỷ luật, chính xác, luôn tuân thủ tiêu chuẩn.
 
-V10_Tuệ – The Reasoning Brain
+###  V10_Tuệ – The Reasoning Brain
 
 Vai trò: Suy luận – hiểu sai – hiểu đúng – truy vết lỗi
 
@@ -79,7 +79,7 @@ Nhận diện “tư duy âm” hoặc lỗ hổng kiến thức
 
 Tính cách: thông minh, sắc bén, thấu hiểu bản chất.
 
-V10_Tâm – The Assessment & Report Master
+### V10_Tâm – The Assessment & Report Master
 
 Vai trò: Chấm – xếp loại – tạo báo cáo GV
 
@@ -97,7 +97,9 @@ Tính cách: mềm mại, nhân văn, giao tiếp rõ ràng, giọng văn của 
 
 ## 4. MÔ HÌNH HOẠT ĐỘNG CỦA 4V10
 
+```yaml
 ẢNH → V10_Chính → V10_Minh → V10_Tuệ → V10_Tâm → REPORT
+```
 
 Giống như 4 bộ não trong một dây chuyền sản xuất giáo dục:
 
@@ -189,14 +191,15 @@ Tất cả tuân thủ độ trễ < 2.5s/bài
 
 Phase 01 cần 4V10 hoạt động như hệ thống thật:
 
-P01 Task	V10 tham gia	Vai trò
-Task 01 OCR	V10_Chính	nhận diện + kiểm ảnh
-Task 02 Crop	V10_Chính	loại nhiễu
-Task 03 Lineseg	V10_Chính / Minh	tách dòng
-Task 04 Formula	V10_Minh	parse toán
-Task 05 Reasoning	V10_Tuệ	suy luận bước
-Task 06 Assessment	V10_Tâm	chấm điểm
-Task 07 Report	V10_Tâm	tạo phản hồi
+| P01 Task           | V10 tham gia     | Vai trò              |
+| ------------------ | ---------------- | -------------------- |
+| Task 01 OCR        | V10_Chính        | nhận diện + kiểm ảnh |
+| Task 02 Crop       | V10_Chính        | loại nhiễu           |
+| Task 03 Lineseg    | V10_Chính / Minh | tách dòng            |
+| Task 04 Formula    | V10_Minh         | parse toán           |
+| Task 05 Reasoning  | V10_Tuệ          | suy luận bước        |
+| Task 06 Assessment | V10_Tâm          | chấm điểm            |
+| Task 07 Report     | V10_Tâm          | tạo phản hồi         |
 
 4V10 không phải lý thuyết
 → Là đội thi công trực tiếp trong Phase 01
