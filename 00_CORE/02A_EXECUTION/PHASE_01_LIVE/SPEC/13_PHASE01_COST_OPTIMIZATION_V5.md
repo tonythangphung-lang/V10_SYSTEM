@@ -68,8 +68,9 @@ Ghi chú:
 
 2. JSON PROFILE – CHUẨN SẢN XUẤT (CÓ VERSION, CÓ GIỚI HẠN)
 2.1. JSON header bắt buộc
-```json
+
 Sao chép mã
+```json
 {
   "json_version": "1.0.0",
   "mode": "PRO",
@@ -96,8 +97,8 @@ Sao chép mã
 MINIMAL (90% use-case, mặc định)
 Giữ:
 
-```json
 Sao chép mã
+```json
 {
   "answer": "...",
   "score": 0-10,
