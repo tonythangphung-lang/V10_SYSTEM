@@ -80,9 +80,9 @@ Ngắn, rõ, nhân văn
 3.1 JSON chuẩn cuối:
 ```json
 {
-  "metadata": {...},
-  "steps": [...],
-  "mistakes": [...],
+  "metadata": {},
+  "steps": [],
+  "mistakes": [],
   "score": 7.5,
   "feedback": "Con làm khá tốt..."
 }
