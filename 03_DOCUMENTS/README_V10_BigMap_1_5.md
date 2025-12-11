@@ -1,3 +1,4 @@
+```yaml
 V10_SYSTEM/
 │
 ├── 00_CORE/
@@ -52,7 +53,7 @@ V10_SYSTEM/
 │            └── Arsenal_INDEX.md
 │
 └── README_V10.md
-
+```
 > Phiên bản đã “khóa trục chính”, tập trung vào sản phẩm chấm bài,
 > không lan man sang các hướng chưa cần thiết.
 
