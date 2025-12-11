@@ -298,6 +298,7 @@ Load_peak = true
 Chỉ khi 1–3 OK thì mới được chuyển: PRO → FAST.
 
 7. LOGGING & SAMPLING – KHÔNG LÃNG PHÍ, KHÔNG MÙ
+   
 7.1. Nguyên tắc
 Không log full 100% (tốn tiền & khó xem).
 
@@ -305,14 +306,14 @@ Không sampling mù (bỏ mất lỗi hiếm nhưng nguy hiểm).
 
 Ưu tiên log case:
 
-C_MODE
+```C_MODE
 
 error_code ≠ OK
 
 human_review = true
 
 timeout_flag = 1
-
+```
 7.2. Strategy
 
 Sao chép mã
