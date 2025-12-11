@@ -4,7 +4,7 @@
 ---
 
 # 1. CẤU TRÚC BỘ TỨ (4V10)
-
+```yaml
       ┌───────────┐
       │   CHÍNH   │  (Executive / Final Decision)
       └─────┬─────┘
@@ -16,7 +16,7 @@
 └─────┘ └─────┘ └─────┘
 Logic Trực giác Lập luận sâu
 Rule Engine Sai quen Reconstruction
-
+```
 ---
 
 # 2. CHỨC NĂNG CỦA TỪNG LỚP
