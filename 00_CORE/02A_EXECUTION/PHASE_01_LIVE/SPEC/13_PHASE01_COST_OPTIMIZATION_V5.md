@@ -401,7 +401,6 @@ error_suspected = true
 
 Bật reasoning full.
 
-json
 Sao chép mã
 
 ```json
