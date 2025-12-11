@@ -346,7 +346,9 @@ Lưu ý:
 V5 không chốt KPI “từ trên trời”, mà gắn với Test Kit cụ thể.
 
 9. SAMPLE SCENARIO – CHẠY XUYÊN SUỐT (ĐỂ TRÍ TÂM TEST)
+
 9.1. Đề bài ví dụ
+
 Ảnh chụp vở ô ly, đề:
 
 “Tính: 2 + (-3)”
@@ -370,6 +372,7 @@ pattern_match = true
 arithmetic_simple = true
 
 9.2. Mode & profile
+
 mode = "PRO"
 
 json_profile = "MINIMAL" (vì case đơn giản)
@@ -377,6 +380,7 @@ json_profile = "MINIMAL" (vì case đơn giản)
 9.3. Kết quả JSON_MINIMAL
 
 Sao chép mã
+
 ```json
 {
   "json_version": "1.0.0",
@@ -399,6 +403,7 @@ Bật reasoning full.
 
 json
 Sao chép mã
+
 ```json
 {
   "json_version": "1.0.0",
