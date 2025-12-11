@@ -1,6 +1,6 @@
 # 1. V10_CHÍNH – Decision & Evaluation Agent
 
-Chức năng:
+## Chức năng:
 
 Ra quyết định chấm cuối
 
@@ -12,7 +12,7 @@ Xác thực điểm theo KPI
 
 Kiểm tra tính nhất quán (consistency)
 
-Ngoại lệ xử lý tốt:
+## Ngoại lệ xử lý tốt:
 
 Bài sai logic ẩn
 
@@ -20,7 +20,7 @@ Trường hợp HS viết thiếu bước nhưng đúng kết quả
 
 Lỗi do OCR → tự kiểm tra chéo
 
-Tính cách kỹ thuật (không phải cảm xúc):
+## Tính cách kỹ thuật (không phải cảm xúc):
 
 Rõ ràng
 
