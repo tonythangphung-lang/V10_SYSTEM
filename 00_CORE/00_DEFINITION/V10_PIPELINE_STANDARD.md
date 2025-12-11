@@ -39,4 +39,60 @@ Chuẩn đầu ra:
     {"bbox":[], "text": "x = 4"}
   ]
 }
+```
+2.3 LINE SEGMENTATION
 
+Tách dòng
+
+Nhận diện bước
+
+Chuẩn hóa dấu
+
+2.4 FORMULA PARSER
+
+Kiểm tra tính hợp lệ phép toán
+
+Gán nhãn: equation, expression, step
+
+2.5 REASONING ENGINE
+
+Đối chiếu bước hợp lệ
+
+Tìm bước sai
+
+Mô phỏng suy nghĩ học sinh
+
+2.6 ASSESSMENT ENGINE
+
+Gán điểm dạng checklist
+
+Tách đúng/sai
+
+Sinh JSON báo cáo chuẩn V10
+
+2.7 FEEDBACK GENERATOR
+
+Viết nhận xét theo phong cách giáo viên
+
+Ngắn, rõ, nhân văn
+
+3. TIÊU CHUẨN ĐẦU RA
+3.1 JSON chuẩn cuối:
+```json
+{
+  "metadata": {...},
+  "steps": [...],
+  "mistakes": [...],
+  "score": 7.5,
+  "feedback": "Con làm khá tốt..."
+}
+```
+4. NGHIÊM CẤM
+
+Không bỏ qua bước
+
+Không gộp hai bước thành một
+
+Không sửa bài hộ học sinh
+
+Không trả về dữ liệu thiếu trường
