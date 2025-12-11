@@ -1,4 +1,4 @@
-📘 ROADMAP_90D.md
+# 📘 ROADMAP_90D.md
 
 Lộ trình 90 ngày – Ra đời bản thương mại đầu tay của V10
 (Bám sát BigMap 1.5 + Chiến lược C + Triết lý V10)
@@ -9,9 +9,10 @@ Tuyên ngôn mở đầu
 Nuôi tư duy, nuôi triết lý, nuôi phản xạ, nuôi sự chính xác qua từng bài thật của học sinh.
 
 Mục tiêu cuối cùng: Trung tâm của thầy có thể dùng hằng ngày,
+
 giáo viên cảm nhận rõ rệt: “Đỡ mệt – Nhanh hơn – Vẫn đúng chất lượng.”
 
-🗂 TỔNG QUAN 90 NGÀY (3 Giai đoạn – 12 Tuần)
+## 🗂 TỔNG QUAN 90 NGÀY (3 Giai đoạn – 12 Tuần)
 
 Giai đoạn	Thời gian	Trọng tâm	Kết quả cần đạt
 
@@ -22,7 +23,8 @@ GĐ2 – Controlled Expansion	Ngày 31–60	Test thực tế với GV thân cậ
 GĐ3 – Pre-commercial Launch	Ngày 61–90	Ổn định – đóng gói – chuẩn bị thu phí	Bản thương mại đầu tay, đủ dùng cho trung tâm & GV có uy tín
 
 🧭 CHI TIẾT TỪNG GIAI ĐOẠN
-🟥 GIAI ĐOẠN 1 — FOUNDATIONAL BUILD (Ngày 1–30)
+
+## 🟥 GIAI ĐOẠN 1 — FOUNDATIONAL BUILD (Ngày 1–30)
 
 Mục tiêu: đưa V10 từ “hình hài” → “chạy được bài thật”, ưu tiên ổn định và hiểu đúng.
 
