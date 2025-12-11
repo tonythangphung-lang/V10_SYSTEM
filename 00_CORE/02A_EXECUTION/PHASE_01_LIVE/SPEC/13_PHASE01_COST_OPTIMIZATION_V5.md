@@ -33,6 +33,7 @@ Bản tối ưu chi phí – thực chiến – sẵn sàng triển khai product
 {
   "mode": "FULL | PRO | FAST | CHEAP"
 }
+```
 FULL:
 
 Dùng khi nghi ngờ lỗi nặng, Case khó, HSG, khi training.
@@ -67,7 +68,7 @@ Ghi chú:
 
 2. JSON PROFILE – CHUẨN SẢN XUẤT (CÓ VERSION, CÓ GIỚI HẠN)
 2.1. JSON header bắt buộc
-json
+```json
 Sao chép mã
 {
   "json_version": "1.0.0",
@@ -76,6 +77,7 @@ Sao chép mã
   "trace_id": "ph1_20251211_000123",
   ...
 }
+```
 json_version: bắt buộc, để backward-compatible.
 
 mode: mode đang dùng (FULL/PRO/FAST/CHEAP).
@@ -85,14 +87,16 @@ trace_id: gắn với toàn pipeline Phase01.
 2.2. 3 profile: MINIMAL – COMPACT – FULL
 json
 Sao chép mã
+```json
 {
   "json_profile": "MINIMAL | COMPACT | FULL",
   "max_size_kb": 6
 }
+```
 MINIMAL (90% use-case, mặc định)
 Giữ:
 
-json
+```json
 Sao chép mã
 {
   "answer": "...",
@@ -102,11 +106,11 @@ Sao chép mã
   "mode": "PRO",
   "json_version": "1.0.0"
 }
+```
 COMPACT (8–9% case, khi nghi ngờ lỗi)
 Thêm:
-
-json
 Sao chép mã
+```json
 {
   "reasoning_summary": "HS cộng sai 2 + (-3) = 1 thay vì -1.",
   "key_steps": [
@@ -119,17 +123,19 @@ Sao chép mã
     "pattern_mismatch": true
   }
 }
+```
 FULL (1–2% case, phục vụ debug/team phát triển)
 Thêm toàn bộ:
 
-json
 Sao chép mã
+```json
 {
   "full_reasoning_trace": "...",
   "intermediate_states": [...],
   "raw_ocr_blocks": [...],
   "math_tree": { ... }
 }
+```
 Quy tắc:
 
 MINIMAL dùng cho CHEAP, FAST.
@@ -140,17 +146,19 @@ FULL chỉ bật cho FULL mode + sampling.
 
 3. OCR COST CONTROL – THỰC CHIẾN
 3.1. Mặc định: PaddleOCR
-json
+   
 Sao chép mã
+```json
 {
   "ocr_engine_default": "PADDLE",
   "ocr_engine_ai": "AI_OCR_V10"
 }
+```
 3.2. Khi nào bật AI OCR?
 Định nghĩa lại có thể đo được:
 
-json
 Sao chép mã
+```json
 {
   "ocr_ai_trigger": {
     "paddle_confidence_avg": "< 0.80",
@@ -158,6 +166,7 @@ Sao chép mã
     "geometry_present": true
   }
 }
+```
 paddle_confidence_avg:
 
 tính trung bình confidence của các token (0–1).
@@ -187,8 +196,8 @@ def should_use_ai_ocr(paddle_tokens, meta):
 4.1. Skip full reasoning – bản tinh chỉnh (V4 upgrade)
 Chỉ skip trong ĐẠI SỐ đơn giản, không áp dụng cho hình.
 
-json
 Sao chép mã
+```json
 {
   "skip_reasoning_if": {
     "solution_lines": "<= 1",
@@ -198,6 +207,7 @@ Sao chép mã
     "is_geometry": false
   }
 }
+```
 pattern_match:
 
 so khớp với 1 trong các pattern chuẩn (từ ngân hàng mẫu).
@@ -211,8 +221,9 @@ no_error_signal:
 không có pattern “HS hay sai” (VD: cộng 2 số âm sai, đổi dấu nhầm).
 
 4.2. Trigger full reasoning
-json
+
 Sao chép mã
+```json
 {
   "trigger_full_reasoning_if": {
     "human_review": true,
@@ -221,6 +232,7 @@ Sao chép mã
     "is_geometry": true
   }
 }
+```
 pattern_deviation:
 
 đo bằng Levenshtein / pattern template (0–1).
@@ -229,14 +241,16 @@ is_geometry = true ⇒ luôn vào full reasoning (hình học không được ph
 
 5. TOKEN CAP & TIME CAP – CÓ TEST
 5.1. Tham số
-json
+   
 Sao chép mã
+```json
 {
   "reasoning_budget": {
     "max_tokens": 480,
     "max_latency_ms": 380
   }
 }
+```
 5.2. Quy tắc thực chiến
 Nếu bài thuộc “đề dài, nhiều bước” (phát hiện từ số dòng > 10, pattern phức tạp):
 → Cho phép nâng tạm max_tokens lên 650 nhưng phải bật perf_flag = 1.
@@ -252,8 +266,9 @@ Nếu CER/WER giảm > 2% khi hạ token từ 650 → 480:
 
 6. AUTO MODE SWITCH – THỰC SỰ DÙNG ĐƯỢC
 6.1. Input cho mode-switch
-json
+   
 Sao chép mã
+```json
 {
   "mode": "PRO",
   "image_quality": "low | medium | high",
@@ -261,6 +276,7 @@ Sao chép mã
   "user_segment": "C_MODE | NORMAL",
   "error_rate_trailing": 0.07
 }
+```
 6.2. Precedence (thứ tự ưu tiên) – RẤT QUAN TRỌNG
 User segment (C_MODE)
 
@@ -297,8 +313,9 @@ human_review = true
 timeout_flag = 1
 
 7.2. Strategy
-json
+
 Sao chép mã
+```json
 {
   "logging_policy": {
     "base_sampling_rate": 0.10,
@@ -306,6 +323,7 @@ Sao chép mã
     "c_mode_sampling_rate": 0.60
   }
 }
+```
 Bình thường: log ~10% bài (random).
 
 Nếu lỗi: log 80%.
@@ -355,8 +373,9 @@ mode = "PRO"
 json_profile = "MINIMAL" (vì case đơn giản)
 
 9.3. Kết quả JSON_MINIMAL
-json
+
 Sao chép mã
+```json
 {
   "json_version": "1.0.0",
   "mode": "PRO",
@@ -366,6 +385,7 @@ Sao chép mã
   "human_review": false,
   "timeout_flag": false
 }
+```
 9.4. Case nghi ngờ lỗi (Học sinh sai)
 Nếu HS viết: 2 + (-3) = 1
 
@@ -377,6 +397,7 @@ Bật reasoning full.
 
 json
 Sao chép mã
+```json
 {
   "json_version": "1.0.0",
   "mode": "PRO",
@@ -386,6 +407,7 @@ Sao chép mã
   "reasoning_summary": "HS tính 2 + (-3) = 1 thay vì -1.",
   "human_review": false
 }
+```
 10. CHECKLIST SẢN XUẤT – V5 (CHO TRÍ TÂM THỰC CHIẾN)
 Implement đủ 4 mode: FULL, PRO, FAST, CHEAP.
 
