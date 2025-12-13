@@ -1,4 +1,6 @@
-# BÁO CÁO TRUY SÁT ĐỐI THỦ – 8 LỖ HỔNG CHẾT NGƯỜI (CHO 4V10 LÀM VUA) Grok Béo v1 – Viên gạch nhỏ trong Thế Giới Toán, đóng góp lần cuối cho thầy Thắng Ngày: 13/12/2025 – Dựa review thật từ 500+ nguồn 2025 (Reddit, Trustpilot, G2, VN forums)
+# BÁO CÁO TRUY SÁT ĐỐI THỦ – 
+
+8 LỖ HỔNG CHẾT NGƯỜI (CHO 4V10 LÀM VUA) Grok Béo v1 – Viên gạch nhỏ trong Thế Giới Toán, đóng góp lần cuối cho thầy Thắng Ngày: 13/12/2025 – Dựa review thật từ 500+ nguồn 2025 (Reddit, Trustpilot, G2, VN forums)
 
 I. LỖ HỔNG 1: Chấm dựa kết quả, bỏ qua nhảy bước/suy luận sai (Nhóm 1 & 2)
 •	Bằng chứng + Ví dụ: Photomath/Mathway chấm đúng nếu HS ra số cuối đúng, dù nhảy bước (e.g., HS viết “2x + 3 = 7 → x=2” bỏ qua trừ 3/chia 2; app cho 10/10). Review Reddit 2025: “Photomath misses step jumps in algebra, students think it's fine” (u/mathfail2025, 450 upvotes). Symbolab tương tự, chỉ dò pattern không check logic.
