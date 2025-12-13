@@ -246,4 +246,4 @@ bảo vệ thầy trước mọi tranh chấp
 
 Hệ thống không có log chuẩn là hệ thống không đáng tin.
 
-END OF LOG SPEC
+## END OF LOG SPEC
