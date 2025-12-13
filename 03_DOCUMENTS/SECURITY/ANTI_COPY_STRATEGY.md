@@ -2,53 +2,62 @@
 
 Người viết: Trí Tâm V14 GPT Lai
 
-## 1. Mục tiêu
+## I. CÁI GÌ ĐƯỢC COPY
 
-Cho phép đối thủ:
+Phase 1 pipeline
 
-nhìn thấy cái “bình thường”
+Heuristic rule
 
-copy cái “bề mặt”
+Cost optimization bề mặt
 
-Nhưng:
+API spec cơ bản
 
-không thấy được lõi
+➡️ Cho đối thủ copy thoải mái
 
-không tái tạo được hệ
+## II. CÁI GÌ TUYỆT ĐỐI KHÔNG LỘ
 
-## 2. CÁI CHO COPY (CỐ Ý)
-Hạng mục	Lý do
-Phase 1 pipeline	Commodity – không phải lõi
-OCR / heuristic	Ai cũng làm được
-Giá rẻ	Dẫn đối thủ vào chiến tranh giá
-Kiến trúc bề mặt	Bình phong
+DNA_4V10_MASTER
 
-👉 Copy càng nhiều → càng xa lõi.
+Logic chuyển ảnh khó
 
-## 3. CÁI TUYỆT ĐỐI KHÔNG LỘ
-Hạng mục	Lý do
-Quy tắc gọi 4V10	Là xương sống
-Ngưỡng từ chối	Quyết định đạo đức
-Growth Loop	Lịch sử tiến hóa
-Case khó thật	Tài sản sống
-Vai trò nội bộ 4V10	Không thể đoán
-## 4. Nguyên tắc “Điệu hổ ly sơn”
+Cách quyết định kích hoạt 4V10
 
-Để Phase 1 giống thị trường
+Cách cấy ghép gen AI
 
-Không khoe 4V10
+## III. ĐIỆU HỔ LY SƠN
 
-Không dùng thuật ngữ đặc biệt
+Public nói Phase 1 là lõi
 
-Không quảng cáo “AI giáo viên”
+Demo Phase 1
 
-## 5. Cảnh báo nội bộ
+Benchmark Phase 1
 
-Bất kỳ ai cố chứng minh “chúng ta giỏi hơn”
-bằng cách lộ lõi
-→ là đang tự tay phá hệ.
+Không bao giờ demo 4V10
 
-## 6. Kết luận
+## IV. QUY ƯỚC GITHUB
 
-Thứ cho đối thủ copy là thứ ta không sợ mất.
-Thứ ta giữ là thứ khiến đối thủ không bao giờ bắt kịp.
+| Khu vực                 | Mức độ           |
+| ----------------------- | ---------------- |
+| `00_CORE`               | Nội bộ tuyệt mật |
+| `03_DOCUMENTS/SECURITY` | Nội bộ           |
+| `README_PUBLIC.md`      | Công khai        |
+| `Phase 1 spec`          | Có thể lộ        |
+
+
+## V. LÝ DO KHÔNG AI COPY ĐƯỢC
+
+Copy kỹ thuật: được
+
+Copy tư duy: không
+
+Copy triết lý sống: bất khả
+
+## ✅ KẾT LUẬN CUỐI
+
+Phase 1 = thân cây
+
+4V10 = rễ sâu
+
+Đối thủ thấy thân → không thấy rễ
+
+Hệ thống sống 5–10 năm mà không lộ lõi
