@@ -108,10 +108,11 @@ Mỗi ảnh xử lý **bắt buộc** sinh 1 record log chuẩn.
   }
 }
 ```
-3) LOG EVENT CẤP PHIÊN (SESSION / BATCH LOG)
+## 3) LOG EVENT CẤP PHIÊN (SESSION / BATCH LOG)
 
 Dùng để đánh giá hành vi hệ thống theo buổi/ngày/tháng.
 
+```json
 {
   "session_id": "uuid-v4",
   "start_time": "ISO-8601",
@@ -144,8 +145,9 @@ Dùng để đánh giá hành vi hệ thống theo buổi/ngày/tháng.
   }
 }
 ```
-4) METRIC BẮT BUỘC PHẢI THEO DÕI (KPI CỐT LÕI)
-4.1 KPI VẬN HÀNH (PHASE 1)
+## 4) METRIC BẮT BUỘC PHẢI THEO DÕI (KPI CỐT LÕI)
+
+### 4.1 KPI VẬN HÀNH (PHASE 1)
 
 | Metric          | Ý nghĩa         | Ngưỡng cảnh báo           |
 | --------------- | --------------- | ------------------------- |
@@ -154,7 +156,7 @@ Dùng để đánh giá hành vi hệ thống theo buổi/ngày/tháng.
 | REJECT_ratio    | % REJECT        | > 10% (xem input quality) |
 | avg_time_ms     | thời gian xử lý | > SLA                     |
 
-4.2 KPI CHIẾN LƯỢC (BẢO VỆ 4V10)
+### 4.2 KPI CHIẾN LƯỢC (BẢO VỆ 4V10)
 
 | Metric              | Ý nghĩa         | Ngưỡng đỏ     |
 | ------------------- | --------------- | ------------- |
@@ -167,11 +169,10 @@ Dùng để đánh giá hành vi hệ thống theo buổi/ngày/tháng.
 Nếu to_4v10_ratio tăng, KHÔNG được:
 
 hạ flag
-
 ép OK
 Mà phải cải thiện input / Phase 1.
 
-5) METRIC ĐẠO ĐỨC & UY TÍN
+## 5) METRIC ĐẠO ĐỨC & UY TÍN
 
 Các chỉ số không được phép xấu đi theo thời gian:
 
@@ -183,7 +184,7 @@ Các chỉ số không được phép xấu đi theo thời gian:
 
 👉 Những metric này phải được tag thủ công từ phản hồi thực tế.
 
-6) LOG PHỤC VỤ AUDIT & TRANH CHẤP
+## 6) LOG PHỤC VỤ AUDIT & TRANH CHẤP
 
 Khi có khiếu nại:
 
@@ -200,7 +201,7 @@ judgement_reason
 Nếu không truy xuất được:
 → hệ thống mất quyền bảo vệ mình.
 
-7) CHỐNG GIAN LẬN & LÁCH HỆ
+## 7) CHỐNG GIAN LẬN & LÁCH HỆ
 
 Cấm:
 
@@ -216,7 +217,7 @@ có manual_override = true
 
 ghi rõ operator_id + lý do
 
-8) QUY TRÌNH TỐI ƯU DỰA TRÊN LOG (KHÔNG PHÁ CHIẾN LƯỢC)
+## 8) QUY TRÌNH TỐI ƯU DỰA TRÊN LOG (KHÔNG PHÁ CHIẾN LƯỢC)
 
 Thứ tự đúng:
 
@@ -230,7 +231,7 @@ Cuối cùng mới xét threshold
 
 Không được đảo ngược.
 
-9) KẾT LUẬN
+## 9) KẾT LUẬN
 
 Log không phải để báo cáo.
 Log là để:
