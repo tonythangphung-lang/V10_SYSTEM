@@ -1,5 +1,4 @@
 
-```md
 # PHASE01_JUDGEMENT_POLICY
 ## (Chính sách ra phán quyết của Phase 1: OK / UNCERTAIN / REJECT)
 
