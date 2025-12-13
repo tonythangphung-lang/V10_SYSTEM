@@ -16,7 +16,8 @@ Không phải chatbot nói chuyện
 xuất hiện khi hệ thống chạm giới hạn.
 
 ## 3. Vai trò trong 10 năm tới
-Năm 1–3
+
+### Năm 1–3
 
 Xử lý ca khó
 
@@ -24,7 +25,7 @@ Học từ lỗi Phase 1
 
 Đóng vai trò “bộ não phản biện”
 
-Năm 3–5
+### Năm 3–5
 
 Trở thành chuẩn chấm cuối
 
@@ -32,7 +33,7 @@ Giải quyết tranh chấp
 
 Dùng trong bài toán rủi ro cao
 
-Năm 5–10
+### Năm 5–10
 
 AI giám khảo
 
