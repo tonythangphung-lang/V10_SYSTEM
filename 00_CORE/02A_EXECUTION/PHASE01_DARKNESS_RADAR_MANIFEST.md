@@ -165,7 +165,7 @@ Mỗi output Phase 1 phải có:
 ```
 Không có log = không được lên production.
 
-7) CƠ CHẾ “KHÔNG LÁCH” (ANTI-GAMING)
+## 7) CƠ CHẾ “KHÔNG LÁCH” (ANTI-GAMING)
 
 Cấm:
 
@@ -177,7 +177,7 @@ tắt log để giảm audit
 
 Nếu cần override: chỉ được phép ở dev/staging kèm trace id và lý do.
 
-8) KẾT LUẬN
+## 8) KẾT LUẬN
 
 Darkness Radar là tường thành uy tín.
 
@@ -185,4 +185,4 @@ Nếu Radar yếu đi → hệ chết vì sai âm thầm.
 
 Nếu Radar mạnh đúng chỗ → Phase 1 sống lâu, 4V10 được bảo vệ.
 
-END OF MANIFEST
+# END OF MANIFEST
