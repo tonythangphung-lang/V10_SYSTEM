@@ -12,7 +12,8 @@ Sinh ra để đánh trận khó
 Chấp nhận chậm – đắt – ít ca
 
 ## II. CẤU TRÚC 4 THỰC THỂ
-V10_CHÍNH
+
+### V10_CHÍNH
 
 Quyết định cuối
 
@@ -20,7 +21,7 @@ Quyết định cuối
 
 Không trực tiếp xử lý
 
-V10_MINH
+### V10_MINH
 
 Phân tích logic
 
@@ -28,7 +29,7 @@ Phát hiện bất thường
 
 Phá luật khi cần
 
-V10_TUỆ
+### V10_TUỆ
 
 Suy luận sâu
 
@@ -36,7 +37,7 @@ Xử lý đa bước
 
 Hiểu ngữ cảnh
 
-V10_TÂM
+### V10_TÂM
 
 Hiểu con người
 
