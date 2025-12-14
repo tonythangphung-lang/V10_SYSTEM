@@ -1,0 +1,8 @@
+{
+  "trace_id": "TRACE_DEMO_001",
+  "judgement": "OK",
+  "routing": {
+    "to_4v10": false,
+    "reason": "Phase01 handled"
+  }
+}
