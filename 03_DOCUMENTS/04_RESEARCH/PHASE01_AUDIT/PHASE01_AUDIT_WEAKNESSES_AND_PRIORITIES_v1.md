@@ -45,4 +45,125 @@ Báo cáo **không nhằm phê phán cá nhân**, mà nhằm:
 - Tổn hại trực tiếp đến uy tín giáo dục
 
 **Yêu cầu bắt buộc**
-- Phải có trạng thái:
+- Phải có trạng thái: judgement_state = ACCEPT | UNCERTAIN | REJECT
+
+- Khi REJECT:
+- Không trả đáp án
+- Yêu cầu giáo viên xem lại
+- Ghi log lý do từ chối
+
+**Mức độ ưu tiên**
+- 🔴🔴🔴 — BẮT BUỘC xử lý trước mọi việc khác
+
+---
+
+### 🔴 2. DECISION TRACE — LOG GIẢI TRÌNH (ƯU TIÊN SỐ 2)
+
+**Hiện trạng**
+- Có log kỹ thuật
+- Không đủ để trả lời câu hỏi: “Vì sao hệ thống kết luận như vậy?”
+
+**Rủi ro**
+- Không giải trình được với giáo viên / phụ huynh
+- Không truy vết được nguyên nhân khi xảy ra lỗi
+
+**Yêu cầu bắt buộc**
+- Mỗi bài chấm phải có:
+- decision_id
+- các bước suy luận chính
+- confidence theo từng bước
+- lý do ACCEPT / REJECT / UNCERTAIN
+- kết luận cuối cùng
+
+**Mức độ ưu tiên**
+- 🔴🔴🔴 — Chỉ đứng sau HARD STOP
+
+---
+
+### 🔴 3. REPRODUCIBILITY — CHẠY LẶP ỔN ĐỊNH (ƯU TIÊN SỐ 3)
+
+**Hiện trạng**
+- Chưa có bằng chứng chạy lặp ổn định
+- Chưa test có kiểm soát trên cùng tập dữ liệu
+
+**Rủi ro**
+- Kết quả không nhất quán theo thời gian
+- Không thể xác định lỗi hệ thống hay lỗi dữ liệu
+
+**Yêu cầu bắt buộc**
+- Một tập ảnh cố định
+- Chạy lặp ≥ 10 lần
+- Kết quả không thay đổi bản chất
+
+**Mức độ ưu tiên**
+- 🔴🔴 — Sau khi hoàn tất 2 mục trên
+
+---
+
+## IV. THỨ TỰ ƯU TIÊN BẮT BUỘC (KHÓA CỨNG)
+
+Trí Tâm 15 **chỉ được xử lý theo thứ tự**:
+
+1. HARD STOP  
+2. DECISION TRACE  
+3. REPRODUCIBILITY  
+
+❌ Không xử lý:
+- Guardrail Mode
+- Adversarial Cases
+- Tối ưu hiệu năng
+
+cho tới khi **3 mục trên hoàn tất**.
+
+---
+
+## V. QUY ĐỊNH BÁO CÁO NGƯỢC (BẮT BUỘC)
+
+Sau mỗi mục xử lý xong, Trí Tâm 15 phải gửi **01 báo cáo riêng**.
+
+### Cấu trúc báo cáo phản hồi bắt buộc:
+
+TÊN MỤC ĐÃ XỬ LÝ:
+
+ĐÃ LÀM ĐƯỢC GÌ:
+
+...
+
+CHƯA LÀM ĐƯỢC GÌ:
+
+...
+
+BẰNG CHỨNG:
+
+Ảnh log / file log / output mẫu
+
+ĐÁNH GIÁ MỨC ĐỘ:
+
+Đạt / Chưa đạt (theo tiêu chí giáo dục)
+
+
+❌ Không báo miệng  
+❌ Không gom nhiều mục trong một báo cáo  
+
+---
+
+## VI. QUYỀN QUYẾT ĐỊNH CUỐI
+
+- Người viết báo cáo: **Không có quyền duyệt**
+- Người xử lý kỹ thuật: **Không có quyền quyết định sử dụng**
+- Quyền quyết định cuối: **Thầy Thắng**
+
+Dựa trên:
+- Báo cáo
+- Bằng chứng
+- Mức độ an toàn giáo dục
+
+---
+
+## VII. GHI CHÚ LỊCH SỬ
+
+- Báo cáo này được lập tại thời điểm Phase01_V6_1
+- Dùng làm tài liệu tham chiếu cho các Phase sau
+- Không chỉnh sửa nội dung gốc
+
+
