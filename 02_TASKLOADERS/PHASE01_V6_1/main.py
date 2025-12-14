@@ -37,3 +37,8 @@ def run_pipeline(image_path: str):
     )
 
     return output
+
+if __name__ == "__main__":
+    result = run_pipeline("sample_images/demo_02.jpg")
+    print("PIPELINE RESULT:", result)
+
