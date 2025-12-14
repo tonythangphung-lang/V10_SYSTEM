@@ -1,4 +1,12 @@
 import json
+from intake.image_quality_gate import check_image_quality
+from ocr.ocr_engine import run_ocr
+from darkness_radar.radar import run_darkness_radar
+from invariants.invariant_check import check_invariants
+from judgement.judgement_engine import judge
+from routing.routing_logic import route_case
+from output.formatter import format_output
+from logging.production_logger import log_production
 from pathlib import Path
 # các import khác giữ nguyên
 
