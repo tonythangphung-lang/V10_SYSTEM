@@ -79,7 +79,7 @@ Cập nhật lại DNA/heuristic cho 4V10.
 
 Kết quả xuất: FAILURE_POSTMORTEMS.md
 
-##b= 4) KHÓA ANTI-COPY
+### 4) KHÓA ANTI-COPY
 
 Quyết định cái gì cho lộ / cái gì cấm lộ:
 
