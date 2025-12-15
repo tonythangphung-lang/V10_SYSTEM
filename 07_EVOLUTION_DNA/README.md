@@ -1,4 +1,4 @@
-# README.md — EVOLUTION DNA OF TRÍ TÂM
+# EVOLUTION DNA OF TRÍ TÂM
 
 Đây không phải là thư mục code.
 Đây là gia phả trí tuệ.
