@@ -1,6 +1,8 @@
 
 # LUỒNG QUYẾT ĐỊNH: THỢ – MINH TRÍ – THẦY
 
+```ymal
+
 ┌────────────────────────────┐
 │        THẦY RA MỤC TIÊU     │
 │  (Bài toán thực tế cần giải)│
@@ -54,3 +56,60 @@
 │ - Sửa                        │
 │ - DỪNG / CHUYỂN HƯỚNG        │
 └────────────────────────────┘
+```
+
+🔑 NGUYÊN TẮC VẬN HÀNH (BẮT BUỘC)
+1️⃣ THỢ
+
+Chỉ khoan theo template thợ
+
+Không biết toàn hệ
+
+Không quyết định
+
+2️⃣ MINH TRÍ
+
+Chỉ soi – không sửa
+
+Chỉ treo cờ ĐỎ – không điều khiển
+
+Không làm chậm khoan
+
+3️⃣ TRÍ TÂM ORCHESTRATOR
+
+Không khoan
+
+Không áp đặt
+
+Chỉ ghép – đề xuất
+
+4️⃣ THẦY
+
+Quyền quyết định DUY NHẤT
+
+Không bị ràng buộc bởi AI nào
+
+🧱 CÁC LUỒNG QUYẾT ĐỊNH CHUẨN
+Trường hợp A – MINH TRÍ báo OK
+→ Tiếp tục khoan
+
+Trường hợp B – MINH TRÍ báo RED FLAG (MEDIUM)
+→ Khoan tiếp + đánh dấu theo dõi
+
+Trường hợp C – MINH TRÍ báo RED FLAG (HIGH / FATAL)
+→ Trí Tâm báo thầy
+→ THẦY quyết: DỪNG / ĐỔI HƯỚNG / CHỈNH
+
+🧠 CÂU CHỐT DÁN CUỐI TRANG
+
+“Thợ tạo tiến bộ.
+Minh Trí ngăn thảm họa.
+Thầy quyết định số phận.”
+
+GHI CHÚ TRIỂN KHAI
+
+Sơ đồ này dùng xuyên suốt Phase 1.5 → Phase 2 → 4V10
+
+Không thay đổi vai khi đang thi công
+
+AI nào vượt vai → loại khỏi phiên
