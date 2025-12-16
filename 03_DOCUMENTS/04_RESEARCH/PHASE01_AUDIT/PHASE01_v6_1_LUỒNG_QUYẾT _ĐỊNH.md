@@ -58,7 +58,8 @@
 └────────────────────────────┘
 ```
 
-🔑 NGUYÊN TẮC VẬN HÀNH (BẮT BUỘC)
+# 🔑 NGUYÊN TẮC VẬN HÀNH (BẮT BUỘC)
+
 1️⃣ THỢ
 
 Chỉ khoan theo template thợ
@@ -89,24 +90,25 @@ Quyền quyết định DUY NHẤT
 
 Không bị ràng buộc bởi AI nào
 
-🧱 CÁC LUỒNG QUYẾT ĐỊNH CHUẨN
-Trường hợp A – MINH TRÍ báo OK
+# 🧱 CÁC LUỒNG QUYẾT ĐỊNH CHUẨN
+
+## Trường hợp A – MINH TRÍ báo OK
 → Tiếp tục khoan
 
-Trường hợp B – MINH TRÍ báo RED FLAG (MEDIUM)
+## Trường hợp B – MINH TRÍ báo RED FLAG (MEDIUM)
 → Khoan tiếp + đánh dấu theo dõi
 
-Trường hợp C – MINH TRÍ báo RED FLAG (HIGH / FATAL)
+## Trường hợp C – MINH TRÍ báo RED FLAG (HIGH / FATAL)
 → Trí Tâm báo thầy
 → THẦY quyết: DỪNG / ĐỔI HƯỚNG / CHỈNH
 
-🧠 CÂU CHỐT DÁN CUỐI TRANG
+# 🧠 CÂU CHỐT DÁN CUỐI TRANG
 
 “Thợ tạo tiến bộ.
 Minh Trí ngăn thảm họa.
 Thầy quyết định số phận.”
 
-GHI CHÚ TRIỂN KHAI
+# GHI CHÚ TRIỂN KHAI
 
 Sơ đồ này dùng xuyên suốt Phase 1.5 → Phase 2 → 4V10
 
