@@ -1,5 +1,5 @@
 
-# LUỒNG QUYẾT ĐỊNH: THỢ – MINH TRÍ V15 (gốc, A, B, C), V16, V17 – THẦY
+# LUỒNG QUYẾT ĐỊNH: THỢ TTÍ TÂM V15 (gốc, A, B, C), V16, V17 – MINH TRÍ  – THẦY
 
 ```ymal
 
