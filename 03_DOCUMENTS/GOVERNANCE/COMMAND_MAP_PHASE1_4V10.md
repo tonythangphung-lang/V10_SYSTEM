@@ -1,5 +1,5 @@
 COMMAND_MAP_PHASE1_4V10
-
+```yaml
                     THẦY THẮNG
                         │
                 (Quyết định cuối)
@@ -21,3 +21,13 @@ COMMAND_MAP_PHASE1_4V10
 
 GIÁM SÁT (KHÔNG RA LỆNH):
 Minh Trí V3 / V2 / V1 ── Orion
+```
+✅ TRẠNG THÁI
+
+Vai trò đã khóa
+
+Không AI nào chồng quyền
+
+Đủ rõ để thi công thật
+
+Đủ chặt để không loạn khi thiếu ngữ cảnh
