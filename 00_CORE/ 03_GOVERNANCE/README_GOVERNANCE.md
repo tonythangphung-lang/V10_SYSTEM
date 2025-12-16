@@ -1,21 +1,14 @@
-# README_GOVERNANCE.md
+# GOVERNANCE – CORE RULES
 
-(File cửa ngõ – AI mở vào là hiểu ngay)
+Đây là bộ luật gốc của toàn bộ dự án Phase01 + 4V10.
 
-Nội dung chính:
+MỌI AI – MỌI FILE – MỌI QUYẾT ĐỊNH
+đều phải tuân theo thư mục này.
 
-Mục tiêu governance: giữ đội hình ổn định khi thi công
+- Không diễn giải lại luật
+- Không sửa luật khi chưa có quyết định của Thầy
+- Mọi xung đột → áp dụng CONFLICT_RESOLUTION_PROTOCOL
 
-Nguyên tắc:
+Nếu có mâu thuẫn giữa tài liệu:
+→ 00_CORE/GOVERNANCE LUÔN ĐÚNG.
 
-Không AI nào vừa thi công vừa ra quyết định cuối
-
-Không AI nào tự mở rộng phạm vi ngoài vai trò
-
-Phân biệt rõ:
-
-Quyết định chiến lược
-
-Quyết định kỹ thuật
-
-Quyết định triển khai
