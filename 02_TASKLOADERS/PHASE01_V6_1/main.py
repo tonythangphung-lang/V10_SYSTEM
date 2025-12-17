@@ -39,6 +39,9 @@ def run_pipeline(image_path: str):
     return output
 
 if __name__ == "__main__":
-    result = run_pipeline("sample_images/demo_02.jpeg")
-    print("PIPELINE RESULT:", result)
+    for i in range(1, 11):
+        image_path = f"sample_images/IMG_{i:03d}.jpg"
+        print("\n=== RUN:", image_path, "===")
+        result = run_pipeline(image_path)
+        print("PIPELINE RESULT:", result)
 
