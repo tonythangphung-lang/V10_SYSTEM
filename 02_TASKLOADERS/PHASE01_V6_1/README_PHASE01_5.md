@@ -108,6 +108,7 @@ Giải phương trình:
 
 V. LOGIC CỦA SIMPLE_MATH_GATE
 Pseudocode (mô tả, không phải code thật)
+```python
 def simple_math_gate(ocr_result):
     if not ocr_result.confidence >= THRESHOLD:
         return False
@@ -122,7 +123,7 @@ def simple_math_gate(ocr_result):
         return True
 
     return False
-
+```
 VI. THAY ĐỔI TRONG JUDGEMENT (RẤT NHỎ – RẤT AN TOÀN)
 Trước (Phase01):
 → judgement = UNCERTAIN
