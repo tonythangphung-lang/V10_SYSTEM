@@ -186,3 +186,166 @@ X. TRẠNG THÁI HIỆN TẠI
 ✅ Phase01.5: thiết kế xong
 
 🔜 Bước tiếp theo: triển khai gate + test 3 ảnh AUTO-OK
+
+## AUTO_OK_GATE – CỔNG THOÁT SỚM AN TOÀN (PHASE01.5)
+
+### 1. Mục đích
+AUTO_OK_GATE được thiết kế để:
+- Cho phép **một tập con rất nhỏ các bài toán cực đơn giản** được xử lý hoàn toàn trong Phase01
+- Giảm chi phí và tải cho 4V10
+- **KHÔNG đánh đổi độ an toàn hay tính sư phạm**
+
+AUTO_OK_GATE **không thay thế JUDGEMENT**, mà chỉ là một cổng lọc bổ sung có điều kiện rất chặt.
+
+---
+
+### 2. Vị trí AUTO_OK_GATE trong pipeline
+```css
+IMAGE
+↓
+INTAKE
+↓
+OCR
+↓
+INVARIANTS
+↓
+AUTO_OK_GATE ← (Phase01.5 – NEW)
+│
+├─ PASS → AUTO_OK → END
+│
+└─ FAIL → JUDGEMENT → ROUTING → 4V10
+```
+
+- Nếu PASS → kết thúc tại Phase01
+- Nếu FAIL → quay lại logic Phase01 gốc, **không thay đổi hành vi**
+
+---
+
+### 3. Cây quyết định AUTO_OK_GATE
+
+```css
+AUTO_OK_GATE
+│
+├─ (A) OCR_CONFIDENCE ≥ THRESHOLD ?
+│ ├─ NO → FAIL
+│ └─ YES
+│
+├─ (B) STRUCTURE_SIMPLE ?
+│ ├─ NO → FAIL
+│ └─ YES
+│
+├─ (C) INVARIANTS_STRONG ?
+│ ├─ NO → FAIL
+│ └─ YES
+│
+├─ (D) NO_AMBIGUITY_SIGN ?
+│ ├─ NO → FAIL
+│ └─ YES
+│
+└─ (E) PEDAGOGY_SAFE ?
+├─ NO → FAIL
+└─ YES → AUTO_OK
+```
+
+> Chỉ cần **FAIL 1 điều kiện** → ảnh **bị từ chối AUTO_OK** và quay về Phase01 an toàn.
+
+---
+
+### 4. Giải thích chi tiết từng điều kiện
+
+#### (A) OCR_CONFIDENCE ≥ THRESHOLD
+- OCR phải đọc **chắc chắn**, không suy đoán.
+- FAIL nếu:
+  - Nét chữ mờ
+  - Chồng nét
+  - Nghiêng mạnh
+  - Mất ký tự
+
+Mục tiêu: tránh AUTO_OK trên dữ liệu không đáng tin.
+
+---
+
+#### (B) STRUCTURE_SIMPLE
+Chỉ cho phép cấu trúc **cực kỳ đơn giản**:
+
+**PASS**
+- 1 phép tính / 1 dòng
+- Cộng hoặc trừ số nguyên
+- Không biến
+- Không suy luận nhiều bước
+
+**FAIL**
+- Nhiều dòng
+- Nhiều phép tính liên tiếp
+- Biến số, ký hiệu lạ
+- Bài giải dài
+
+---
+
+#### (C) INVARIANTS_STRONG
+Kế thừa toàn bộ invariants của Phase01, và bổ sung:
+
+- Không mất dòng
+- Không nhảy dòng
+- Mỗi dòng độc lập logic
+
+Chỉ cần vi phạm 1 invariant → FAIL.
+
+---
+
+#### (D) NO_AMBIGUITY_SIGN
+AUTO_OK chỉ áp dụng cho bài **không gây hiểu nhầm**.
+
+FAIL nếu có:
+- Gạch xóa
+- Ghi đè kết quả
+- Hai đáp án khác nhau
+- Ký hiệu tự chế của học sinh
+
+AUTO_OK **không được phép đoán ý học sinh**.
+
+---
+
+#### (E) PEDAGOGY_SAFE
+Điều kiện sư phạm bắt buộc.
+
+PASS nếu:
+- Kết quả đúng/sai rõ ràng
+- Không gây hiểu sai kiến thức
+- Không cần giải thích bằng lời
+
+FAIL nếu:
+- Dạng bẫy
+- Sai tinh vi
+- Có nguy cơ dạy sai
+
+Nếu có rủi ro sư phạm → bắt buộc chuyển 4V10.
+
+---
+
+### 5. Nguyên tắc an toàn
+
+- AUTO_OK là **opt-in**
+- Phase01 gốc **không bị sửa**
+- Có thể bật/tắt AUTO_OK_GATE độc lập
+- Mọi quyết định AUTO_OK đều được log đầy đủ
+
+---
+
+### 6. Định hướng mở rộng
+
+- Phase01.5 (hiện tại):
+  - Chỉ 1 phép tính
+  - 1 dòng
+  - Cộng/trừ số nguyên
+
+- Phase01.6 (tương lai):
+  - 2–3 phép tính cùng dạng
+  - Không biến
+  - Không suy luận dài
+
+Mọi mở rộng đều phải giữ nguyên triết lý:
+**an toàn > chi phí > tiện lợi**.
+
+
+
