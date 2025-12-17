@@ -13,7 +13,7 @@ from pathlib import Path
 OUTPUT_FILE = Path(__file__).parent / "output" / "output_result.json"
 
 def run_pipeline(image_path: str):
-    trace_id = "TRACE_DEMO_001"
+    trace_id = f"TRACE_{Path(image_path).stem}"
 
     quality = check_image_quality(image_path)
     ocr_result = run_ocr(image_path)
