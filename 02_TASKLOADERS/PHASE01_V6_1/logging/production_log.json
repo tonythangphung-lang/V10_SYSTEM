@@ -1,7 +1,7 @@
 [
   {
     "timestamp": "2025-12-14T05:30:00.000Z",
-    "trace_id" = f"TRACE_{Path(image_path).stem}"
+    "trace_id" = f"TRACE_{Path(image_path).stem}",
     "image_path": "sample_images/demo_01.jpg",
     "radar": {
       "flags": [],
