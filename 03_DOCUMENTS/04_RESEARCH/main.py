@@ -36,13 +36,13 @@ def run_pipeline(image_path: str):
         judgement = "OK"
         routing = {"to_4v10": False, "reason": "AUTO_OK_GATE_V2_PASS"}
         output = format_output(judgement, routing)
-        output["auto_ok"] = auto_ok  # ✅ giữ debug
     else:
         judgement = judge(radar, invariants)
         routing = route_case(judgement, radar)
         output = format_output(judgement, routing)
-        output["auto_ok"] = auto_ok  # ✅ giữ debug (fail_reason)
 
+    # debug để nhìn vì sao pass/fail
+    output["auto_ok"] = auto_ok
     output["trace_id"] = trace_id
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
