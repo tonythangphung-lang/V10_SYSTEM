@@ -211,7 +211,8 @@ OK_ALL_SEGMENTS_VERIFIED
 | OK_STUDENT_ERROR_CONFIRMED              | NONE             | Sai chắc chắn (OCR stable), log để feedback                          | SYSTEM  | NO_RETRY     |
 
 ```
-5) Pseudo-code (không code thật) — reconstruct_ok_gate()
+## 5) Pseudo-code (không code thật) — reconstruct_ok_gate()
+```yaml
 function reconstruct_ok_gate(image):
 
   # 0) Hard reject: only capture issues
@@ -271,10 +272,10 @@ function reconstruct_ok_gate(image):
       return OK(OK_ALL_SEGMENTS_VERIFIED, details=seg_results)
   else:
       return UNCERTAIN(UNCERTAIN_SOME_SEGMENTS, action=ROUTE_4V10_WITH_EVIDENCE, details=seg_results)
-
-6) KPI & Quality Gates (không thương lượng)
-KPI bắt buộc báo cáo mỗi batch
-
+```
+## 6) KPI & Quality Gates (không thương lượng)
+### KPI bắt buộc báo cáo mỗi batch
+```yaml
 auto_ok_rate (OK/page và OK/segment)
 
 route_4v10_rate
@@ -286,16 +287,16 @@ reason_code_histogram (top 5)
 lines_total / segments_total / segments_verified
 
 latency p50/p95
-
-Quality Gate (tuần đầu)
-
+```
+### Quality Gate (tuần đầu)
+```yaml
 False-positive auto OK = 0 (không được “OK” khi chưa chắc)
 
 Có thể chấp nhận false-negative (ảnh sạch vẫn route) để đảm bảo an toàn
-
-7) Test Kit V1 (tối thiểu 24 case)
-A. Segmentation
-
+```
+## 7) Test Kit V1 (tối thiểu 24 case)
+### A. Segmentation
+```yaml
 Trang 20 phép tính, nét rõ
 
 Trang 20 phép tính, lệch góc
@@ -305,9 +306,9 @@ Trang 20 phép tính, lệch góc
 Có tiêu đề TH1/TH2
 
 Có 1 dòng bị gạch xóa
-
-B. Minus/sign
-
+```
+### B. Minus/sign
+```yaml
 (-5) - (-3)
 
 10 - (-3)
@@ -317,9 +318,9 @@ dấu “−” dài
 “- 5” (dấu cách)
 
 “-(-5)” (ngoặc sát)
-
-C. OCR low conf
-
+```
+### C. OCR low conf
+```yaml
 mờ nhẹ
 
 chói sáng
@@ -327,9 +328,9 @@ chói sáng
 chữ nhỏ
 
 bóng tay che
-
-D. Verify mismatch
-
+```
+### D. Verify mismatch
+```yaml
 HS sai rõ ràng, OCR chắc
 
 OCR dễ nhầm 8↔9
@@ -337,9 +338,9 @@ OCR dễ nhầm 8↔9
 OCR dễ nhầm 1↔7
 
 mất ngoặc gây mismatch
-
-E. Out-of-scope
-
+```
+### E. Out-of-scope
+```yaml
 có chữ “giải thích”
 
 có x/y
@@ -347,12 +348,12 @@ có x/y
 có căn √
 
 phân số viết tay
-
-F. Regression
-
+```
+### F. Regression
+```yaml
 23–24) 2 ảnh từng pass trước đó (để chống vỡ)
-
-8) Báo cáo chuẩn (V15 gửi Thầy Thắng + Minh Trí V3)
+```
+## 8) Báo cáo chuẩn (V15 gửi Thầy Thắng + Minh Trí V3)
 REPORT_JUDGEMENT_V1 — Batch <date/time>
 - total_images: X
 - OK_pages: a (a/X)
@@ -370,7 +371,7 @@ REPORT_JUDGEMENT_V1 — Batch <date/time>
   - trace_id samples: [...]
   - before/after KPI: ...
 
-9) Rollout plan 48h (Spiral Loop)
+## 9) Rollout plan 48h (Spiral Loop)
 
 Day 1 (chữa nghẽn gốc):
 
@@ -387,7 +388,7 @@ Day 2 (mismatch ladder):
 6) mismatch policy: tuần đầu mismatch → route 4V10 trừ khi “stable”
 7) báo cáo giảm route_4v10_rate trên ảnh sạch + giữ false-positive=0
 
-10) Non-goals (để tránh lạc đường)
+## 10) Non-goals (để tránh lạc đường)
 
 Không làm “giải thích dài” trong Phase01 (để chi phí rẻ)
 
@@ -395,7 +396,7 @@ Không cố xử lý dạng toán ngoài whitelist
 
 Không tối ưu hạ tầng trước khi thông nghẽn JUDGEMENT
 
-11) Kết luận
+## 11) Kết luận
 
 Chìa khóa để Phase01 thoát “always UNCERTAIN” là:
 
