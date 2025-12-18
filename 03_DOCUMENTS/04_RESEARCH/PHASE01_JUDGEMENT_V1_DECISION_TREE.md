@@ -53,6 +53,27 @@ Mọi quyết định JUDGEMENT phải trả:
   }
 }
 ```
+## 2) Decision Tree — JUDGEMENT V1 (ASCII)
+```json
+{
+  "judgement_state": "OK|UNCERTAIN|REJECT",
+  "reason_code": "STRING_ENUM",
+  "trace_id": "TRACE_*",
+  "evidence": {
+    "image_quality": {},
+    "ocr": {},
+    "segmentation": {},
+    "parse": {},
+    "verify": {}
+  },
+  "next_action": {
+    "type": "RESCAN|ROUTE_4V10|ENABLE_MODULE|LOWER_SCOPE|MANUAL_REVIEW|NONE",
+    "instructions": "string",
+    "owner": "STUDENT|TEACHER|SYSTEM|V15",
+    "retry_policy": "IMMEDIATE|AFTER_RESCAN|AFTER_FIX|NO_RETRY"
+  }
+}
+```
 
 JUDGEMENT_V1 (Phase01.5 compatible, non-breaking)
 Legend:
@@ -142,14 +163,13 @@ Else:
     reason_code=UNCERTAIN_SOME_SEGMENTS
     next_action=ROUTE_4V10_WITH_SEGMENT_EVIDENCE
 ```
-3) Reason Codes (V1)
-   
-REJECT (hard stop)
-
+## 3) Reason Codes (V1)
+### REJECT (hard stop)
+```yaml
 REJECT_IMAGE_QUALITY
-
-UNCERTAIN (route 4V10 / enable module)
-
+```
+### UNCERTAIN (route 4V10 / enable module)
+```yaml
 UNCERTAIN_OCR_LOW_CONF
 
 UNCERTAIN_MULTI_PROBLEM_UNSEGMENTED
@@ -165,16 +185,16 @@ UNCERTAIN_VERIFY_MISMATCH_OCR_SUSPECTED
 UNCERTAIN_AMBIGUITY_OVERWRITE
 
 UNCERTAIN_SOME_SEGMENTS
-
-OK
-
+```
+### OK
+```yaml
 OK_RECONSTRUCT_VERIFIED
 
 OK_STUDENT_ERROR_CONFIRMED
 
 OK_ALL_SEGMENTS_VERIFIED
-
-4) Mapping — reason_code → action (để hệ thống “biết phải làm gì tiếp”)
+```
+## 4) Mapping — reason_code → action (để hệ thống “biết phải làm gì tiếp”)
 ```yaml
 
 | reason_code                             | next_action.type | instructions                                                         | owner   | retry_policy |
