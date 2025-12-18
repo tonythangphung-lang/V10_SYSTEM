@@ -131,8 +131,9 @@ Legend:
                                                                       |                  reason_code: UNCERTAIN_VERIFY_MISMATCH_OCR_SUSPECTED
                                                                       |                  next_action: ROUTE_4V10_WITH_EVIDENCE
 
-```
+
 [FINAL AGGREGATION]
+
 If all segments OK and no cross-dependency between segments:
     state=OK
     reason_code=OK_ALL_SEGMENTS_VERIFIED
@@ -140,7 +141,7 @@ Else:
     state=UNCERTAIN
     reason_code=UNCERTAIN_SOME_SEGMENTS
     next_action=ROUTE_4V10_WITH_SEGMENT_EVIDENCE
-
+```
 3) Reason Codes (V1)
    
 REJECT (hard stop)
