@@ -354,6 +354,7 @@ phân số viết tay
 23–24) 2 ảnh từng pass trước đó (để chống vỡ)
 ```
 ## 8) Báo cáo chuẩn (V15 gửi Thầy Thắng + Minh Trí V3)
+```yaml
 REPORT_JUDGEMENT_V1 — Batch <date/time>
 - total_images: X
 - OK_pages: a (a/X)
@@ -370,7 +371,7 @@ REPORT_JUDGEMENT_V1 — Batch <date/time>
 - evidence:
   - trace_id samples: [...]
   - before/after KPI: ...
-
+```
 ## 9) Rollout plan 48h (Spiral Loop)
 
 Day 1 (chữa nghẽn gốc):
