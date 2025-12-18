@@ -374,31 +374,32 @@ REPORT_JUDGEMENT_V1 — Batch <date/time>
 ```
 ## 9) Rollout plan 48h (Spiral Loop)
 
-Day 1 (chữa nghẽn gốc):
+### Day 1 (chữa nghẽn gốc):
+``yaml
+1) segmentation_v2 (tách dòng/cụm) + log segments_total/lines_total
 
-segmentation_v2 (tách dòng/cụm) + log segments_total/lines_total
+2) minus_normalizer_v2
 
-minus_normalizer_v2
+3) chạy testkit nhóm A/B + 3 ảnh đẹp đại diện
 
-chạy testkit nhóm A/B + 3 ảnh đẹp đại diện
-
-báo cáo histogram reason_code trước/sau
-
-Day 2 (mismatch ladder):
+4) báo cáo histogram reason_code trước/sau
+```
+### Day 2 (mismatch ladder):
+```yaml
 5) ocr_stability_check (alt OCR RHS + token_conf)
 6) mismatch policy: tuần đầu mismatch → route 4V10 trừ khi “stable”
 7) báo cáo giảm route_4v10_rate trên ảnh sạch + giữ false-positive=0
-
+```
 ## 10) Non-goals (để tránh lạc đường)
-
+```yaml
 Không làm “giải thích dài” trong Phase01 (để chi phí rẻ)
 
 Không cố xử lý dạng toán ngoài whitelist
 
 Không tối ưu hạ tầng trước khi thông nghẽn JUDGEMENT
-
+```
 ## 11) Kết luận
-
+```yaml
 Chìa khóa để Phase01 thoát “always UNCERTAIN” là:
 
 Segmentation-first + per-segment verify (không gate theo “≤3 dòng” page-level)
@@ -406,3 +407,4 @@ Segmentation-first + per-segment verify (không gate theo “≤3 dòng” page-
 Minus normalization để giảm false uncertainty
 
 Mismatch ladder để tránh oan sai và vẫn mở dần coverage
+```
