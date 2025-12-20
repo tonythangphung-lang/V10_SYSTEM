@@ -1,4 +1,4 @@
-# auto_ok_gate_v2_3.py
+# auto_ok_gate_v2_3.py (Trí Tâm V15)
 import re
 from typing import Dict, Any, List, Tuple
 
