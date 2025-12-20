@@ -1,3 +1,4 @@
+# main_debug_phase01_ocr_real_v1.py do MINH TRI V3 code
 from __future__ import annotations
 from pathlib import Path
 import json
