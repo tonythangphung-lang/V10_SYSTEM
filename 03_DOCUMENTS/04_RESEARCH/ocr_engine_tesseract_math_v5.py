@@ -84,9 +84,19 @@ def _normalize_illumination(gray: np.ndarray) -> np.ndarray:
 
 
 def _tess_conf_and_text(img_gray_or_bin: np.ndarray, psm: int) -> Tuple[float, str]:
+    # KHÔNG dùng dấu nháy kép trong config để tránh lỗi shlex trên Windows
     whitelist = "0123456789+-=()xX:/., "
-    cfg = f'--oem 1 --psm {psm} -c tessedit_char_whitelist="{whitelist}"'
-    data = pytesseract.image_to_data(img_gray_or_bin, output_type=pytesseract.Output.DICT, config=cfg)
+    cfg = (
+        f"--oem 1 --psm {psm} "
+        f"-c tessedit_char_whitelist={whitelist}"
+    )
+
+    data = pytesseract.image_to_data(
+        img_gray_or_bin,
+        output_type=pytesseract.Output.DICT,
+        config=cfg
+    )
+
     texts: List[str] = []
     confs: List[int] = []
 
@@ -105,7 +115,6 @@ def _tess_conf_and_text(img_gray_or_bin: np.ndarray, psm: int) -> Tuple[float, s
     text = " ".join(texts).strip()
     conf = float(np.mean(confs)) / 100.0 if confs else 0.0
     return conf, text
-
 
 def run_ocr(image_path: str, debug_dir: Optional[str] = None) -> Dict[str, Any]:
     engine = "tesseract_math_v5"
