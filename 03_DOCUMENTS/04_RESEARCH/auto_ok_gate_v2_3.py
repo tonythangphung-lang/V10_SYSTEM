@@ -1,3 +1,4 @@
+# auto_ok_gate_v2_3 do Minh Trí V3 code
 from __future__ import annotations
 import re
 from typing import Dict, Any, List
