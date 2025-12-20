@@ -1,6 +1,7 @@
 # main_debug_phase01_ocr_real_v5.py
 from pathlib import Path
 import json
+import traceback
 
 from ocr_engine_tesseract_math_v5 import run_ocr
 
@@ -24,21 +25,28 @@ def main():
     out_dir.mkdir(exist_ok=True, parents=True)
     debug_dir.mkdir(exist_ok=True, parents=True)
 
-    # Thầy có thể mở rộng ra IMG_001..IMG_016
     targets = ["IMG_014.jpg", "IMG_015.jpg", "IMG_016.jpg"]
 
     results = []
     for fn in targets:
         img_path = sample_dir / fn
         print(f"\n=== RUN: {img_path} ===")
-        r = run_ocr(str(img_path), debug_dir=str(debug_dir))
-        print(f"OCR_ENGINE: {r.get('engine')}")
-        print(f"OCR_CONF: {r.get('confidence')}")
-        print(f"OCR_SYMBOLS_OK: {r.get('symbols_ok')}")
-        preview = (r.get("text") or "")[:400].replace("\n", "\\n")
-        print(f"OCR_TEXT_PREVIEW: {preview}")
-
-        results.append({"image": str(img_path), **r})
+        try:
+            r = run_ocr(str(img_path), debug_dir=str(debug_dir))
+            print(f"OCR_ENGINE: {r.get('engine')}")
+            print(f"OCR_CONF: {r.get('confidence')}")
+            print(f"OCR_SYMBOLS_OK: {r.get('symbols_ok')}")
+            preview = (r.get("text") or "")[:400].replace("\n", "\\n")
+            print(f"OCR_TEXT_PREVIEW: {preview}")
+            results.append({"image": str(img_path), **r})
+        except Exception as e:
+            err = {
+                "image": str(img_path),
+                "error": str(e),
+                "traceback": traceback.format_exc()
+            }
+            print("[ERROR] OCR crashed:", err["error"])
+            results.append(err)
 
     save_path = out_dir / "debug_phase01_ocr_real_v5_results.json"
     save_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
