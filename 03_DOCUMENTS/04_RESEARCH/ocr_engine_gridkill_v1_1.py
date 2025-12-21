@@ -153,30 +153,16 @@ def _horizontal_projection_lines(bin_img: np.ndarray) -> List[Tuple[int, int]]:
 def _tess_conf_and_text(bin_line: np.ndarray, psm: int) -> Tuple[float, str]:
     line = cv2.resize(bin_line, None, fx=2.5, fy=2.5, interpolation=cv2.INTER_CUBIC)
 
-    whitelist = "0123456789()+-=xX.:,THth "
-    cfg = f"--oem 1 --psm {psm} -l eng " \
-          f"-c tessedit_char_whitelist=\"{whitelist}\" " \
-          f"-c preserve_interword_spaces=1"
+    # CHỐT: không dùng quote trong config để tránh shlex lỗi trên Windows
+    # bỏ khoảng trắng khỏi whitelist để không cần bọc ""
+    whitelist = "0123456789()+-=xX.:,THth"
+    cfg = f"--oem 1 --psm {psm} -l eng -c tessedit_char_whitelist={whitelist} -c preserve_interword_spaces=1"
 
-    data = pytesseract.image_to_data(line, output_type=pytesseract.Output.DICT, config=cfg)
-
-    texts, confs = [], []
-    n = len(data.get("text", []))
-    for i in range(n):
-        t = (data["text"][i] or "").strip()
-        c = data["conf"][i]
-        try:
-            c = float(c)
-        except Exception:
-            c = -1.0
-        if t:
-            texts.append(t)
-        if c >= 0:
-            confs.append(c)
-
-    text = " ".join(texts).strip()
-    conf = (sum(confs) / len(confs) / 100.0) if confs else 0.0
-    return conf, text
+    data = pytesseract.image_to_data(
+        line,
+        output_type=pytesseract.Output.DICT,
+        config=cfg
+    )
 
 
 def _is_mathish(s: str) -> bool:
