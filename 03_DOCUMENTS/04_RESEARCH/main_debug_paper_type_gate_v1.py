@@ -39,6 +39,8 @@ def classify_paper(grid_ratio):
         return "LINED_OR_LIGHT_GRID_OK"
     return "PLAIN_OR_VERY_LIGHT_OK"
 
+from pathlib import Path
+
 def main():
     root = Path(r"D:\V10_SYSTEM")
     sample_dir = root / "sample_images"
