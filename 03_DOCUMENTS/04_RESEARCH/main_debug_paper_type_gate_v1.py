@@ -45,7 +45,7 @@ def main():
     out_dir = root / "02_TASKLOADERS" / "PHASE01_V6_1" / "output" / "paper_gate_v1"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    targets = ["IMG_014.jpg", "IMG_015.jpg", "IMG_016.jpg"]
+targets = sorted([p.name for p in sample_dir.glob("IMG_*.jpg")])
     for t in targets:
         p = sample / t
         bgr = cv2.imread(str(p))
