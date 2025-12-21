@@ -41,23 +41,16 @@ def classify_paper(grid_ratio):
 
 def main():
     root = Path(r"D:\V10_SYSTEM")
-    sample = root / "sample_images"
-    out_dir = root / "02_TASKLOADERS" / "PHASE01_V6_1" / "output" / "paper_gate_v1"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    sample_dir = root / "sample_images"
 
+    # Cách 1: tự lấy tất cả IMG_*.jpg trong sample_images
     targets = sorted([p.name for p in sample_dir.glob("IMG_*.jpg")])
+
     for t in targets:
-        p = sample / t
-        bgr = cv2.imread(str(p))
-        if bgr is None:
-            print("Cannot read:", p)
-            continue
-
-        ratio, grid_mask = grid_density_score(bgr)
-        cls = classify_paper(ratio)
-
-        cv2.imwrite(str(out_dir / f"{p.stem}_gridmask.png"), grid_mask)
-        print(f"{p.name}: grid_ratio={ratio:.4f} => {cls}")
+        img_path = sample_dir / t
+        # ... phần xử lý cũ của thầy ở đây ...
+        # gate_one(img_path) hoặc code grid_ratio hiện có
 
 if __name__ == "__main__":
     main()
+
