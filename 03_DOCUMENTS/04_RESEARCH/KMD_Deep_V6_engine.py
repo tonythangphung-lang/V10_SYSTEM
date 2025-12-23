@@ -2,7 +2,6 @@
 # Phá grid bằng 3 kỹ thuật: Wavelet Deblocking, Extreme Saturation, Line Remap Breaker
 import cv2
 import numpy as np
-import pywt
 import math
 import random
 import os
@@ -10,10 +9,22 @@ import json
 import time
 from typing import Any, Dict, List, Tuple, Optional
 
+# ========================= IMPORT PyWavelets với try/except =========================
+try:
+    import pywt
+    PYWT_AVAILABLE = True
+except ImportError:
+    pywt = None
+    PYWT_AVAILABLE = False
+    print("⚠️  PyWavelets not installed. Wavelet branch (D) will be disabled.")
+    print("   Install with: pip install PyWavelets")
+
 try:
     import pytesseract
 except ImportError:
     pytesseract = None
+    print("⚠️  pytesseract not installed. OCR will be disabled.")
+    print("   Install with: pip install pytesseract")
 
 # ========================= UTILS =========================
 def _now_ms() -> float:
@@ -30,6 +41,10 @@ def write_json(path: str, obj: Any) -> None:
 # ========================= NHÁNH D: WAVELET DEBLOCKING =========================
 def _wavelet_grid_kill(gray_img: np.ndarray) -> np.ndarray:
     """Dùng biến đổi Wavelet để tách grid ở các band tần số trung bình"""
+    if not PYWT_AVAILABLE:
+        print("⚠️  Wavelet disabled: PyWavelets not installed")
+        return gray_img
+    
     try:
         coeffs = pywt.wavedec2(gray_img, 'db8', level=3)
         for i in [1, 2]:  # Level 1 và 2 - cạnh ngang/dọc
@@ -40,7 +55,7 @@ def _wavelet_grid_kill(gray_img: np.ndarray) -> np.ndarray:
         reconstructed = pywt.waverec2(coeffs, 'db8')
         return np.clip(reconstructed, 0, 255).astype(np.uint8)
     except Exception as e:
-        print(f"Wavelet error: {e}")
+        print(f"⚠️  Wavelet error: {e}")
         return gray_img
 
 # ========================= NHÁNH E: EXTREME SATURATION =========================
@@ -86,6 +101,24 @@ def _line_remap_transform(img_gray: np.ndarray) -> np.ndarray:
     denoised = cv2.fastNlMeansDenoising(remapped, h=15, templateWindowSize=7)
     return denoised
 
+# ========================= NHÁNH G: FALLBACK SIMPLE =========================
+def _simple_grid_removal(img_bgr: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """Phương pháp đơn giản nếu các nhánh khác thất bại"""
+    gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
+    
+    # Làm mờ để giảm grid
+    blurred = cv2.bilateralFilter(gray, 9, 75, 75)
+    
+    # Tăng độ tương phản
+    clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8,8))
+    enhanced = clahe.apply(blurred)
+    
+    # Binarization
+    binary = cv2.adaptiveThreshold(enhanced, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+                                   cv2.THRESH_BINARY_INV, 31, 7)
+    
+    return enhanced, binary
+
 # ========================= BINARIZATION NÂNG CAO =========================
 def _sauvola_binarize(img_gray: np.ndarray, window_size: int = 25, k: float = 0.2) -> np.ndarray:
     """Local thresholding nhạy với vùng tối sáng khác nhau"""
@@ -120,7 +153,11 @@ def _ocr_tesseract(img_bin: np.ndarray) -> Dict[str, Any]:
     
     inv = cv2.bitwise_not(img_bin)
     cfg = "--oem 1 --psm 6 -c tessedit_char_whitelist=0123456789+-xX*/:()=., "
-    data = pytesseract.image_to_data(inv, output_type=pytesseract.Output.DICT, config=cfg, lang="eng")
+    try:
+        data = pytesseract.image_to_data(inv, output_type=pytesseract.Output.DICT, config=cfg, lang="eng")
+    except Exception as e:
+        print(f"⚠️  OCR error: {e}")
+        return {"conf": 0.0, "text": "", "digits": 0, "ops": 0, "eq": 0, "score": 0.0}
     
     confs = []
     words = []
@@ -172,51 +209,110 @@ def process_image_v6(
     debug_dir = os.path.join(out_dir, "debug_v6")
     os.makedirs(debug_dir, exist_ok=True)
     
-    # THỬ 3 NHÁNH MỚI
+    # THỬ CÁC NHÁNH XỬ LÝ
     results = []
+    branches_to_try = []
     
-    # NHÁNH D: Wavelet
-    t1 = _now_ms()
-    wavelet_gray = _wavelet_grid_kill(gray)
-    wavelet_bgr = cv2.cvtColor(wavelet_gray, cv2.COLOR_GRAY2BGR)
-    bin_d = _dual_threshold_binarize(wavelet_gray)
-    ocr_d = _ocr_tesseract(bin_d)
-    t_d = _now_ms() - t1
+    # Xác định các nhánh có thể chạy
+    if PYWT_AVAILABLE:
+        branches_to_try.append("D")  # Wavelet
+    branches_to_try.append("E")  # Extreme Saturation
+    branches_to_try.append("F")  # Line Remap
+    branches_to_try.append("G")  # Simple Fallback
+    
+    print(f"  Available branches: {branches_to_try}")
+    
+    # NHÁNH D: Wavelet (nếu có)
+    if "D" in branches_to_try:
+        t1 = _now_ms()
+        wavelet_gray = _wavelet_grid_kill(gray)
+        bin_d = _dual_threshold_binarize(wavelet_gray)
+        ocr_d = _ocr_tesseract(bin_d)
+        t_d = _now_ms() - t1
+        
+        results.append({
+            "branch": "D", 
+            "ocr": ocr_d, 
+            "time": t_d, 
+            "bin": bin_d,
+            "description": "Wavelet Deblocking"
+        })
+        
+        if debug:
+            cv2.imwrite(os.path.join(debug_dir, f"{name}__D_wavelet.png"), wavelet_gray)
+            cv2.imwrite(os.path.join(debug_dir, f"{name}__D_bin.png"), bin_d)
     
     # NHÁNH E: Extreme Saturation
-    t2 = _now_ms()
-    sat_result, mask_e = _extreme_saturation_boost(img_bgr)
-    gray_e = cv2.cvtColor(sat_result, cv2.COLOR_BGR2GRAY)
-    bin_e = _dual_threshold_binarize(gray_e)
-    ocr_e = _ocr_tesseract(bin_e)
-    t_e = _now_ms() - t2
+    if "E" in branches_to_try:
+        t2 = _now_ms()
+        sat_result, mask_e = _extreme_saturation_boost(img_bgr)
+        gray_e = cv2.cvtColor(sat_result, cv2.COLOR_BGR2GRAY)
+        bin_e = _dual_threshold_binarize(gray_e)
+        ocr_e = _ocr_tesseract(bin_e)
+        t_e = _now_ms() - t2
+        
+        results.append({
+            "branch": "E", 
+            "ocr": ocr_e, 
+            "time": t_e, 
+            "bin": bin_e,
+            "description": "Extreme Saturation Boost"
+        })
+        
+        if debug:
+            cv2.imwrite(os.path.join(debug_dir, f"{name}__E_saturated.png"), sat_result)
+            cv2.imwrite(os.path.join(debug_dir, f"{name}__E_mask.png"), mask_e)
+            cv2.imwrite(os.path.join(debug_dir, f"{name}__E_bin.png"), bin_e)
     
     # NHÁNH F: Line Remap
-    t3 = _now_ms()
-    remap_gray = _line_remap_transform(gray)
-    bin_f = _dual_threshold_binarize(remap_gray)
-    ocr_f = _ocr_tesseract(bin_f)
-    t_f = _now_ms() - t3
+    if "F" in branches_to_try:
+        t3 = _now_ms()
+        remap_gray = _line_remap_transform(gray)
+        bin_f = _dual_threshold_binarize(remap_gray)
+        ocr_f = _ocr_tesseract(bin_f)
+        t_f = _now_ms() - t3
+        
+        results.append({
+            "branch": "F", 
+            "ocr": ocr_f, 
+            "time": t_f, 
+            "bin": bin_f,
+            "description": "Line Remap Transformer"
+        })
+        
+        if debug:
+            cv2.imwrite(os.path.join(debug_dir, f"{name}__F_remap.png"), remap_gray)
+            cv2.imwrite(os.path.join(debug_dir, f"{name}__F_bin.png"), bin_f)
     
-    # Lưu debug images
-    if debug:
-        cv2.imwrite(os.path.join(debug_dir, f"{name}__D_wavelet.png"), wavelet_gray)
-        cv2.imwrite(os.path.join(debug_dir, f"{name}__D_bin.png"), bin_d)
-        cv2.imwrite(os.path.join(debug_dir, f"{name}__E_saturated.png"), sat_result)
-        cv2.imwrite(os.path.join(debug_dir, f"{name}__E_mask.png"), mask_e)
-        cv2.imwrite(os.path.join(debug_dir, f"{name}__E_bin.png"), bin_e)
-        cv2.imwrite(os.path.join(debug_dir, f"{name}__F_remap.png"), remap_gray)
-        cv2.imwrite(os.path.join(debug_dir, f"{name}__F_bin.png"), bin_f)
+    # NHÁNH G: Simple Fallback
+    if "G" in branches_to_try:
+        t4 = _now_ms()
+        enhanced_g, bin_g = _simple_grid_removal(img_bgr)
+        ocr_g = _ocr_tesseract(bin_g)
+        t_g = _now_ms() - t4
+        
+        results.append({
+            "branch": "G", 
+            "ocr": ocr_g, 
+            "time": t_g, 
+            "bin": bin_g,
+            "description": "Simple Fallback"
+        })
+        
+        if debug:
+            cv2.imwrite(os.path.join(debug_dir, f"{name}__G_enhanced.png"), enhanced_g)
+            cv2.imwrite(os.path.join(debug_dir, f"{name}__G_bin.png"), bin_g)
     
-    # Tập hợp kết quả
-    branches = [
-        {"branch": "D", "ocr": ocr_d, "time": t_d, "bin": bin_d},
-        {"branch": "E", "ocr": ocr_e, "time": t_e, "bin": bin_e},
-        {"branch": "F", "ocr": ocr_f, "time": t_f, "bin": bin_f},
-    ]
+    if not results:
+        return {
+            "image_name": name,
+            "error": "No processing branches available",
+            "decision": "RECAPTURE"
+        }
     
+    # CHỌN KẾT QUẢ TỐT NHẤT
     best = None
-    for br in branches:
+    for br in results:
         ocr = br["ocr"]
         score = ocr["score"]
         
@@ -231,6 +327,7 @@ def process_image_v6(
         item = {
             "image_name": name,
             "branch": br["branch"],
+            "branch_description": br.get("description", ""),
             "ocr_conf": ocr["conf"],
             "digits": ocr["digits"],
             "ops": ocr["ops"],
@@ -248,9 +345,18 @@ def process_image_v6(
         if best is None or score > best["math_score"]:
             best = item
         
-        results.append(item)
+        # Lưu tất cả kết quả để tham khảo
+        if "all_results" not in item:
+            item["all_results"] = []
+        item["all_results"].append({
+            "branch": br["branch"],
+            "conf": ocr["conf"],
+            "digits": ocr["digits"],
+            "ops": ocr["ops"],
+            "score": score
+        })
     
     best["total_time_ms"] = float(_now_ms() - t0)
-    best["all_results"] = results
+    best["available_branches"] = branches_to_try
     
     return best
