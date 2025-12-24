@@ -1,3 +1,4 @@
+```yaml
 V10_FINAL_PIPELINE (1-page)
 
 INPUT (Zalo/Upload)
@@ -34,3 +35,4 @@ OUTPUT
   v
 LEARNING LOOP (Spiral)
   - 4V10/GV feedback -> update pattern/rules safely -> tăng coverage Phase01
+```
