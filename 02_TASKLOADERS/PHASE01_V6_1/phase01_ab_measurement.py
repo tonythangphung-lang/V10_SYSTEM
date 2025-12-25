@@ -1,84 +1,100 @@
 # phase01_ab_measurement.py
+"""
+Phase01 A/B Measurement
+So sánh trước-sau Hole Punch bằng metrics (không dựa vào cảm giác nhìn ảnh).
+
+Usage:
+  python phase01_ab_measurement.py --image ..\..\sample_images\IMG_015.jpg --out .\_debug\ab_IMG_015.json
+"""
+
+from __future__ import annotations
+
 import argparse
 import json
-import re
-from pathlib import Path
+from typing import Dict, Any
 
-from ocr.ocr_engine import run_ocr
-from phase01_5_hole_punch import hole_punch_image  # dùng output ảnh sạch
-from phase01_signal_gate import decide_route
+import cv2
+import numpy as np
 
-
-MATH_TOKENS = r"[0-9xXyY\+\-\=\^\(\)]"
+from phase01_5_hole_punch import hole_punch_image
 
 
-def analyze_ocr_result(ocr_result: dict):
-    text = ocr_result.get("text", "")
-    confidence = ocr_result.get("confidence", 0.0)
+def _density(mask_255: np.ndarray) -> float:
+    return float(np.count_nonzero(mask_255 > 0) / mask_255.size)
 
-    lines = [l.strip() for l in text.split("\n") if l.strip()]
-    text_len = len(text)
 
-    tokens = re.findall(MATH_TOKENS, text)
-    math_token_count = len(tokens)
+def _grid_mask_from_bin(bin_inv: np.ndarray) -> np.ndarray:
+    # copy lại logic grid-mask để A/B nhất quán
+    h, w = bin_inv.shape[:2]
+    k_h = max(25, w // 30)
+    k_v = max(25, h // 30)
 
-    parseable_lines = [
-        l for l in lines if re.search(MATH_TOKENS, l)
-    ]
-    parseable_ratio = (
-        len(parseable_lines) / len(lines) if lines else 0.0
-    )
+    horiz_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (k_h, 1))
+    vert_kernel  = cv2.getStructuringElement(cv2.MORPH_RECT, (1, k_v))
 
+    horiz = cv2.morphologyEx(bin_inv, cv2.MORPH_OPEN, horiz_kernel, iterations=1)
+    vert  = cv2.morphologyEx(bin_inv, cv2.MORPH_OPEN, vert_kernel, iterations=1)
+    grid = cv2.bitwise_or(horiz, vert)
+    grid = cv2.dilate(grid, cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3)), iterations=1)
+    return grid
+
+
+def compute_basic_metrics_from_bin(bin_inv: np.ndarray) -> Dict[str, Any]:
+    grid_mask = _grid_mask_from_bin(bin_inv)
+    ink_density = _density(bin_inv)
+    grid_density = _density(grid_mask)
+    grid_ratio = grid_density / max(ink_density, 1e-6)
     return {
-        "ocr_text_len": text_len,
-        "math_token_count": math_token_count,
-        "line_count": len(lines),
-        "avg_confidence": confidence,
-        "parseable_ratio": round(parseable_ratio, 3),
+        "ink_density": ink_density,
+        "grid_density": grid_density,
+        "grid_ratio": grid_ratio,
     }
 
 
-def run_ab(image_path: str):
-    image_path = Path(image_path)
+def run_ab(image_path: str, punch_step: int = 9, hole: int = 1) -> Dict[str, Any]:
+    r = hole_punch_image(image_path, step=punch_step, hole=hole)
 
-    # ===== A: OCR gốc =====
-    ocr_A = run_ocr(str(image_path))
-    metrics_A = analyze_ocr_result(ocr_A)
-    route_A = decide_route(metrics_A)
+    A = compute_basic_metrics_from_bin(r.bin_inv)
+    B = compute_basic_metrics_from_bin(r.punched)
 
-    # ===== B: OCR sau Hole Punch =====
-    punched_image = hole_punch_image(str(image_path))
-    ocr_B = run_ocr(str(punched_image))
-    metrics_B = analyze_ocr_result(ocr_B)
-    route_B = decide_route(metrics_B)
+    # delta
+    delta = {
+        "grid_ratio_drop": A["grid_ratio"] - B["grid_ratio"],
+        "grid_ratio_drop_pct": (A["grid_ratio"] - B["grid_ratio"]) / max(A["grid_ratio"], 1e-6),
+        "ink_density_change": B["ink_density"] - A["ink_density"],
+    }
+
+    decision = "NO_IMPROVEMENT"
+    # rule đơn giản: grid_ratio giảm >= 25% và ink không sụt quá mạnh
+    if delta["grid_ratio_drop_pct"] >= 0.25 and delta["ink_density_change"] > -0.08:
+        decision = "IMPROVED_FOR_OCR"
 
     return {
-        "image": str(image_path),
-        "A_baseline": {
-            "ocr": ocr_A,
-            "metrics": metrics_A,
-            "route": route_A,
-        },
-        "B_hole_punch": {
-            "ocr": ocr_B,
-            "metrics": metrics_B,
-            "route": route_B,
-        },
+        "image_path": image_path,
+        "params": {"punch_step": punch_step, "hole": hole},
+        "A_before": A,
+        "B_after": B,
+        "delta": delta,
+        "decision": decision,
+        "note": "Nếu decision=IMPROVED_FOR_OCR => thử OCR trên ảnh punched (ROI/block).",
     }
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--image", required=True)
-    parser.add_argument("--out", required=True)
-    args = parser.parse_args()
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--image", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--step", type=int, default=9)
+    ap.add_argument("--hole", type=int, default=1)
+    args = ap.parse_args()
 
-    result = run_ab(args.image)
+    result = run_ab(args.image, punch_step=args.step, hole=args.hole)
 
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print(f"[OK] AB measurement written to {args.out}")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(f"[OK] wrote AB metrics to: {args.out}")
 
 
 if __name__ == "__main__":
