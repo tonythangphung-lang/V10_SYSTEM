@@ -1,4 +1,3 @@
-``` json
 {
   "schema_version": "1.0",
   "module": "PHASE01.5_HOLE_PUNCH",
@@ -54,4 +53,3 @@
     "abort_reason": ""
   }
 }
-```
