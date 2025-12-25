@@ -1,0 +1,57 @@
+```json
+{
+  "schema_version": "1.0",
+  "module": "PHASE01.5_HOLE_PUNCH",
+  "description": "Unified metrics schema for grid separation via hole punch topology",
+
+  "image_info": {
+    "image_id": "string",
+    "paper_type": "grid | ruled | blank | unknown",
+    "resolution": [0, 0],
+    "camera_hint": "optional string"
+  },
+
+  "baseline_metrics": {
+    "ink_density": 0.0,
+    "grid_density": 0.0,
+    "grid_ratio": 0.0,
+    "ocr_confidence": 0.0
+  },
+
+  "hole_punch_params": {
+    "step": 0,
+    "hole_size": 0,
+    "kernel_h": 0,
+    "kernel_v": 0
+  },
+
+  "post_metrics": {
+    "ink_density": 0.0,
+    "grid_density": 0.0,
+    "grid_ratio": 0.0,
+    "punched_density": 0.0
+  },
+
+  "delta_metrics": {
+    "delta_ink_density": 0.0,
+    "delta_grid_density": 0.0,
+    "delta_grid_ratio": 0.0
+  },
+
+  "verdict_flags": {
+    "grid_suppressed": false,
+    "ink_preserved": false,
+    "over_punch_risk": false
+  },
+
+  "routing_decision": {
+    "recommended_path": "OCR | OCR_AFTER_HOLE_PUNCH | ROUTE_4V10",
+    "confidence": 0.0
+  },
+
+  "safety_notes": {
+    "potential_failure_modes": [],
+    "abort_reason": ""
+  }
+}
+```
