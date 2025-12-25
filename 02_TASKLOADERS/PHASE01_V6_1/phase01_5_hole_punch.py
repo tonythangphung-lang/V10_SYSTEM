@@ -125,8 +125,8 @@ def main():
     parser = argparse.ArgumentParser(description="Phase01.5 Hole Punch debug runner")
     parser.add_argument("--image", required=True, help="Path to input image")
     parser.add_argument("--out", required=True, help="Output folder for debug bundle")
-    parser.add_argument("--step", type=int, default=9, help="Punch lattice step (pixels)")
-    parser.add_argument("--hole", type=int, default=1, help="Hole radius (pixels)")
+    parser.add_argument("--step", type=int, default=9, help="Perforation grid step (odd recommended)")
+    parser.add_argument("--hole", type=int, default=1, help="Hole radius (1-3)")
     args = parser.parse_args()
 
     summary = process_one(args.image, args.out, step=args.step, hole=args.hole)
