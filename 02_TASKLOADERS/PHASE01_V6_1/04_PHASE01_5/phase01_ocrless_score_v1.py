@@ -1,149 +1,140 @@
-"""
-Phase01 OCR-less Scoring (V1) — Topology-only
-- Không OCR, không đọc chữ.
-- Chỉ chấm: Hole Punch có "đủ tốt để đi tiếp" hay phải rollback -> route 4V10.
+# phase01_ocrless_score_v1.py
+import argparse, json, os
+from typing import Any, Dict
 
-Ngưỡng theo RISK_ENVELOPE_PHASE01_5_HOLE_PUNCH (Minh Trí V3):
-- Accept min: d_ratio <= -0.35, d_ink >= +0.25, punched_density <= 0.08
-- Rollback hard: d_ratio < -0.55 OR d_ink < +0.15 OR punched_density > 0.10
-"""
-
-from __future__ import annotations
-import argparse
-import json
-from dataclasses import dataclass
-from pathlib import Path
-from typing import Dict, Any, Tuple
-
-
-@dataclass
-class ScoreResult:
-    verdict: str  # "PROMISING" | "WEAK" | "ROLLBACK"
-    score: float
-    d_ratio: float
-    d_ink: float
-    punched_density: float
-    reason: str
-
-
-def _f(x: Any, default: float = 0.0) -> float:
-    try:
-        return float(x)
-    except Exception:
-        return default
-
-
-def compute_deltas(baseline: Dict[str, Any], punched: Dict[str, Any]) -> Tuple[float, float]:
-    """Return (d_ratio, d_ink)."""
-    d_ratio = _f(punched.get("grid_ratio")) - _f(baseline.get("grid_ratio"))
-    d_ink = _f(punched.get("ink_density")) - _f(baseline.get("ink_density"))
-    return d_ratio, d_ink
-
-
-def score_topology_only(
-    baseline: Dict[str, Any],
-    punched: Dict[str, Any],
-    *,
-    # ACCEPT MIN
-    T_D_RATIO_MIN: float = -0.35,
-    T_D_INK_MIN: float = 0.25,
-    T_PUNCHED_MAX: float = 0.08,
-    # ROLLBACK HARD
-    T_D_RATIO_ROLL: float = -0.55,
-    T_D_INK_ROLL: float = 0.15,
-    T_PUNCHED_ROLL: float = 0.10,
-) -> ScoreResult:
-    d_ratio, d_ink = compute_deltas(baseline, punched)
-    punched_density = _f(punched.get("punched_density"), default=0.0)
-
-    # Rollback hard rules (không tranh luận)
-    if (d_ratio < T_D_RATIO_ROLL) or (d_ink < T_D_INK_ROLL) or (punched_density > T_PUNCHED_ROLL):
-        return ScoreResult(
-            verdict="ROLLBACK",
-            score=0.0,
-            d_ratio=d_ratio,
-            d_ink=d_ink,
-            punched_density=punched_density,
-            reason="HARD_ROLLBACK_RULE",
-        )
-
-    # Scoring heuristic (để xếp hạng trong gridsearch)
-    # Ưu tiên: d_ratio giảm mạnh + d_ink tăng mạnh, nhưng phạt nếu punched_density cao.
-    score = (-d_ratio) * 2.0 + (d_ink) * 2.0 - max(0.0, punched_density - 0.05) * 3.0
-
-    # Accept minimum
-    if (d_ratio <= T_D_RATIO_MIN) and (d_ink >= T_D_INK_MIN) and (punched_density <= T_PUNCHED_MAX):
-        return ScoreResult(
-            verdict="PROMISING",
-            score=score,
-            d_ratio=d_ratio,
-            d_ink=d_ink,
-            punched_density=punched_density,
-            reason="MEET_ACCEPT_MIN",
-        )
-
-    return ScoreResult(
-        verdict="WEAK",
-        score=score,
-        d_ratio=d_ratio,
-        d_ink=d_ink,
-        punched_density=punched_density,
-        reason="NOT_MEET_ACCEPT_MIN",
-    )
-
-
-def load_json(path: str) -> Dict[str, Any]:
+def _load_json(path: str) -> Dict[str, Any]:
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
+def _pick_metrics(d: Dict[str, Any]) -> Dict[str, float]:
+    """
+    Accepts multiple formats:
+    1) {"metrics": {"ink_density":..., "grid_density":..., "grid_ratio":...}}
+    2) {"baseline_metrics": {...}} or {"post_metrics": {...}}
+    3) {"ink_density":..., "grid_density":..., "grid_ratio":..., "punched_density":...}
+    """
+    if "metrics" in d and isinstance(d["metrics"], dict):
+        m = d["metrics"]
+        return {
+            "ink_density": float(m.get("ink_density", 0.0)),
+            "grid_density": float(m.get("grid_density", 0.0)),
+            "grid_ratio": float(m.get("grid_ratio", 0.0)),
+            "punched_density": float(m.get("punched_density", 0.0)),
+        }
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--baseline", required=True, help="Baseline metrics json (A).")
-    ap.add_argument("--punched", required=True, help="Hole Punch metrics json (B).")
-    ap.add_argument("--out", required=False, help="Write result json to this path.")
-    args = ap.parse_args()
+    # schema style
+    if "baseline_metrics" in d and isinstance(d["baseline_metrics"], dict):
+        m = d["baseline_metrics"]
+        return {
+            "ink_density": float(m.get("ink_density", 0.0)),
+            "grid_density": float(m.get("grid_density", 0.0)),
+            "grid_ratio": float(m.get("grid_ratio", 0.0)),
+            "punched_density": float(m.get("punched_density", 0.0)),
+        }
 
-    baseline = load_json(args.baseline)
-    punched = load_json(args.punched)
-
-    # allow nested schema: { "metrics": {...} }
-    if "metrics" in baseline and isinstance(baseline["metrics"], dict):
-        baseline = baseline["metrics"]
-    if "metrics" in punched and isinstance(punched["metrics"], dict):
-        punched = punched["metrics"]
-
-    res = score_topology_only(baseline, punched)
-
-    payload = {
-        "verdict": res.verdict,
-        "score": res.score,
-        "d_ratio": res.d_ratio,
-        "d_ink": res.d_ink,
-        "punched_density": res.punched_density,
-        "reason": res.reason,
-        "baseline": {
-            "ink_density": _f(baseline.get("ink_density")),
-            "grid_density": _f(baseline.get("grid_density")),
-            "grid_ratio": _f(baseline.get("grid_ratio")),
-        },
-        "punched": {
-            "ink_density": _f(punched.get("ink_density")),
-            "grid_density": _f(punched.get("grid_density")),
-            "grid_ratio": _f(punched.get("grid_ratio")),
-            "punched_density": _f(punched.get("punched_density")),
-            "params": punched.get("params", {}),
-        },
+    # raw
+    return {
+        "ink_density": float(d.get("ink_density", 0.0)),
+        "grid_density": float(d.get("grid_density", 0.0)),
+        "grid_ratio": float(d.get("grid_ratio", 0.0)),
+        "punched_density": float(d.get("punched_density", 0.0)),
     }
 
-    print(json.dumps(payload, ensure_ascii=False, indent=2))
+def _safe_nonzero_check(name: str, m: Dict[str, float]) -> str:
+    # If everything is zero => almost certainly wrong file or wrong keys.
+    if (m["ink_density"] == 0.0 and m["grid_density"] == 0.0 and m["grid_ratio"] == 0.0):
+        return f"{name}_ALL_ZERO"
+    return ""
 
-    if args.out:
-        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        with open(args.out, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-        print(f"[OK] wrote: {args.out}")
+def score_ocrless(baseline: Dict[str, float], punched: Dict[str, float]) -> Dict[str, Any]:
+    d_ratio = punched["grid_ratio"] - baseline["grid_ratio"]
+    d_ink  = punched["ink_density"] - baseline["ink_density"]
+    pden   = punched.get("punched_density", 0.0)
 
+    # Thresholds from Minh Trí V3 risk envelope
+    # Accept-min
+    ok_d_ratio = (d_ratio <= -0.35)
+    ok_d_ink   = (d_ink  >= 0.25)
+    ok_pden    = (pden  <= 0.08)
+
+    # Hard rollback
+    hard_rb = (d_ratio < -0.55) or (d_ink < 0.15) or (pden > 0.10)
+
+    if hard_rb:
+        verdict = "ROLLBACK"
+        reason = "HARD_ROLLBACK_RULE"
+        score = 0.0
+    else:
+        # soft scoring (only a router signal)
+        score = 0.0
+        if ok_d_ratio: score += 1.0
+        if ok_d_ink:   score += 1.0
+        if ok_pden:    score += 1.0
+
+        if score >= 2.5:
+            verdict = "PROMISING"
+            reason = "MEETS_2_OF_3_STRONG"
+        elif score >= 2.0:
+            verdict = "MAYBE"
+            reason = "MEETS_2_OF_3"
+        else:
+            verdict = "UNKNOWN"
+            reason = "NOT_ENOUGH_SIGNAL"
+
+    return {
+        "verdict": verdict,
+        "score": score,
+        "d_ratio": d_ratio,
+        "d_ink": d_ink,
+        "punched_density": pden,
+        "reason": reason,
+        "baseline": baseline,
+        "punched": punched,
+        "routing": {
+            "recommended_path": (
+                "OCR_AFTER_HOLE_PUNCH" if verdict in ("PROMISING", "MAYBE") else "ROUTE_4V10"
+            ),
+            "confidence": float(score / 3.0)
+        }
+    }
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--baseline", required=True, help="signal gate output json (baseline metrics)")
+    ap.add_argument("--punched", required=True, help="hole punch metrics json (post metrics)")
+    ap.add_argument("--out", required=True, help="write score json")
+    args = ap.parse_args()
+
+    base_j = _load_json(args.baseline)
+    punch_j = _load_json(args.punched)
+
+    base_m = _pick_metrics(base_j)
+    punch_m = _pick_metrics(punch_j)
+
+    err1 = _safe_nonzero_check("BASELINE", base_m)
+    err2 = _safe_nonzero_check("PUNCHED", punch_m)
+    if err1 or err2:
+        out = {
+            "verdict": "ERROR_INPUT",
+            "reason": "BAD_METRICS_JSON_OR_KEYS",
+            "errors": [e for e in (err1, err2) if e],
+            "hint": [
+                "Check that --punched points to the hole-punch metrics.json (not a folder).",
+                "Ensure metrics.json includes ink_density/grid_density/grid_ratio.",
+                "If hole_punch writes schema-style json, scorer supports baseline_metrics/post_metrics too."
+            ],
+            "baseline": base_m,
+            "punched": punch_m
+        }
+    else:
+        out = score_ocrless(base_m, punch_m)
+
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+
+    print(f"[OK] wrote: {args.out}")
+    print(json.dumps(out, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
     main()
