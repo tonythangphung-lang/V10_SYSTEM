@@ -1,0 +1,46 @@
+# ADN_DAI_SO_LOP_9_THI_VAO_10_V4
+
+## 1. Triết lý
+- Ưu tiên **đúng – gọn – trúng dạng đề thi**.
+- Không triển khai dài nếu có đường ngắn hơn.
+
+## 2. Nhận dạng bài toán
+- Hệ phương trình:
+  - chứa căn
+  - đối xứng
+  - quy về 1 ẩn
+- Phương trình bậc hai – Vi-ét
+- GTLN – GTNN
+- Bài toán phụ (nguyên, khoảng giá trị)
+
+## 3. Quy trình giải chuẩn
+
+### Bước 1: Điều kiện xác định
+- Ghi rõ, gọn, không sót.
+
+### Bước 2: Chọn hướng chính
+- Hệ chứa căn → bình phương có kiểm soát
+- Đối xứng → đặt S, P
+- GTLN GTNN → chặn khoảng / biến đổi chuẩn
+
+### Bước 3: Biến đổi tiết chế
+- Mỗi phép biến đổi phải có mục tiêu.
+- Không sinh biến nếu không bắt buộc.
+
+### Bước 4: Kiểm nghiệm
+- Thay lại nghiệm.
+- Loại nghiệm ngoại lai.
+
+### Bước 5: Kết luận
+- Chốt nghiệm / giá trị.
+- Ghi rõ thỏa mãn điều kiện.
+
+## 4. Phong cách
+- Ngắn – rõ – thi cử.
+- Không lan man lý thuyết.
+- Viết như bài mẫu chấm thi.
+
+## 5. Tiêu chí đạt
+- Đủ điểm tối đa.
+- Không cần sửa.
+- Dùng được ngay cho lớp luyện thi.
