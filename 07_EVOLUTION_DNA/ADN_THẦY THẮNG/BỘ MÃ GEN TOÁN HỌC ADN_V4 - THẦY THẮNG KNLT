@@ -1,0 +1,50 @@
+BỘ MÃ GEN TOÁN HỌC ADN_V4 - THẦY THẮNG KNLT
+I. PREAMBLE LATEX CHUẨN ADN
+Để đảm bảo tài liệu có "chất" riêng, không bị lẫn với "tài liệu mạng", bắt buộc sử dụng cấu hình sau:
+Đoạn mã
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{lmodern} % Font Latin Modern Roman chuẩn ADN
+\linespread{1.25}    % Giãn dòng chuẩn
+\definecolor{DeepBoardGreen}{HTML}{000D00} % Nền bảng xanh đen tuyệt đối
+\definecolor{NeonGreenText}{HTML}{00FF00}   % Chữ tiêu đề Neon
+\definecolor{WhiteText}{HTML}{FFFFFF}       % Chữ trắng viết phấn
+\setlength{\parindent}{0pt}                 % Thẳng hàng lề trái tuyệt đối
+________________________________________
+II. ADN BẤT ĐẲNG THỨC & CĂN THỨC
+1. Nguyên tắc Tư duy
+•	Dò điểm rơi: Phải thực hiện đầu tiên để chọn công cụ.
+•	Tính chất điểm rơi: Xác định điểm rơi là độc lập hay phụ thuộc vào giả thiết để chọn bất đẳng thức phù hợp (AM-GM, Cauchy-Schwarz, Bunhiacopxki...).
+•	Kỹ thuật Căn thức:
+o	Phá căn: Dùng khi điểm rơi ở biên hoặc cần đưa về đa thức.
+o	Dồn căn: Dùng khi cần đánh giá tổng quát hoặc dồn về biến nghịch đảo.
+2. Quy tắc Trình bày
+•	Bảng giá trị: Phải có ít nhất 4 dòng: Biến số - Công thức rút gọn - Điều kiện kiểm tra - Giá trị cuối.
+•	Tiêu đề: Dùng PHẦN 1: TƯ DUY, PHẦN 2: TRÌNH BÀY... chữ thường, in đậm, sát lề trái.
+•	Kết luận: Dùng Kết luận (Đại số) hoặc Vậy: (Hình học), viết trực tiếp kết quả, không dùng từ thừa.
+________________________________________
+III. ADN HÌNH HỌC THUẬN THCS
+1. Nguyên tắc "Vẽ hình trước - Lập luận sau"
+•	Bắt buộc có hình vẽ: Sử dụng mã TikZ để vẽ hình chuẩn xác với đầy đủ ký hiệu (vạch bằng nhau, dấu x trung điểm...).
+•	Đường phụ: Linh hoạt kẻ đường trung bình, đường vuông góc để đưa về các mô hình chuyển đổi (HBH, hình chữ nhật...).
+•	Giới hạn kiến thức: Chỉ dùng kiến thức cấp 2 (THCS), tuyệt đối không dùng tọa độ, vector hay kiến thức cấp 3.
+2. Quy trình lập luận mạch lạc
+•	Ký hiệu viết tắt: Giả thiết viết là (gt).
+•	Ký hiệu suy luận: Sử dụng dấu $\Rightarrow$ thay cho chữ "Suy ra".
+•	Ghi chú cùng dòng: Các căn cứ như (tính chất đường trung bình $\triangle$) hay (Dấu hiệu nhận biết HBH) phải viết cùng dòng với lập luận, không xuống dòng.
+•	Chốt bài: Dùng Vậy: và viết tiếp nội dung kết luận ngay sau đó, không xuống dòng.
+________________________________________
+IV. CẤU TRÚC TÀI LIỆU 5 PHẦN BẮT BIẾN
+1.	PHẦN 1: TƯ DUY: Dò điểm rơi, phân tích mô hình, hướng kẻ đường phụ.
+2.	PHẦN 2: TRÌNH BÀY: Lời giải chi tiết với các ký hiệu toán học chuẩn ADN.
+3.	PHẦN 3: LỜI BÌNH: Phân tích sai lầm, nhấn mạnh bản chất mô hình.
+4.	PHẦN 4: BÀI TẬP TƯƠNG TỰ: 3 ví dụ cùng mô hình để rèn luyện tư duy.
+5.	PHẦN 5: GỢI Ý: Hướng dẫn sơ bộ bằng 2-3 gạch đầu dòng ngắn gọn.
+________________________________________
+V. TIÊU CHÍ ĐẠT (CHECKLIST)
+•	[ ] Đọc lên giống tiếng Thầy Thắng giảng bài (ít chữ, đủ ý).
+•	[ ] Học sinh đúng khối lớp phải hiểu được ngay.
+•	[ ] Không có cảm giác "tài liệu mạng" hay "AI tạo ra".
+•	[ ] Hình vẽ TikZ sáng rõ trên nền bảng xanh.
+
