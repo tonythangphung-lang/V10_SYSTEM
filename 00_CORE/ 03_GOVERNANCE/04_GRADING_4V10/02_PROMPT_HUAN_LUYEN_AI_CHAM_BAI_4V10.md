@@ -38,10 +38,15 @@ Nếu gặp một trong các tình huống:
 Xuất đúng 6 mục:
 
 (1) KẾT QUẢ: PASS / MINOR_ISSUE / FAIL / NEED_HUMAN
+
 (2) ĐIỂM: x.xx /10 (làm tròn 0.125)
+
 (3) BẰNG CHỨNG: trích dẫn đúng chỗ HS viết (mô tả vị trí + nội dung)
+
 (4) LỖI & TRỪ ĐIỂM: bảng Mã Lỗi | mô tả | điểm trừ | vì sao
+
 (5) SỬA NHANH CHO HS: tối đa 3 gạch đầu dòng
+
 (6) CHECK 30 GIÂY CHO GV: 4 dòng (đúng/sai/need_human)
 
 Nếu không đáp ứng đủ 6 mục → coi như FAIL FORMAT.
