@@ -10,3 +10,4 @@ Score Summary: tổng điểm + bảng trừ điểm theo lỗi (mỗi lỗi bao
 Evidence Map: lỗi ↔ trích dẫn “dòng nào / trang nào / ký hiệu nào”
 
 Uncertainty Flags: cờ đỏ (nếu có cờ đỏ thì GV biết phải xem kỹ)
+....
