@@ -1,6 +1,8 @@
 # QUY CHẾ CHẤM ĐIỂM 4V10 – BẢN KHÓA
 Version: LOCKED_v1.0
+
 Owner: Thầy Phùng Quyết Thắng
+
 Scope: Quy chế chấm cho AI + tiêu chuẩn kiểm tra 30 giây cho GV (anti-oan).
 
 ---
