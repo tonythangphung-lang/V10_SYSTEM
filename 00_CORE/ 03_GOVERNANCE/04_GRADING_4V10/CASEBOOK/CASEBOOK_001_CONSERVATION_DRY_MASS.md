@@ -1,5 +1,6 @@
 📘 CASEBOOK_4V10_001
 Chủ đề: Bài toán bảo toàn chất khô (nấm tươi – nấm khô)
+
 1️⃣ DẠNG BÀI
 
 Chuyển đổi khối lượng khi thành phần % thay đổi
