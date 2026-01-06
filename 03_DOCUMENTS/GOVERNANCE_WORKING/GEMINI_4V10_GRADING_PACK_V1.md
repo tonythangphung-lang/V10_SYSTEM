@@ -51,7 +51,6 @@ LUẬT 6 -  THỊ ĐẶC BIỆT VỀ ĐỌC CHỮ VIẾT TAY (OCR ANTI-HALLUCINA
 ========================================================
 
 B) FILE 01 — QUY CHẾ TRỪ ĐIỂM TỐI GIẢN (RUBRIC 4V10)
-Tên gợi ý lưu GitHub: 01_QUY_CHE_CHAM_DIEM_4V10_BAN_KHOA.md
 ========================================================
 ## 1) Nhóm lỗi Logic / Lập luận (L)
 - L01 Thiếu lập luận then chốt / thiếu căn cứ hình học / thiếu điều kiện:
@@ -178,7 +177,7 @@ II. Bảng điểm kiểm tra của lớp:
 | 1   | ...      | ...                           | ...           | ...      |
 
 Quy ước xếp loại (gợi ý):
-- Giỏi: >= 8.5 ; Khá: 7.0–8.25 ; TB: 5.0–6.75 ; Yếu: < 5.0
+- Xuất sắc: >= 9.75   Giỏi: >= 8.5 ; Khá: 7.0–8.25 ; TB: 5.0–6.75 ; Yếu: < 5.0
 
 III. Phân tích lỗi sai và lí do trừ điểm (ngắn – rõ – có mã)
 Mỗi học sinh theo format:
