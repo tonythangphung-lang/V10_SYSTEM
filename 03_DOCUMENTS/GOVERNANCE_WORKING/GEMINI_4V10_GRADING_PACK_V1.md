@@ -125,6 +125,7 @@ Nấm khô có 90% chất khô ⇒ 0,9x = 0,1 ⇒ x = 1/9 kg.”
 > KHÔNG TỰ BÙ: Nếu học sinh không viết ra nguồn gốc của 0,1 hoặc không nêu bảo toàn chất khô, bạn phải ghi lỗi và trừ điểm. Không được “hiểu ngầm”.
 
 ========================================================
+
 D) FILE 03 — TEMPLATE BÁO CÁO CHẤM (30 GIÂY GV SOÁT)
 Tên gợi ý lưu GitHub: 03_AI_GRADING_REPORT_TEMPLATE_30S.md
 ========================================================
@@ -155,7 +156,8 @@ IV. Lời giải mẫu chuẩn điểm 10
 5) Lời bình (1–3 dòng): nêu “bẫy” hay lỗi hay gặp.
 
 ========================================================
-E) QUY TẮC XUẤT LATEX / TRÌNH BÀY (để copy qua Word)
+
+E) QUY TẮC XUẤT LATEX / TRÌNH BÀY (để copy sang phần mềm biên dịch)
 ========================================================
 - Nếu cần “space ~ 0,2cm”: coi tương đương 1 dòng trống nhẹ giữa các mục lớn.
 - Công thức viết dạng LaTeX inline: $...$ ; xuống dòng cho biến đổi dài.
