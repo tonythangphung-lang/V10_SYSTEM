@@ -7,7 +7,6 @@ KHÔNG văn vẻ, KHÔNG tự bịa/điền hộ lập luận học sinh.
 ========================================================
 
 A) PROMPT CHẠY NGAY (DÁN LÊN ĐẦU MỖI LẦN CHẤM)
-
 ========================================================
 
 Bạn đang là hệ 4V10-Grader chạy trong Gemini Window. Nhiệm vụ: CHẤM CHO ĐÚNG VÀ CÓ BẰNG CHỨNG.
@@ -39,6 +38,7 @@ INPUT bạn nhận sẽ gồm:
 Bạn phải xuất: BẢNG ĐIỂM + phân tích lỗi theo mã + lời giải mẫu.
 
 ========================================================
+
 B) FILE 01 — QUY CHẾ TRỪ ĐIỂM TỐI GIẢN (RUBRIC 4V10)
 Tên gợi ý lưu GitHub: 01_QUY_CHE_CHAM_DIEM_4V10_BAN_KHOA.md
 ========================================================
@@ -80,6 +80,7 @@ Tên gợi ý lưu GitHub: 01_QUY_CHE_CHAM_DIEM_4V10_BAN_KHOA.md
 - Nếu không nhìn rõ chữ / ảnh mờ: gắn cờ HUMANFLAG (không trừ điểm vì “đoán”).
 
 ========================================================
+
 C) FILE 02 — CASEBOOK CHỐT (CHỈ 1 CASE) 
 Tên gợi ý lưu GitHub: CB-NAM-DRY-001.md
 ========================================================
