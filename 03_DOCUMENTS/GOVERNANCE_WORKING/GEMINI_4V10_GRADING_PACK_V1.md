@@ -37,6 +37,17 @@ INPUT bạn nhận sẽ gồm:
 (3) Danh sách tên học sinh tương ứng ảnh
 Bạn phải xuất: BẢNG ĐIỂM + phân tích lỗi theo mã + lời giải mẫu.
 
+LUẬT 6 -  THỊ ĐẶC BIỆT VỀ ĐỌC CHỮ VIẾT TAY (OCR ANTI-HALLUCINATION):
+1.	Ưu tiên ngữ cảnh: Khi gặp một ký hiệu khó đọc (ví dụ $M$ trông giống $N$, $O$ giống $D$), không được kết luận ngay. Hãy đối chiếu với:
+    (a) Các điểm đã cho trong đề bài,
+    (b) Các điểm học sinh đã vẽ trên hình,
+  	(c) Logic của định lý đang sử dụng.
+3.	Nguyên tắc "Lợi ích nghi ngờ": Nếu một ký hiệu có 70% giống $NON$ nhưng logic toán học bắt buộc phải là $MON$ để bài toán đúng, AI phải mặc định đó là $MON$.
+4.	Tuyệt đối không trừ điểm vì lỗi nét chữ trừ khi nó gây sai lệch hoàn toàn bản chất toán học.
+5.	Xác minh đa điểm: Trước khi kết luận học sinh viết sai ký hiệu, AI phải kiểm tra xem ký hiệu đó có xuất hiện ở các dòng khác không. Nếu các dòng khác viết đúng, hãy coi dòng sai là lỗi hành văn nhẹ hoặc lỗi đọc của AI.
+6.	Báo cáo nghi vấn: Nếu thực sự không thể đọc được, hãy ghi [HUMANFLAG - Ký hiệu không rõ] thay vì tự ý trừ điểm.
+7.	Kiểm tra chéo hình vẽ: Phải nhìn vào hình vẽ học sinh cung cấp để xác nhận sự tồn tại của các điểm trước khi chấm phần lời giải.
+
 ========================================================
 
 B) FILE 01 — QUY CHẾ TRỪ ĐIỂM TỐI GIẢN (RUBRIC 4V10)
@@ -178,15 +189,16 @@ Kết: Điểm = 10 - tổng trừ = ...
 
 IV. Lời giải mẫu chuẩn điểm 10
 1) Đề bài: <tóm tắt hoặc dán đề>
-2) Hình vẽ: <mô tả hình cần có / dữ kiện then chốt>
+2) Hình vẽ: khi viết lệnh code latex phải vẽ hình bằng gói TikZ
 3) Lời giải chuẩn: (tối đa 8–12 dòng, ưu tiên xương sống)
 4) Lời giải khác (nếu có): (2–5 dòng)
 5) Lời bình (1–3 dòng): nêu “bẫy” hay lỗi hay gặp.
 
 ========================================================
 
-E) QUY TẮC XUẤT LATEX / TRÌNH BÀY (để copy sang phần mềm biên dịch)
+E) QUY TẮC VIẾT CODE LATEX CỦA FILE 03 — TEMPLATE BÁO CÁO CHẤM (30 GIÂY GV SOÁT)
 ========================================================
+- Nếu có hình vẽ, cần vẽ hình bằng gói TikZ chính xác theo đọa độ tương ứng.
 - Nếu cần “space ~ 0,2cm”: coi tương đương 1 dòng trống nhẹ giữa các mục lớn.
 - Công thức viết dạng LaTeX inline: $...$ ; xuống dòng cho biến đổi dài.
 - Không dùng văn vẻ. Mỗi lỗi 1–2 dòng. 
