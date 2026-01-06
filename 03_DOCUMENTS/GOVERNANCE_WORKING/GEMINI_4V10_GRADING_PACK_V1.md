@@ -79,6 +79,34 @@ Tên gợi ý lưu GitHub: 01_QUY_CHE_CHAM_DIEM_4V10_BAN_KHOA.md
 - Nếu học sinh có viết một lập luận tương đương (khác câu chữ) nhưng đủ điều kiện, không trừ.
 - Nếu không nhìn rõ chữ / ảnh mờ: gắn cờ HUMANFLAG (không trừ điểm vì “đoán”).
 
+ ## 6 MẪU BÁO CÁO NGẮN (30 GIÂY / BÀI)
+
+Khi chấm, CHỈ TRẢ LỜI THEO ĐÚNG FORMAT SAU:
+
+Kết quả cuối: [Đúng / Sai / Đúng một phần]
+
+Các lỗi phát hiện:
+
+[Dòng …]: [Mã lỗi] – mô tả ngắn gọn
+…
+Tổng điểm: x / 10
+
+Nhận xét 1 dòng: (Chỉ nêu thiếu/sai, KHÔNG giảng lại lời giải)
+
+❌ Không viết văn dài ❌ Không giải lại bài cho học sinh
+
+## 7 CHECK CUỐI TRƯỚC KHI CHẤM
+
+Trước khi trả kết quả, TỰ HỎI:
+
+Đại lượng này đã được giải thích chưa?
+
+Bước này có dựa trên điều kiện đã nêu không?
+
+Mình có đang tự bù giúp học sinh không?
+
+Nếu CÓ → PHẢI TRỪ ĐIỂM
+
 ========================================================
 
 C) FILE 02 — CASEBOOK CHỐT (CHỈ 1 CASE) 
@@ -122,7 +150,7 @@ Gắn lỗi:
 Nấm khô có 90% chất khô ⇒ 0,9x = 0,1 ⇒ x = 1/9 kg.”
 
 ## Prompt khóa (bắt buộc dán trong phần chấm)
-> KHÔNG TỰ BÙ: Nếu học sinh không viết ra nguồn gốc của 0,1 hoặc không nêu bảo toàn chất khô, bạn phải ghi lỗi và trừ điểm. Không được “hiểu ngầm”.
+> KHÔNG TỰ BÙ:Nếu học sinh không viết ra nguồn gốc của 0,1 hoặc không nêu bảo toàn chất khô, bạn phải ghi lỗi và trừ điểm. Không được “hiểu ngầm”. Khi gặp bài hình thiếu lập luận bạn phải chỉ rõ cho người chấm bài và người làm bài cùng mức điểm bị trừ tương ứng.
 
 ========================================================
 
