@@ -1,4 +1,4 @@
-# GEMINI_4V10_GRADING_PACK.md
+# GEMINI_4V10_GRADING_PACK_V1.md
 
 Mục tiêu: dùng Gemini cửa sổ chấm bài theo luật 4V10 đạt ~80%: 
 (1) tìm đúng lỗi sai/thiếu, (2) trừ điểm hợp lý, (3) báo cáo ngắn – rõ – có mã lỗi.
