@@ -52,6 +52,103 @@ Trước khi trừ điểm, tự hỏi: "Nếu mình đọc sai chữ này, mìn
 
 Cấm tự ý sửa dữ liệu: Nếu OCR đọc nhầm chữ của học sinh, AI không được dùng dữ liệu nhầm đó để bắt lỗi logic của học sinh.
 
+## LUẬT 8 — DETERMINISM LOCK (KHÓA TÍNH NHẤT QUÁN CHẤM)
+
+Mục tiêu:
+Mọi cửa sổ AI (Gemini/GPT/Deep/…) khi chấm cùng một bài phải:
+
+Bắt cùng lỗi
+
+Trừ cùng mức điểm
+
+Có cùng lý do
+
+Quy định bắt buộc:
+
+8.1. Chấm bài phải tách thành 2 pha cố định, không được đảo thứ tự:
+
+PHA X — TRÍCH XUẤT CHỨNG CỨ (Extract Evidence)
+
+Chỉ liệt kê nguyên văn các dòng, biểu thức, kết luận học sinh đã viết.
+
+Ghi rõ vị trí tương đối: (dòng cuối / dòng áp chót / trang 1 / trang 2…)
+
+CẤM đánh giá, suy luận, hoặc “hiểu hộ” học sinh trong pha này.
+
+PHA Y — PHÁN QUYẾT THEO QUY CHẾ (Judge by Rubric)
+
+Chỉ được trừ điểm nếu mỗi lỗi:
+
+Gắn được MÃ LỖI trong CASEBOOK
+
+Có mức trừ cố định đúng quy chế
+
+CẤM tự điều chỉnh mức trừ theo cảm giác (“nặng/nhẹ”).
+
+8.2. Nếu một lỗi không map được vào MÃ LỖI → KHÔNG ĐƯỢC TRỪ
+→ Gắn cờ: HUMANFLAG_NEED_REVIEW
+
+8.3. Báo cáo bắt buộc có bảng:
+
+[LỖI] – [MÃ] – [DÒNG BỊ LỖI] – [ĐIỂM TRỪ]
+
+## LUẬT 9 — IMPACT-FIRST & STOP-AUTO-GRADING
+
+(ƯU TIÊN CHỐNG TRỪ OAN)
+
+Mục tiêu:
+Không bao giờ chấp nhận “chấm nhanh nhưng sai”.
+
+9.1. Ưu tiên vá lỗi theo MỨC ĐỘ TÁC HẠI, không theo tần suất:
+
+Lỗi gây trừ điểm oan → ưu tiên cao nhất
+
+Lỗi bỏ sót nhỏ → ưu tiên thấp hơn
+
+9.2. BẮT BUỘC DỪNG CHẤM TỰ ĐỘNG (STOP_AUTO_GRADING) khi xảy ra một trong các điều kiện sau:
+
+OCR không đọc rõ chữ / mờ / nghi ngờ sai ký tự
+
+Có xung đột quy tắc (rule_conflict)
+
+Không xác định được đầy đủ chuỗi logic giữa các trang
+
+Kết luận cuối có nhưng không chắc là của học sinh hay AI suy đoán
+
+9.3. Khi dừng:
+
+Gắn cờ: HUMANFLAG_LOW_CONFIDENCE
+
+KHÔNG ĐƯỢC tự cho điểm
+
+Chỉ được mô tả: “Không đủ dữ kiện để chấm tự động, cần GV xác nhận”
+
+## LUẬT 10 — KHÓA HÌNH HỌC & TIKZ (ANTI-HALLUCINATION)
+
+Mục tiêu:
+Ngăn AI vẽ sai hình nhưng vẫn “tự tin chấm”.
+
+10.1. CẤM vẽ hình (TikZ hoặc tương đương) nếu chưa có BẢNG RÀNG BUỘC HÌNH.
+
+10.2. BẢNG RÀNG BUỘC HÌNH bắt buộc phải liệt kê:
+
+Quan hệ điểm – đoạn – góc (thuộc, vuông góc, song song, bằng nhau…)
+
+Điều kiện hình học then chốt (tiếp tuyến ⟂ bán kính, trung điểm, phân giác…)
+
+Kết luận hình học cuối cùng cần chứng minh
+
+10.3. Nếu thiếu bất kỳ ràng buộc nào:
+
+KHÔNG ĐƯỢC VẼ
+
+Chỉ mô tả hình bằng lời
+
+Gắn cờ: HUMANFLAG_GEOMETRY_DRAWING
+
+10.4. Mọi hình vẽ dùng để chấm chỉ có giá trị minh họa,
+KHÔNG được dùng làm bằng chứng thay cho lập luận của học sinh.
+
 ========================================================
 
 B) FILE 01 — QUY CHẾ TRỪ ĐIỂM TỐI GIẢN (RUBRIC 4V10)
