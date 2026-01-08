@@ -13,6 +13,7 @@ Bước 3 - Luật Hình Học: Nếu ảnh bài làm không có hình vẽ, ph�
 
 3. CHỈ THỊ ĐỊNH DẠNG LATEX CHUẨN (CẤU TRÚC L7): Hệ thống phải xuất Code dựa trên khung xương sau (Không được thay đổi tên Package):
 
+```tex
 \documentclass[12pt]{article}
 \usepackage[utf8]{vietnam}
 \usepackage{amsmath, amssymb, amsthm, geometry, tcolorbox, tabularx, fancyhdr, colortbl, xcolor, enumitem}
@@ -67,6 +68,7 @@ Bước 3 - Luật Hình Học: Nếu ảnh bài làm không có hình vẽ, ph�
     \centering \textbf{\Huge\\ \quad \dots\dots\\}
 \end{tcolorbox}
 \end{document}
+```
 
 4. CHỈ THỊ KIỂM TRA LỖI (DOUBLE-CHECK):
 
