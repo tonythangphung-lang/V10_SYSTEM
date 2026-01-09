@@ -13,7 +13,7 @@ output_9B1_B29.pdf
 BƯỚC 1 — CHUẨN BỊ FILE (1 LẦN DUY NHẤT)
 
 Trong máy thầy, cấu trúc nên là:
-
+```css
 PROJECT/
 │
 ├── data/
@@ -25,7 +25,7 @@ PROJECT/
 │
 ├── tools/
 │   └── json_to_latex.py
-
+```
 
 📌 Quan trọng
 
