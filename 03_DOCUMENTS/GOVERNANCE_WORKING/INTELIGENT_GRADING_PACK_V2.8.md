@@ -118,9 +118,9 @@ C5-C8	Các bước chính (Mỗi bước 1 chặng, tùy số bước)	5.0-6.0 �
 C9	Bước kết nối cuối (Tổng hợp các kết quả)	0.5-1.0 điểm
 C10	Kết luận (Đầy đủ, rõ ràng)	0.5-1.0 điểm
 ```
-MỘT SỐ CÁCH CHIA 
+### MỘT SỐ CÁCH CHIA BARREM 10 CHẶNG
 
-****CÁCH CHIA 1: Áp dụng cho đề bài chỉ có 1 bài hình có thể có 1 ý hoặc nhiều ý
+#### CÁCH CHIA 1: Áp dụng cho đề bài chỉ có 1 bài hình có thể có 1 ý hoặc nhiều ý
 
 ```md
 | Chặng | Tỷ lệ điểm | Nội dung chuẩn (Áp dụng chung) | Mã lỗi/Ghi chú |
@@ -138,14 +138,45 @@ MỘT SỐ CÁCH CHIA
 | **C+** | +0.5 | **Ý tưởng sáng tạo/giải hay:**<br>• Cách giải khác ngắn gọn, thông minh.<br>• Vẽ thêm đường phụ hợp lý.<br>• Chứng minh được nhiều cách. | **Điểm cộng**<br>• Chỉ cộng khi thực sự sáng tạo. |
 | **C-** | -0.5 | **Viết lan man, thừa, vòng vo:**<br>• Viết dài nhưng không đúng trọng tâm.<br>• Lặp lại giả thiết không cần thiết.<br>• Trình bày rối, không mạch lạc. | **Điểm trừ**<br>• Trừ tối đa 0.5 toàn bài. |
 ```
+#### CÁCH CHIA 2: Áp dụng cho bài kiểm tra gồm nhiều câu hỏi cả đại và hình trong đó bài hình chiếm 3.5 điểm/10 hoặc tỷ lệ tương ứng so với bài thi
+Công thức chung:
+
+```text
+Tổng điểm câu hình = Điểm hình vẽ + Điểm ý a + Điểm ý b + ...
+```
+Cấu trúc barem linh hoạt:
+```md
+Thành phần	Điểm chuẩn	Số chặng	Nội dung chặng
+HÌNH VẼ	0.25 - 0.5 điểm	3 chặng nhỏ	C1: Độ chính xác hình
+C2: Ký hiệu đầy đủ
+C3: Quy cách trình bày
+Ý a	1.0 - 1.5 điểm	2-4 chặng	Tùy nội dung ý a, chia theo các bước lập luận
+Ý b	0.75 - 1.0 điểm	2-4 chặng	Tùy nội dung ý b
+Ý c	0.5 - 0.75 điểm	1-3 chặng	Tùy nội dung ý c
+KẾT LUẬN	0.0 - 0.5 điểm	0-1 chặng	Gộp vào ý cuối nếu cần
+```
+Ví dụ thực tế: Câu hình 3.5 điểm với phân phối:
+
+Hình vẽ: 0.5 điểm
+
+Ý a: 1.5 điểm
+
+Ý b: 1.0 điểm
+
+Ý c: 0.5 điểm
+
+→ Barem sẽ có tổng 10-12 chặng nhưng điểm mỗi chặng linh hoạt.
 
 BƯỚC 3: ĐIỀU CHỈNH TỶ LỆ LINH HOẠT
+```text
 Nếu bài có 3 ý (a,b,c): Mỗi ý ≈ 2-3 chặng
 
 Nếu bài dài nhiều bước: Có thể tạo 12-15 chặng nhưng vẫn giữ tổng 10 điểm
 
 Nếu bài ngắn: Gộp các bước nhỏ thành 1 chặng
 
+Nếu đề không ghi rõ phân phối, sử dụng nguyên tắc ngầm định: Hình vẽ = 10-15% tổng điểm câu. Các ý chia đều hoặc theo độ khó.
+```
 ### 3. QUY TRÌNH ĐỐI SOÁT THÔNG MINH
 3.1 PHƯƠNG PHÁP "SO SÁNH SƠ ĐỒ TƯ DUY"
 
