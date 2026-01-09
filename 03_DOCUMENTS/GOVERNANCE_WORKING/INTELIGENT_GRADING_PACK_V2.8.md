@@ -330,13 +330,39 @@ Khác biệt:
 ```
 ### 5. THI CÔNG LATEX THEO CẤU TRÚC ĐA DẠNG
 
-Tại Trang 1: Sắp xếp danh sách học sinh theo điểm từ CAO xuống THẤP.
+#### 5.1 BỐ CỤC TÀI LIỆU
+```text
+##### Trang 1: Bảng tổng hợp & Đánh giá chung
 
-Từ Trang 2 trở đi: Xuất phiếu chấm chi tiết cho từng học sinh theo đúng khung chuẩn L8-10C (Navy Blue, 10 chặng).
+Sắp xếp danh sách học sinh theo điểm từ CAO xuống THẤP.
 
-Yêu cầu cao: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục y hệt file mẫu của thầy.
+Sử dụng tabularx để quản lý danh sách học sinh.
 
-#### 5.1 MÃ NGUỒN LATEX KHUNG BẮT BUỘC
+Cột "Ghi chú trọng tâm" phải dùng mã lỗi chuẩn (L01, P03, K01).
+
+##### Trang 2 trở đi: Phiếu chi tiết từng học sinh (Mẫu Tuấn Hùng)
+
+Xuất phiếu chấm chi tiết cho từng học sinh theo đúng khung chuẩn khung bắt buộc (Navy Blue, 10 bước).
+
+Phần diễn giải chi tiết phải sắc sảo, nêu rõ lý do trừ điểm cho từng chặng nhỏ nhất.
+
+Thêm khung tcolorbox cho "LỜI KHUYÊN CỦA THẦY" đối với các bài điểm thấp
+
+##### Trang 3: Phụ lục Phân tích & Biểu đồ (The Gap Analysis)
+
+Sử dụng pgfplots để vẽ biểu đồ cột so sánh "Điểm Thực đạt" (Kỹ năng) và "Điểm Đề xuất" (Tư duy).
+
+Phân tích tỷ lệ mất điểm hệ thống (Hình vẽ: 35%, Logic: 45%, Ký hiệu: 20%).
+
+##### Trang 4: Bài làm mẫu & Bài tập tái huấn luyện (Dành cho học sinh yếu)
+
+Mẫu chuẩn: Xuất code TikZ/Hình vẽ chuẩn mực cho bài toán.
+
+Bài tập tương tự: Thiết kế 3 bài tập rèn luyện tập trung vào đúng lỗi học sinh vừa mắc (Ví dụ: Bài tập chỉ để rèn kỹ thuật "Tia nằm giữa").
+
+Yêu cầu: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục tuân thủ file mẫu bên dưới
+
+#### 5.2 MÃ NGUỒN LATEX KHUNG BẮT BUỘC
 ```latex
 \documentclass[12pt]{article}
 \usepackage[utf8]{vietnam}
@@ -489,7 +515,7 @@ Yêu cầu cao: Bản PDF xuất ra phải có giao diện, màu sắc, bố c�
 \end{table}
 
 % ============================================================
-% PHIẾU ĐÁNH GIÁ CHI TIẾT TỪNG HỌC SINH (MẪU CHUẨN V2.8)
+% TRANG 2: PHIẾU ĐÁNH GIÁ CHI TIẾT TỪNG HỌC SINH (MẪU CHUẨN V2.8)
 % ============================================================
 
 \newpage
@@ -533,6 +559,150 @@ Yêu cầu cao: Bản PDF xuất ra phải có giao diện, màu sắc, bố c�
         \multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{10.0} & \textbf{9.625} & \textbf{Xếp loại: Giỏi} \\ \hline
     \end{tabularx}
 \end{table}
+
+% ============================================================
+% TRANG 3: TỔNG KẾT VÀ BIỂU ĐỒ
+% ============================================================
+\newpage
+\begin{center}
+    \textcolor{NavyBlue}{\Large \textbf{BIỂU ĐỒ SO SÁNH ĐIỂM SỐ HỆ THỐNG}} \\
+    \textit{(So sánh Kỹ năng trình bày và Năng lực tư duy)}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    enlarge x limits=0.15,
+    legend style={at={(0.5,-0.25)}, anchor=north, legend columns=-1},
+    ylabel={Điểm số (thang 10)},
+    symbolic x coords={B.Lam, B.Trâm, T.Nhi, V.Anh, T.Hùng, T.Vinh, N.Mai, N.Hà},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ylim={0,11},
+    width=0.95\textwidth,
+    height=8cm,
+    bar width=10pt,
+    title={\textbf{Thống kê Điểm Thực đạt vs Điểm Đề xuất}},
+    x tick label style={rotate=45, anchor=east},
+    ymajorgrids=true, % Thêm lưới ngang cho dễ nhìn
+    grid style=dashed,
+]
+% Dữ liệu Điểm Thực đạt (Bareme 10 chặng - Cột màu Xanh)
+\addplot[fill=NavyBlue!70, draw=NavyBlue] coordinates {
+    (B.Lam, 9.625) (B.Trâm, 9.0) (T.Nhi, 8.5) (V.Anh, 8.25) 
+    (T.Hùng, 8.0) (T.Vinh, 6.75) (N.Mai, 5.0) (N.Hà, 4.25)
+};
+
+% Dữ liệu Điểm Đề xuất (Khích lệ tư duy - Cột màu Cam)
+\addplot[fill=orange!80, draw=orange!50!black] coordinates {
+    (B.Lam, 10.0) (B.Trâm, 9.5) (T.Nhi, 9.5) (V.Anh, 9.75) 
+    (T.Hùng, 10.0) (T.Vinh, 9.25) (N.Mai, 8.5) (N.Hà, 8.25)
+};
+
+\legend{Điểm Thực đạt (Kỹ năng), Điểm Đề xuất (Tư duy)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+
+% Bảng thống kê tỷ lệ lỗi
+\begin{minipage}{0.48\textwidth}
+    \small \centering
+    \textbf{Tỷ lệ mất điểm hệ thống} \\
+    \begin{tabular}{|l|c|}
+    \hline
+    \rowcolor{gray!20} \textbf{Hạng mục lỗi} & \textbf{Tỷ lệ} \\ \hline
+    Hình vẽ cẩu thả (L01) & 35\% \\ \hline
+    Hổng logic bước (B01) & 45\% \\ \hline
+    Thiếu ký hiệu/Đối tượng & 20\% \\ \hline
+    \end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    \small \centering
+    \textbf{Phân loại học lực 7A2} \\
+    \begin{tabular}{|l|c|c|}
+    \hline
+    \rowcolor{gray!20} \textbf{Xếp loại} & \textbf{SL} & \textbf{Tỷ lệ} \\ \hline
+    Giỏi (8.5 - 10) & 3 & 37.5\% \\ \hline
+    Khá (7.0 - 8.0) & 2 & 25.0\% \\ \hline
+    Trung bình & 2 & 25.0\% \\ \hline
+    Yếu/Kém & 1 & 12.5\% \\ \hline
+    \end{tabular}
+\end{minipage}
+
+\vspace{0.6cm}
+
+\begin{tcolorbox}[colback=orange!5, colframe=orange, title=\textbf{NHẬN XÉT TỪ BIỂU ĐỒ PHẢN BIỆN}]
+\small
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Khoảng cách tư duy (The Gap):} Sự chênh lệch lớn giữa cột cam và cột xanh cho thấy học sinh nắm vững phương pháp làm bài nhưng lại "thất thoát" điểm do thiếu kỷ luật trong trình bày.
+    \item \textbf{Cảnh báo hệ thống:} Nhóm điểm từ 5.0 trở xuống (Ngọc Mai, Ngọc Hà) có điểm đề xuất rất cao (trên 8.0). Điều này khẳng định các em có tố chất nhưng cần được rèn luyện lại kỹ năng vẽ hình chuẩn mực ngay lập tức.
+\end{itemize}
+\end{tcolorbox}
+
+% ==========================================================
+% TRANG 4: LỜI GIẢI MẪU MỰC
+% ==========================================================
+\newpage
+\begin{center}
+    \textcolor{NavyBlue}{\Large \textbf{HƯỚNG DẪN CHI TIẾT - ĐẠT ĐIỂM 10}} \\
+    \textit{(Tài liệu lưu hành nội bộ - Trung tâm Toán Kỹ Năng)}
+\end{center}
+
+\begin{tcolorbox}[colback=white, colframe=NavyBlue, title=\textbf{1. HÌNH VẼ MINH HỌA}]
+    \centering
+    \textit{(Học sinh lưu ý: Hình vẽ phải có đầy đủ ký hiệu vuông góc, bằng nhau và tên các đỉnh)} \\
+    \vspace{0.5cm}
+    % Ghi chú: Giáo viên có thể chèn hình vẽ tại đây. 
+    % Hình chuẩn cần: AH vuông góc BC, MD vuông góc AC, ký hiệu góc bằng nhau tại B.
+    
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{2. LỜI GIẢI THAM KHẢO}]
+\textbf{Bài toán:} Chứng minh $AD$ là tia phân giác của $\widehat{HAC}$.
+
+\textbf{Bước 4-6: Thiết lập nền tảng tam giác cân}
+\begin{itemize}[leftmargin=*]
+    \item Xét $\triangle BMA$ và $\triangle BMD$ có:
+    \begin{itemize}
+        \item $BA = BD$ (Giả thiết).
+        \item $\widehat{ABM} = \widehat{DBM}$ (Vì $BM$ là tia phân giác $\widehat{B}$ - Giả thiết).
+        \item $BM$ là cạnh chung.
+    \end{itemize}
+    \item $\Rightarrow \triangle BMA = \triangle BMD$ (c.g.c).
+    \item $\Rightarrow MA = MD$ (Hai cạnh tương ứng).
+    \item Xét $\triangle MAD$ có $MA = MD$ (cmt) $\Rightarrow \triangle MAD$ cân tại $M$.
+    \item $\Rightarrow \widehat{MAD} = \widehat{MDA}$ (Tính chất tam giác cân) \hfill (1)
+\end{itemize}
+
+\textbf{Bước 7-9: Khai thác quan hệ song song}
+\begin{itemize}[leftmargin=*]
+    \item Ta có: $AH \perp BC$ (Giả thiết) và $MD \perp BC$ (Giả thiết).
+    \item $\Rightarrow AH \parallel MD$ (Quan hệ từ vuông góc đến song song).
+    \item $\Rightarrow \widehat{HAD} = \widehat{MDA}$ (Hai góc so le trong) \hfill (2)
+\end{itemize}
+
+\textbf{Bước 10: Kết nối logic và kết luận (Cite 3)}
+\begin{itemize}[leftmargin=*]
+    \item Từ (1) và (2), suy ra: $\widehat{MAD} = \widehat{HAD}$ (Cùng bằng $\widehat{MDA}$).
+    \item Mà tia $AD$ nằm giữa hai tia $AH$ và $AC$.
+    \item Vậy $AD$ là tia phân giác của $\widehat{HAC}$. (Đpcm)
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=yellow!10, colframe=orange, title=\textbf{3. BÍ KÍP TRÁNH BẪY}]
+    \begin{enumerate}[leftmargin=*]
+        \item \textbf{Triệt tiêu L01:} Luôn hỏi "Tại sao $MA=MD$?". Nếu chưa có tam giác bằng nhau, tuyệt đối không được dùng.
+        \item \textbf{Chuẩn hóa K01:} Kết luận phải ghi rõ "phân giác của góc...", không được ghi "phân giác của tam giác".
+        \item \textbf{Kỹ thuật P03:} Dùng thước kẻ lại các ký hiệu vuông góc ngay sau khi vẽ xong đường cao $AH$.
+    \end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.5cm}
 \end{document}
 ```
 #### 5.3 MÃ NGUỒN LATEX LINH HOẠT CHO BÀI HÌNH 3.5 ĐIỂM
