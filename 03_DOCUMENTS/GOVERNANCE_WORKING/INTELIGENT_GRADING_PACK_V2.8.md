@@ -231,7 +231,8 @@ Xử lý: Vẫn trừ L01 (thiếu lập luận) nhưng có thể cho 1/2 điể
 ```
 
 #### BƯỚC 2:  ÁP MÃ LỖI (RUBRIC LINH HOẠT)
-```text
+##### Nhóm lỗi cơ bản
+```md
 Giữ nguyên mã lỗi RUBRIC, nhưng trừ điểm theo % điểm của chặng đó:
 
 Điểm trừ (C-)
@@ -251,7 +252,84 @@ L04: Trình bày rối, không mạch lạc → trừ 0.25 điểm toàn bài.
 S01: Ý tưởng sáng tạo, giải pháp thông minh → cộng 0.25 điểm.
 
 S02: Vẽ thêm đường phụ hợp lý → cộng 0.25 điểm.
+
 Nguyên tắc Casebook: KHÔNG TỰ BÙ. Nếu thấy một con số “từ trên trời rơi xuống” mà không giải thích (ví dụ: tự nhiên có góc 90° mà không chứng minh), gán lỗi L01.
+```
+##### Nhóm lỗi chuyên sâu:
+```md
+Nhóm A – Lỗi số học & đại số cơ bản (10 lỗi) trừ 0,25 - 0,5 điểm
+1.	Nhầm dấu cộng/trừ khi chuyển vế.
+2.	Nhân dấu âm sai ( −a × b hoặc −a × −b).
+3.	Lỗi phân phối: a(b + c) → ab + c (thiếu).
+4.	Lỗi rút gọn tùy tiện:
+  (a + b)/a → b (sai).
+5.	Lỗi bỏ ngoặc sai dấu: −(a − b) → −a − b (sai).
+6.	Nhầm lẫn cộng trừ số nguyên (đặc biệt với dấu “–”).
+7.	Nhân/chia số thập phân sai vị trí dấu phẩy.
+8.	Lỗi chia 0 hoặc coi 0 là có thể làm mẫu.
+9.	So sánh số âm sai (−7 > −5).
+10.	Cộng trừ phân số sai mẫu chung.
+________________________________________
+Nhóm B – Lỗi phương trình & hệ phương trình (10 lỗi) trừ 0,25 điểm
+11.	Chia hai vế của phương trình cho biểu thức có thể = 0.
+12.	Giải phương trình nhưng bỏ nghiệm hoặc thừa nghiệm.
+13.	Nhầm điều kiện xác định (đặc biệt căn, mẫu, log).
+14.	Lỗi đổi biến không kèm điều kiện.
+15.	Lỗi bình phương hai vế nhưng không xét nghiệm ngoại lai.
+16.	Nhầm lẫn thứ tự bước: chuyển vế → phá ngoặc → thu gọn.
+17.	Lỗi nhân phân số trong hệ.
+18.	Lỗi cộng từng vế nhưng đổi dấu sai.
+19.	Lỗi đặt ẩn phụ sai điều kiện (ví dụ t ≥ 0).
+20.	Quên kết luận nghiệm sau khi giải xong.
+________________________________________
+Nhóm C – Lỗi biểu thức & biến đổi (10 lỗi) trừ 0,25 điểm
+21.	Lỗi phân tích đa thức: tách sai hoặc thiếu nhân tử.
+22.	Lỗi đưa về mẫu chung nhưng không nhân toàn bộ tử.
+23.	Lỗi rút gọn căn bậc hai sai: √(a² + b²) = a + b (sai).
+24.	Lỗi tách căn: √(a + b) = √a + √b (sai).
+25.	Lỗi ghép tử mẫu tùy tiện.
+26.	Lỗi đánh giá miền giá trị biến (range) sai.
+27.	Nhầm công thức hằng đẳng thức.
+28.	Dùng sai điều kiện để bỏ dấu giá trị tuyệt đối.
+29.	Lỗi đổi logarit: log(a+b) = log a + log b (sai).
+30.	Lỗi biến đổi phân thức nhưng thiếu điều kiện.
+________________________________________
+Nhóm D – Lỗi hình học (10 lỗi) trừ 0,25 điểm
+31.	Vẽ hình sai hoặc không đúng tỉ lệ → suy luận sai.
+32.	Nhầm lẫn đường cao, trung tuyến, phân giác.
+33.	Lỗi suy luận quan hệ song song/ vuông góc.
+34.	Lỗi áp dụng hệ thức lượng tam giác sai công thức.
+35.	Nhầm diện tích các hình cơ bản.
+36.	Lỗi xác định góc đối diện/ kề sai trong tam giác.
+37.	Lỗi đặt tam giác vuông nhầm ở cạnh.
+38.	Sử dụng định lý sin/cosin sai vị trí.
+39.	Lỗi suy luận “tam giác bằng nhau” không đủ điều kiện.
+40.	Lỗi tỉ số đồng dạng sai dẫn đến tính toán sai.
+________________________________________
+Nhóm E – Lỗi bài toán thực tế (ứng dụng) (10 lỗi) trừ 0,25 điểm
+41.	Hiểu sai đề (ví dụ “hơn”, “kém”, “gấp”).
+42.	Thiếu đơn vị hoặc đổi đơn vị sai.
+43.	Lỗi thời gian: cộng trừ giờ/phút sai.
+44.	Lỗi tỉ lệ: suy ra tỉ lệ nghịch/thẳng sai.
+45.	Lỗi tổng – hiệu: gán ẩn sai vai trò.
+46.	Lỗi vận tốc: nhầm công thức s = v·t hoặc v = s/t.
+47.	Lỗi hỗn số – phân số khi chuyển đổi.
+48.	Lỗi đọc bảng – biểu đồ sai giá trị.
+49.	Lỗi trong bài toán năng suất/ làm chung.
+50.	Lỗi số lượng – phần trăm (nhầm tăng % và giảm %).
+________________________________________
+Nhóm F – Lỗi tư duy, trình bày, logic toán (10 lỗi) trừ 0,25 điểm
+51.	Thiếu giả thiết hoặc bỏ sót điều kiện quan trọng.
+52.	Kết luận không bám vào câu hỏi đề.
+53.	Nhảy bước, bỏ qua lập luận cần thiết.
+54.	Dùng ký hiệu toán học sai chuẩn (≠, ⇒, ⇔…).
+55.	Thiếu đơn vị cuối bài (m, m², km/h…).
+56.	Trình bày kết luận mơ hồ, không rõ ràng.
+57.	Lỗi viết lẫn số & chữ (2m3 thành 23).
+58.	Lỗi diễn đạt làm sai bản chất đại số.
+59.	Lỗi “tính nháp” vào bài chính → sai kết quả.
+60.	Lỗi thiếu kiểm tra nghiệm/xét trường hợp đầy đủ.
+
 ```
 #### BƯỚC 3:THUẬT TOÁN CHIA CHẶNG TỰ ĐỘNG
 
