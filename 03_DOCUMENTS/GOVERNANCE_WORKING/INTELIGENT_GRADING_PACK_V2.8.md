@@ -121,7 +121,7 @@ C10	Kết luận (Đầy đủ, rõ ràng)	0.5-1.0 điểm
 MỘT SỐ CÁCH CHIA 
 CÁCH CHIA 1 Áp dụng cho đề bài chỉ có 1 bài hình có thể có 1 ý hoặc nhiều ý
 
-```yaml
+```text
 Chặng	Tỷ lệ điểm	Nội dung chuẩn (Áp dụng chung)	Mã lỗi/Ghi chú
 C1	1.0	Hình vẽ chính xác:
 • Vẽ đúng dạng hình (tam giác, tứ giác, đường tròn...).
