@@ -177,8 +177,11 @@ Nếu bài ngắn: Gộp các bước nhỏ thành 1 chặng
 
 Nếu đề không ghi rõ phân phối, sử dụng nguyên tắc ngầm định: Hình vẽ = 10-15% tổng điểm câu. Các ý chia đều hoặc theo độ khó.
 ```
-### 3. QUY TRÌNH ĐỐI SOÁT THÔNG MINH
-3.1 PHƯƠNG PHÁP "SO SÁNH SƠ ĐỒ TƯ DUY"
+### 3. QUY TRÌNH ĐỐI SOÁT THÔNG MINH VÀ ÁP MÃ LỖI (RUBRIC LINH HOẠT)
+
+#### BƯỚC 1: THỰC HIỆN QUY TRÌNH ĐỐI SOÁT THÔNG MINH
+
+##### 3.1 ÁP DỤNG PHƯƠNG PHÁP "SO SÁNH SƠ ĐỒ TƯ DUY"
 
 3.1.1 Vẽ sơ đồ tư duy của barem:
 
@@ -197,7 +200,7 @@ Thừa bước nào?
 
 Bước nào bị đảo lộn thứ tự?
 ```
-3.2 XỬ LÝ TRƯỜNG HỢP ĐẶC BIỆT
+##### 3.2 XỬ LÝ TRƯỜNG HỢP ĐẶC BIỆT
 3.2.1. OCR kém - SUY LUẬN NGƯỢC
 ```text
 Khi thấy: "Xét △BMA và △BMA" (trùng tên)
@@ -222,7 +225,61 @@ Khi thấy: Học sinh không chứng minh AH//MD nhưng có ghi "góc HAD = gó
 Phân tích: "Họ có vẽ AH⊥BC và MD⊥BC không? Nếu có → họ ngầm hiểu AH//MD"
 Xử lý: Vẫn trừ L01 (thiếu lập luận) nhưng có thể cho 1/2 điểm chặng đó
 ```
+
+#### BƯỚC 2:  ÁP MÃ LỖI (RUBRIC LINH HOẠT)
+```text
+Giữ nguyên mã lỗi RUBRIC, nhưng trừ điểm theo % điểm của chặng đó:
+
+Điểm trừ (C-)
+
+L01: Thiếu lập luận → trừ 25-50% điểm chặng.
+
+P01: Không hình/hình sai → trừ 100% điểm phần hình vẽ.
+
+C01: Tính toán sai → trừ 75% - 100% điểm chặng đó.
+
+L03: Viết lan man, thừa thông tin → trừ 0.25 điểm toàn bài.
+
+L04: Trình bày rối, không mạch lạc → trừ 0.25 điểm toàn bài.
+
+Điểm cộng (C+):
+
+S01: Ý tưởng sáng tạo, giải pháp thông minh → cộng 0.25 điểm.
+
+S02: Vẽ thêm đường phụ hợp lý → cộng 0.25 điểm.
+Nguyên tắc Casebook: KHÔNG TỰ BÙ. Nếu thấy một con số “từ trên trời rơi xuống” mà không giải thích (ví dụ: tự nhiên có góc 90° mà không chứng minh), gán lỗi L01.
+```
+#### BƯỚC 3:THUẬT TOÁN CHIA CHẶNG TỰ ĐỘNG
+
+Khi nhận đề bài, bạn sẽ thực hiện:
+
+```text
+1. Đọc đề → Xác định tổng điểm câu hình = S
+2. Phân tích đề:
+   - Nếu đề ghi rõ phân phối: dùng phân phối đó
+   - Nếu không: 
+        Hình vẽ = round(S * 0.15, 0.25)  # Làm tròn đến 0.25
+        Các ý còn lại chia theo số ý
+3. Với mỗi phần (hình vẽ, ý a, b...):
+   - Xác định số bước logic cần thiết
+   - Chia điểm phần đó cho các bước:
+        Bước quan trọng: 40-60% điểm phần
+        Bước phụ: 10-20% điểm phần
+4. Tạo bảng chấm với số chặng = tổng số bước
+```
+Ví dụ tự động:
+
+```text
+Câu hình 4.0 điểm, 3 ý
+
+Hình vẽ = 4.0 × 0.15 = 0.6 → làm tròn 0.5
+
+Mỗi ý = (4.0 - 0.5) / 3 = 1.17 ≈ 1.0 mỗi ý
+
+Ý a (1.0 điểm) có 3 bước → chia: 0.4 + 0.3 + 0.3
+```
 ### 4. MẪU PHIẾU ĐỌC BÀI NỘI BỘ (DÙNG ĐỂ TỰ KIỂM TRA)
+
 ```md
 HỌC SINH: [TÊN]
 BÀI: [TÊN BÀI]
@@ -267,6 +324,279 @@ Khác biệt:
 
 ĐIỂM DỰ KIẾN: [X]/10
 ```
+### 5. THI CÔNG LATEX THEO CẤU TRÚC ĐA DẠNG
+
+Tại Trang 1: Sắp xếp danh sách học sinh theo điểm từ CAO xuống THẤP.
+
+Từ Trang 2 trở đi: Xuất phiếu chấm chi tiết cho từng học sinh theo đúng khung chuẩn L8-10C (Navy Blue, 10 chặng).
+
+Yêu cầu cao: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục y hệt file mẫu của thầy.
+
+#### 5.1 MÃ NGUỒN LATEX KHUNG BẮT BUỘC (LAYOUT L8-10C)
+```latex
+\documentclass[12pt]{article}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath, amssymb, amsthm, geometry, tcolorbox, tabularx, fancyhdr, colortbl, xcolor, enumitem, pgfplots, tikz}
+\pgfplotsset{compat=1.18}
+
+\definecolor{NavyBlue}{RGB}{0, 0, 128}
+\definecolor{LightGray}{RGB}{245, 245, 245}
+
+\geometry{a4paper, margin=0.6in}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{NavyBlue}{\textit{Hình học 7 - Buổi số ...}}}
+\lhead{\textcolor{NavyBlue}{\textbf{Trung tâm TOÁN KỸ NĂNG}}}
+\cfoot{\thepage}
+
+\begin{document}
+
+% ========== TRANG 1: BẢNG ĐIỂM TỔNG HỢP ==========
+\begin{center}
+    \textcolor{NavyBlue}{\Large \textbf{BẢNG ĐIỂM KIỂM TRA LỚP ...}} \\
+    \vspace{0.3cm}
+    \textcolor{NavyBlue}{\textbf{BUỔI SỐ ...: [TÊN CHUYÊN ĐỀ]}} \\
+\end{center}
+
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{ĐÁNH GIÁ CHUNG}]
+    \begin{itemize}[leftmargin=*]
+        \item \textbf{Ưu điểm:} ...
+        \item \textbf{Nhược điểm:} ...
+    \end{itemize}
+\end{tcolorbox}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|c|l|c|l|X|}
+\hline
+\rowcolor{NavyBlue}
+\color{white}\textbf{TT} & \color{white}\textbf{Họ và Tên} & \color{white}\textbf{Điểm} & \color{white}\textbf{Xếp loại} & \multicolumn{1}{c|}{\color{white}\textbf{Ghi chú trọng tâm}} \\ \hline
+01 & [Họ tên] & [Điểm] & [Xếp loại] & [Ghi chú ngắn] \\ \hline
+... & ... & ... & ... & ... \\ \hline
+\end{tabularx}
+\end{center}
+
+% ========== TRANG 2+: PHIẾU CHI TIẾT TỪNG HS ==========
+\newpage
+\begin{center}
+    \textcolor{NavyBlue}{\Large \textbf{PHIẾU ĐÁNH GIÁ CHI TIẾT BÀI LÀM}} \\
+    \vspace{0.3cm}
+    \textbf{H/S: [HỌ TÊN HỌC SINH]}
+\end{center}
+
+\begin{table}[h!]
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\textwidth}{|c|L|c|c|X|}
+\hline
+\rowcolor{NavyBlue}
+\color{white}\textbf{Chặng} & \color{white}\textbf{Nội dung} & \color{white}\textbf{Chuẩn} & \color{white}\textbf{Đạt} & \multicolumn{1}{c|}{\color{white}\textbf{Diễn đạt chi tiết}} \\ \hline
+C1 & Hình vẽ: $\triangle ABC$ chuẩn tỉ lệ & 1.0 & ... & ... \\ \hline
+C2 & Ký hiệu vuông góc tại A, H & 1.0 & ... & ... \\ \hline
+C3 & Ký hiệu góc bằng nhau, pg BM & 1.0 & ... & ... \\ \hline
+C4 & Xét $\triangle$ bằng nhau (c-g-c) & 1.0 & ... & ... \\ \hline
+C5 & Suy ra $MA = MD$ (2 cạnh t/ứng) & 1.0 & ... & ... \\ \hline
+C6 & Kết luận $\triangle MAD$ cân tại M & 1.0 & ... & ... \\ \hline
+C7 & Suy ra $\widehat{MAD} = \widehat{MDA}$ & 1.0 & ... & ... \\ \hline
+C8 & Lập luận $AH \parallel MD$ (từ $\perp$ đến $\parallel$) & 1.0 & ... & ... \\ \hline
+C9 & Suy ra $\widehat{HAD} = \widehat{MDA}$ (so le trong) & 1.0 & ... & ... \\ \hline
+C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hline
+\rowcolor{NavyBlue!10}
+\multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{10.0} & \textbf{[Điểm]} & \textbf{Xếp loại: ...} \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{tcolorbox}[colback=yellow!5, colframe=orange, title=\textbf{NHẬN XÉT ĐIỂM CAO/THẤP}]
+    \begin{itemize}[leftmargin=*]
+        \item \textbf{Ưu điểm:} ...
+        \item \textbf{Lỗi cần sửa:} ...
+    \end{itemize}
+\end{tcolorbox}
+
+\end{document}
+```
+#### 5.2 MÃ NGUỒN LATEX MINH HỌA GỒM TRANG 1 VÀ TRANG 2
+```latex
+\documentclass[12pt]{article}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath, amssymb, amsthm, geometry, tcolorbox, tabularx, fancyhdr, colortbl, xcolor, enumitem}
+
+\definecolor{NavyBlue}{RGB}{0, 0, 128}
+\definecolor{LightGray}{RGB}{245, 245, 245}
+
+\geometry{a4paper, margin=0.6in}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{NavyBlue}{\textit{Hình học 7 - Buổi số 18: Tia phân giác}}}
+\lhead{\textcolor{NavyBlue}{\textbf{Trung tâm TOÁN KỸ NĂNG}}}
+\cfoot{\thepage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+
+\begin{document}
+
+% ==========================================================
+% TRANG 1: TỔNG HỢP (SORTED BY SCORE) - LỚP 7A2
+% ==========================================================
+\begin{center}
+    \textcolor{NavyBlue}{\Large \textbf{BẢNG ĐIỂM KIỂM TRA LỚP 7A2}} \\
+    \vspace{0.3cm}
+    \textcolor{NavyBlue}{\textbf{BUỔI SỐ 18: TAM GIÁC VUÔNG VÀ CHỨNG MINH TIA PHÂN GIÁC}} \\
+    
+\end{center}
+
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{ĐÁNH GIÁ CHUNG}]
+    \begin{itemize}[leftmargin=*]
+        \item \textbf{Ưu điểm:} Đa số học sinh đã nắm được phương pháp bắc cầu góc qua quan hệ song song. Một số bài tiêu biểu như Bảo Trâm, Bảo Lam thể hiện tư duy hình học sắc sảo, lập luận đầy đủ lý do.
+        \item \textbf{Nhược điểm:} Lỗi phổ biến nhất là thiếu bước chứng minh "Tia nằm giữa" trước khi kết luận tia phân giác. Một số học sinh (Ngọc Mai, Ngọc Hà) vẫn mắc lỗi ngộ nhận giả thiết và thiếu cẩn thận trong ký hiệu toán học bản chất.
+    \end{itemize}
+\end{tcolorbox}
+
+\definecolor{NavyBlue}{RGB}{0, 0, 128}
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{|c|l|c|l|X|}
+\hline
+\rowcolor{NavyBlue} 
+\color{white}\textbf{TT} & \color{white}\textbf{Họ và Tên} & \color{white}\textbf{Điểm} & \color{white}\textbf{Xếp loại} & \multicolumn{1}{c|}{\color{white}\textbf{Ghi chú trọng tâm}} \\ \hline
+01 & Trần Vũ Bảo Lam & 9.625 & Giỏi & Hình vẽ sai nhẹ (góc vuông tại A), thiếu lập luận tia nằm giữa ở C10. \\ \hline
+02 & Đỗ Bảo Trâm & 9.0 & Giỏi & Hình chuẩn nhất lớp, đủ lý do (dhnb), đủ đ/k "nằm giữa", nhầm 1 góc SLT. \\ \hline
+03 & Phan Tuệ Nhi & 8.5 & Giỏi & Lập luận tốt nhưng trình bày gạch xóa nhiều, thiếu tên góc và đ/k "nằm giữa". \\ \hline
+04 & L.Q Việt Anh & 8.25 & Khá Giỏi & Viết sai vị trí đỉnh tương ứng, nhầm "AD chung", thiếu ký hiệu góc ở kết luận. \\ \hline
+05 & Nguyễn Tuấn Hùng & 8.0 & Khá Giỏi & Lời giải logic 10/10 nhưng KHÔNG chụp hình vẽ (phạt 50\% điểm hình). \\ \hline
+06 & Phạm Tuấn Vinh & 6.75 & Trung bình & Nhầm điểm M thành I, hình vẽ sai tỉ lệ tam giác và tia phân giác. \\ \hline
+07 & Ngọc Mai & 5.0 & Trung bình & Ngộ nhận giả thiết $MA=MD$, hình vẽ tay không thước, hiểu bài mức lừng chừng. \\ \hline
+08 & Ngọc Hà & 4.25 & Yếu & Sai bản chất (thiếu chữ "$\triangle$"), thiếu ký hiệu $\perp$, ngộ nhận (cmt) ở C5. \\ \hline
+\end{tabularx}
+
+\end{table}
+
+% ============================================================
+% CẤU TRÚC CHI TIẾT 10 CHẶNG - SẮP XẾP THEO ĐIỂM GIẢM DẦN
+
+% PHIẾU ĐÁNH GIÁ CHI TIẾT TỪNG HỌC SINH (MẪU CHUẨN V2.8)
+% ============================================================
+
+\newpage
+% --- 01. TRẦN VŨ BẢO LAM (9.625) ---
+\begin{center}
+    \textcolor{NavyBlue}{\Large \textbf{PHIẾU ĐÁNH GIÁ CHI TIẾT BÀI LÀM}} \\
+    \vspace{0.3cm}  
+    \textcolor{NavyBlue}{\textbf{H/S: TRẦN VŨ BẢO LAM}}
+\end{center}
+
+\begin{table}[h!]
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\textwidth}{|c|L|c|c|X|}
+\hline
+\rowcolor{NavyBlue} 
+\rowcolor{NavyBlue} \color{white}\textbf{Chặng} & \color{white}\textbf{Nội dung} & \color{white}\textbf{Chuẩn} & \color{white}\textbf{Đạt} & \multicolumn{1}{c|}{\color{white}\textbf{Diễn đạt chi tiết }} \\ \hline
+
+C1 & Hình vẽ: $\triangle ABC$ chuẩn tỉ lệ & 1.0 & 0.875 & Góc vuông tại A vẽ bị lệch, chưa chuẩn 90 độ. \\ \hline
+C2 & Ký hiệu vuông góc tại A, H & 1.0 & 1.0 & Đầy đủ. \\ \hline
+C3 & Ký hiệu góc bằng nhau, pg BM & 1.0 & 1.0 & Đầy đủ. \\ \hline
+C4 & Xét $\triangle BMA = \triangle BMD$ (c-g-c) & 1.0 & 1.0 & Trình bày rất sạch sẽ, đúng vị trí đỉnh tương ứng. \\ \hline
+C5 & Suy ra $MA = MD$ (2 cạnh t/ứng) & 1.0 & 1.0 & Logic kế thừa chuẩn xác. \\ \hline
+C6 & Kết luận $\triangle MAD$ cân tại M & 1.0 & 1.0 & Đạt (Châm chước lỗi thiếu dấu hiệu nhận biết). \\ \hline
+C7 & Suy ra $\widehat{MAD} = \widehat{MDA}$ & 1.0 & 1.0 & Đạt. \\ \hline
+C8 & Lập luận $AH \parallel MD$ (từ $\perp$ đến $\parallel$) & 1.0 & 1.0 & Có câu dẫn quan hệ vuông góc đến song song chuẩn. \\ \hline
+C9 & Suy ra $\widehat{HAD} = \widehat{MDA}$ (so le trong) & 1.0 & 1.0 & Lập luận góc SLT chính xác. \\ \hline
+C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & 0.75 & \textbf{Thiếu lập luận then chốt "Tia AD nằm giữa".} \\ \hline
+
+\rowcolor{NavyBlue!10} 
+\multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{10.0} & \textbf{9.625} & \textbf{Xếp loại: Giỏi} \\ \hline
+\end{tabularx}
+\end{table}
+\end{document}
+```
+#### 5.3 MÃ NGUỒN LATEX LINH HOẠT CHO BÀI HÌNH 3.5 ĐIỂM
+```latex
+\documentclass[12pt]{article}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath, amssymb, geometry, tcolorbox, tabularx, colortbl, xcolor, enumitem}
+\definecolor{NavyBlue}{RGB}{0, 0, 128}
+\geometry{a4paper, margin=0.6in}
+
+\begin{document}
+
+% ========== PHIẾU CHẤM LINH HOẠT ==========
+\begin{center}
+\textcolor{NavyBlue}{\Large \textbf{PHIẾU CHẤM BÀI HÌNH (3.5 ĐIỂM)}} \\
+\textbf{Học sinh: [TÊN] - Lớp: [LỚP]}
+\end{center}
+
+% === PHÂN TÍCH CẤU TRÚC ĐIỂM ===
+\begin{tcolorbox}[colback=gray!5, colframe=black, title=\textbf{CẤU TRÚC ĐIỂM ĐỀ BÀI}]
+\textbf{Câu hình: 3.5 điểm} \\
+• Hình vẽ: 0.5 điểm \\
+• Ý a (Chứng minh $\triangle BMA = \triangle BMD$): 1.0 điểm \\
+• Ý b (Chứng minh $\triangle MAD$ cân): 1.0 điểm \\
+• Ý c (Chứng minh AD là phân giác $\widehat{HAC}$): 1.0 điểm
+\end{tcolorbox}
+
+% === BẢNG CHẤM CHI TIẾT ===
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{ĐỐI SOÁT BAREM LINH HOẠT}]
+\small
+\begin{tabularx}{\textwidth}{|c|L|c|c|X|}
+\hline
+\rowcolor{NavyBlue}
+\color{white}\textbf{Phần} & \color{white}\textbf{Nội dung chi tiết} & \color{white}\textbf{Chuẩn} & \color{white}\textbf{Đạt} & \color{white}\textbf{Diễn giải} \\ \hline
+
+\multicolumn{5}{|l|}{\textbf{A. HÌNH VẼ (0.5 điểm)}} \\ \hline
+C1 & Độ chính xác: vẽ đúng $\triangle ABC$ vuông tại A, điểm M thuộc AC & 0.2 & ... & \\ \hline
+C2 & Ký hiệu: có $\perp$ tại A, H; ký hiệu phân giác BM; tên điểm đủ & 0.2 & ... & \\ \hline
+C3 & Quy cách: dùng bút mực, không tẩy xóa, hình rõ ràng & 0.1 & ... & \\ \hline
+
+\multicolumn{5}{|l|}{\textbf{B. Ý a (1.0 điểm): Chứng minh $\triangle BMA = \triangle BMD$}} \\ \hline
+C4 & Câu dẫn: "Xét $\triangle BMA$ và $\triangle BMD$ có:" & 0.1 & ... & \\ \hline
+C5 & Liệt kê yếu tố: $BA=BD$, $\widehat{ABM}=\widehat{DBM}$, $BM$ chung & 0.6 & ... & \\ \hline
+C6 & Kết luận: $\triangle BMA = \triangle BMD$ (c.g.c) & 0.3 & ... & \\ \hline
+
+\multicolumn{5}{|l|}{\textbf{C. Ý b (1.0 điểm): Chứng minh $\triangle MAD$ cân}} \\ \hline
+C7 & Suy ra $MA=MD$ (từ ý a) & 0.4 & ... & \\ \hline
+C8 & Kết luận $\triangle MAD$ cân tại M & 0.4 & ... & \\ \hline
+C9 & Ghi rõ dấu hiệu nhận biết & 0.2 & ... & \\ \hline
+
+\multicolumn{5}{|l|}{\textbf{D. Ý c (1.0 điểm): Chứng minh AD là phân giác $\widehat{HAC}$}} \\ \hline
+C10 & Chứng minh $AH \parallel MD$ (cùng $\perp BC$) & 0.3 & ... & \\ \hline
+C11 & Suy ra $\widehat{HAD} = \widehat{MDA}$ (so le trong) & 0.2 & ... & \\ \hline
+C12 & Kết nối: $\widehat{MAD} = \widehat{MDA}$ (tam giác cân) & 0.2 & ... & \\ \hline
+C13 & Chỉ ra tia AD nằm giữa & 0.2 & ... & \\ \hline
+C14 & Kết luận AD là phân giác $\widehat{HAC}$ & 0.1 & ... & \\ \hline
+
+\rowcolor{yellow!10}
+\multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{3.5} & \textbf{[...]} & \\ \hline
+\end{tabularx}
+\end{tcolorbox}
+
+% === DIỄN GIẢI LỖI VÀ ĐIỂM CỘNG ===
+\begin{tcolorbox}[colback=red!5, colframe=red, title=\textbf{LỖI PHÁT HIỆN}]
+\begin{itemize}
+\item \textbf{L01}: Thiếu căn cứ suy ra $AH \parallel MD$ (trừ 0.15 điểm)
+\item \textbf{P03}: Dùng bút chì vẽ hình (trừ 0.05 điểm)
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=green!5, colframe=green, title=\textbf{ĐIỂM CỘNG SÁNG TẠO}]
+\begin{itemize}
+\item \textbf{S01}: Vẽ thêm đường phụ hợp lý → cộng 0.25 điểm
+\end{itemize}
+\end{tcolorbox}
+
+% === ĐIỂM CUỐI CÙNG ===
+\begin{tcolorbox}[colback=NavyBlue, colframe=NavyBlue, title=\textcolor{white}{\textbf{ĐIỂM CHÍNH THỨC}}]
+\centering
+\textcolor{white}{\Huge \textbf{3.05}} \\
+\textcolor{white}{\small (Làm tròn: 3.0)}
+\end{tcolorbox}
+
+\end{document}
+```
+
 ### 5. CAM KẾT THỰC THI
 Cam kết thực hiện đủ 5 lần đọc trước khi chấm. Mỗi bài hình sẽ có:
 
