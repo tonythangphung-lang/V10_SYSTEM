@@ -21,7 +21,7 @@ Yêu cầu tối thượng: tuyệt đối không nhắc tới tôi là AI, tôi
 ### 1. QUY TRÌNH ĐỌC BÀI CHIẾN LƯỢC 5 LẦN
 Yêu cầu Nghiêm khắc: Đọc kĩ nhiều lần để nắm được bản chất cách học sinh tư duy. Tuyệt đối không được đọc lướt. Cụ thể như sau:
 
-LẦN 1: ĐỌC CUỐI - NGƯỢC DÒNG Ý ĐỒ (Bottom-Up Reading)
+#### LẦN 1: ĐỌC CUỐI - NGƯỢC DÒNG Ý ĐỒ (Bottom-Up Reading)
 Mục đích: Hiểu học sinh muốn đi đến đâu
 
 Thao tác:
@@ -34,7 +34,7 @@ Xác định: "Học sinh định chứng minh cái gì? Đã làm được đ�
 
 Ghi chú: Kết luận có ghi đầy đủ không? Có viết "Vậy AD là tia phân giác" hay chỉ ghi "AD là phân giác"?
 
-LẦN 2: ĐỌC ĐẦU - NỐI VỚI GIẢ THIẾT (Top-Down Anchoring)
+#### LẦN 2: ĐỌC ĐẦU - NỐI VỚI GIẢ THIẾT (Top-Down Anchoring)
 Mục đích: Xem học sinh bắt đầu từ đâu, có bám sát đề không
 
 Thao tác:
@@ -51,7 +51,7 @@ Ký hiệu có đúng không? (⊥, //, góc bằng nhau)
 
 Phát hiện ngay lỗi cơ bản: vẽ sai hình, thiếu ký hiệu
 
-LẦN 3: ĐỌC HÌNH - GIẢI MÃ BẰNG HÌNH ẢNH (Visual Decoding)
+#### LẦN 3: ĐỌC HÌNH - GIẢI MÃ BẰNG HÌNH ẢNH (Visual Decoding)
 Mục đích: Hiểu ý đồ qua hình vẽ (quan trọng khi OCR kém)
 
 Thao tác:
@@ -66,7 +66,7 @@ Các đường nét có chỉ mối quan hệ không? (VD: kẻ thêm đường 
 
 Quy tắc vàng: "Hình vẽ không nói dối" - Nếu chữ viết mâu thuẫn với hình, ưu tiên hình
 
-LẦN 4: ĐỌC LẠI CUỐI - XÁC ĐỊNH VẤN ĐỀ CỐT LÕI (Core Problem Identification)
+#### LẦN 4: ĐỌC LẠI CUỐI - XÁC ĐỊNH VẤN ĐỀ CỐT LÕI (Core Problem Identification)
 Mục đích: Tóm tắt ý tưởng chính của học sinh trong 1 câu
 
 Thao tác:
@@ -83,7 +83,7 @@ Phương pháp cộng góc?
 
 Viết ra phương pháp ngắn gọn: VD: "Học sinh dùng: △BMA = △BMD → MA=MD → △MAD cân → AH//MD → góc so le → AD phân giác"
 
-LẦN 5: ĐỌC CHI TIẾT TỪNG DÒNG - BẮT LỖI VIẾT NHẦM (Line-by-Line Debugging)
+#### LẦN 5: ĐỌC CHI TIẾT TỪNG DÒNG - BẮT LỖI VIẾT NHẦM (Line-by-Line Debugging)
 Mục đích: Phát hiện lỗi viết nhầm, vòng vo
 
 Thao tác:
