@@ -1,0 +1,791 @@
+{
+"meta": {
+"center": "Trung tâm TOÁN KỸ NĂNG",
+"role_title": "Chuyên gia Khảo thí",
+"class_name": "9B1",
+"session_no": 29,
+"topic": "Hình học - Tiếp tuyến, góc ở tâm, chứng minh tích không đổi",
+"max_score": 10.0,
+"date": "2026-01-09"
+},
+"global_review": {
+"strengths": [
+"Nhiều bài dùng đúng tính chất: từ một điểm ngoài kẻ hai tiếp tuyến thì hai đoạn tiếp tuyến bằng nhau (MA=MC, NB=NC).",
+"Nhiều bài chứng minh được ∠MON = 90° bằng cách dùng tia phân giác góc ở tâm (∠COM = 1/2∠AOC, ∠CON = 1/2∠BOC).",
+"Một số bài kết thúc tốt bằng đồng dạng tam giác để suy ra MC·NC = OC^2, rồi thay MC=MA, NC=NB."
+],
+"weaknesses": [
+"Một số bài thiếu/không có hình vẽ hoặc ký hiệu chưa đầy đủ nên khó kiểm chứng suy luận.",
+"Có bài nhảy bước ở phần góc (ghi 180° = 2CMO + 2CON nhưng không ghi rõ vì sao các góc đó bằng nhau).",
+"Một số bài dùng đồng dạng nhưng chưa ghi đủ cặp góc/cạnh tương ứng (thiếu “Vì… nên…”)."
+],
+"system_loss_ratio": {
+"drawing": 0.35,
+"logic": 0.45,
+"notation": 0.2
+}
+},
+"students": [
+{
+"id": "HS01",
+"name": "GIA KHÁNH",
+"score_actual": 7.0,
+"score_suggested": 7.0,
+"rank_label": "Khá",
+"focus_notes": [
+"P01",
+"L01"
+],
+"idea_1_sentence": "Ý tưởng: Dùng MA=MC và NB=NC (tính chất tiếp tuyến), rồi chứng minh ∠MON=90°, sau đó dùng đồng dạng để suy ra MC·NC=R^2 và thay về MA·NB.",
+"evidence_tags": [
+{
+"tag": "E1",
+"where": "dòng 1-3",
+"quote": "Vì MA, MC là 2 tiếp tuyến (O) cắt nhau tại M => MA = MC (hệ thức)"
+},
+{
+"tag": "E2",
+"where": "dòng 3-5",
+"quote": "Vì NC, NB là 2 tiếp tuyến (O) cắt nhau tại N => NC = NB (hệ thức)"
+},
+{
+"tag": "E3",
+"where": "dòng 5-7",
+"quote": "Từ (1) và (2) suy ra MA.NB = MC.NC"
+},
+{
+"tag": "E4",
+"where": "dòng 8-10",
+"quote": "Vì MN là tt (O) và MN cắt (O) tại C => MN ⟂ CO tại C => MCO = NCO = 90°"
+},
+{
+"tag": "E5",
+"where": "dòng 18-22",
+"quote": "=> MC.NC = OC^2 = R^2; mà MA.NB = MC.NC => MA.NB = R^2 => MA.NB = o đổi"
+}
+],
+"rubric10": [
+{
+"step": "C1",
+"title": "Hình vẽ chính xác",
+"standard": 1.0,
+"achieved": 0.0,
+"codes": [
+"P01"
+],
+"comment": "Không thấy hình vẽ kèm theo bài trong trang nộp."
+},
+{
+"step": "C2",
+"title": "Ký hiệu đầy đủ trên hình",
+"standard": 1.0,
+"achieved": 0.0,
+"codes": [
+"P01"
+],
+"comment": "Không có hình để kiểm ký hiệu."
+},
+{
+"step": "C3",
+"title": "Quy cách hình vẽ",
+"standard": 1.0,
+"achieved": 0.0,
+"codes": [
+"P01"
+],
+"comment": "Không có hình để kiểm quy cách."
+},
+{
+"step": "C4",
+"title": "Mở bài/neo giả thiết",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [
+"L01"
+],
+"comment": "Có nêu tiếp tuyến MA, MC; NB, NC nhưng chưa neo rõ các điểm nằm trên (O) ở đầu bài."
+},
+{
+"step": "C5",
+"title": "Bước chính 1",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Ghi được MA=MC và NB=NC có nêu tính chất tiếp tuyến."
+},
+{
+"step": "C6",
+"title": "Bước chính 2",
+"standard": 1.0,
+"achieved": 0.7,
+"codes": [
+"L01"
+],
+"comment": "Có bước suy ra ∠MON=90° nhưng phần tách góc 180° = 2CMO + 2CON chưa ghi đủ 'Vì... nên...'."
+},
+{
+"step": "C7",
+"title": "Bước chính 3",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Ghi được MN ⟂ CO tại C (tính chất tiếp tuyến) và suy ra các góc vuông."
+},
+{
+"step": "C8",
+"title": "Bước chính 4",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [
+"L01"
+],
+"comment": "Có dùng đồng dạng nhưng chưa ghi hết cặp góc tương ứng theo kiểu 'Vì... nên...'."
+},
+{
+"step": "C9",
+"title": "Kết nối cuối",
+"standard": 1.0,
+"achieved": 0.7,
+"codes": [
+"L01"
+],
+"comment": "Suy ra MC·NC = OC^2 đúng hướng, nhưng trình bày tỉ số trung gian chưa thật rõ."
+},
+{
+"step": "C10",
+"title": "Kết luận",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Kết luận MA·NB = R^2 và 'không đổi' được ghi rõ."
+}
+],
+"teacher_advice": "Bài làm đúng hướng và kết luận ổn, nhưng mất nặng vì thiếu hình vẽ (C1–C3). Lần sau bắt buộc vẽ hình + ghi rõ lý do ở đoạn suy ra ∠MON=90°."
+},
+{
+"id": "HS02",
+"name": "GIA NGUYỄN",
+"score_actual": 8.0,
+"score_suggested": 8.0,
+"rank_label": "Giỏi",
+"focus_notes": [
+"L01"
+],
+"idea_1_sentence": "Ý tưởng: Dùng MA=MC, NB=NC và OM, ON là tia phân giác để suy ra OM ⟂ ON, sau đó dùng đồng dạng tam giác vuông để đưa về AM·BN = R^2.",
+"evidence_tags": [
+{
+"tag": "E1",
+"where": "dòng đầu trang",
+"quote": "Ta có: MA = MC (vì MA, MC là 2 tiếp tuyến) và OM là tia phân giác góc"
+},
+{
+"tag": "E2",
+"where": "các dòng tiếp theo",
+"quote": "Tương tự ta có: NB = NC (vì NB, NC là 2 tiếp tuyến) và ON là tia phân giác góc"
+},
+{
+"tag": "E3",
+"where": "đoạn giữa trang",
+"quote": "Ta có: AÔC + BÔC = 180° (hai góc kề bù) => MÔC + CÔN = 90° => OM ⟂ ON hay MÔN = 90° (1)"
+},
+{
+"tag": "E4",
+"where": "đoạn cuối trang",
+"quote": "Xét ΔAOM và ΔBNO ... => AM/BO = AO/BN => AM·BN = AO·BO = R·R = R^2 => AM·BN không đổi"
+}
+],
+"rubric10": [
+{
+"step": "C1",
+"title": "Hình vẽ chính xác",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [],
+"comment": "Có hình vẽ (trang 1) nhưng ảnh hơi tối/xiên nên khó kiểm đúng hoàn toàn."
+},
+{
+"step": "C2",
+"title": "Ký hiệu đầy đủ trên hình",
+"standard": 1.0,
+"achieved": 0.7,
+"codes": [
+"L01"
+],
+"comment": "Có ký hiệu góc 1,2 nhưng chưa ghi rõ tên góc tương ứng trên hình."
+},
+{
+"step": "C3",
+"title": "Quy cách hình vẽ",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [],
+"comment": "Hình có đủ các điểm chính, nhưng chưa thể hiện rõ tiếp tuyến tại C (nếu có)."
+},
+{
+"step": "C4",
+"title": "Mở bài/neo giả thiết",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [
+"L01"
+],
+"comment": "Có nhắc tiếp tuyến và tia phân giác, nhưng chưa ghi đầy đủ phát biểu tính chất 'từ điểm ngoài...'."
+},
+{
+"step": "C5",
+"title": "Bước chính 1",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Nêu được MA=MC, NB=NC dựa trên tiếp tuyến."
+},
+{
+"step": "C6",
+"title": "Bước chính 2",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [
+"L01"
+],
+"comment": "Có suy ra MÔN=90° từ góc kề bù và phân giác, nhưng ký hiệu góc trung gian chưa thật chặt."
+},
+{
+"step": "C7",
+"title": "Bước chính 3",
+"standard": 1.0,
+"achieved": 0.7,
+"codes": [
+"L01"
+],
+"comment": "Có dựng các tam giác vuông/đồng dạng nhưng chưa ghi rõ đủ điều kiện tương ứng theo 'Vì... nên...'."
+},
+{
+"step": "C8",
+"title": "Bước chính 4",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [
+"L01"
+],
+"comment": "Bước suy ra AM/BO = AO/BN có hướng đúng, nhưng thiếu một dòng nêu rõ cặp góc bằng nhau."
+},
+{
+"step": "C9",
+"title": "Kết nối cuối",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Kết nối về AM·BN = R^2 được ghi rõ."
+},
+{
+"step": "C10",
+"title": "Kết luận",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Kết luận 'AM·BN không đổi' rõ."
+}
+],
+"teacher_advice": "Bài làm có ý đúng. Cần viết rõ hơn các điều kiện đồng dạng (ghi đủ 'Vì... nên...') và đặt tên góc thống nhất với hình."
+},
+{
+"id": "HS03",
+"name": "KIM NGUYÊN",
+"score_actual": 9.5,
+"score_suggested": 9.5,
+"rank_label": "Giỏi",
+"focus_notes": [],
+"idea_1_sentence": "Ý tưởng: Dùng phân giác góc ở tâm do hai tiếp tuyến bằng nhau để suy ra ∠MON=90°, sau đó dùng đồng dạng để có CM·CN=OC^2 rồi thay CM=AM, CN=NB.",
+"evidence_tags": [
+{
+"tag": "E1",
+"where": "trang 1, dòng 1-4",
+"quote": "CM và MA là 2 tiếp tuyến cắt nhau tại M => CM = MA, OM là phân giác CÔA (Htc) => ∠COM = 1/2∠AÔC"
+},
+{
+"tag": "E2",
+"where": "trang 1, dòng 5-8",
+"quote": "NC và NB là 2 tiếp tuyến cắt nhau tại N => NC = NB, ON là phân giác CÔB (Htc) => ∠CON = 1/2∠BÔC"
+},
+{
+"tag": "E3",
+"where": "trang 1, cuối",
+"quote": "∠MON = 1/2∠AÔB = 1/2·180° => ∠MON = 90°"
+},
+{
+"tag": "E4",
+"where": "trang 2, giữa",
+"quote": "=> CM/OC = CO/CN (cặp cạnh tỉ lệ) => CM·CN = OC^2"
+},
+{
+"tag": "E5",
+"where": "trang 2, cuối",
+"quote": "mà CM = AM; CN = NB; OC = R => AM·BN = R^2 (k0 đổi)"
+}
+],
+"rubric10": [
+{
+"step": "C1",
+"title": "Hình vẽ chính xác",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Có hình vẽ rõ: (O), AB, M, N, C, O."
+},
+{
+"step": "C2",
+"title": "Ký hiệu đầy đủ trên hình",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Ký hiệu điểm đủ; có thể bổ sung ký hiệu tiếp tuyến tại C để chắc hơn."
+},
+{
+"step": "C3",
+"title": "Quy cách hình vẽ",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Hình gọn, đúng quy cách."
+},
+{
+"step": "C4",
+"title": "Mở bài/neo giả thiết",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Nêu đúng các tiếp tuyến và tính chất phân giác."
+},
+{
+"step": "C5",
+"title": "Bước chính 1",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Suy ra ∠COM và ∠CON là nửa góc ở tâm bằng lý do rõ."
+},
+{
+"step": "C6",
+"title": "Bước chính 2",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Suy ra ∠MON=90° chặt."
+},
+{
+"step": "C7",
+"title": "Bước chính 3",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Dựng đồng dạng/quan hệ góc vuông có nêu."
+},
+{
+"step": "C8",
+"title": "Bước chính 4",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Suy ra CM·CN=OC^2 có dòng tỉ lệ rõ."
+},
+{
+"step": "C9",
+"title": "Kết nối cuối",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Thay CM=AM, CN=NB, OC=R hợp lý."
+},
+{
+"step": "C10",
+"title": "Kết luận",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Kết luận AM·BN = R^2 không đổi."
+}
+],
+"teacher_advice": "Bài làm rất ổn. Chỉ cần ghi rõ hơn câu 'MN là tiếp tuyến tại C' (nếu dùng) hoặc nêu rõ cặp tam giác đồng dạng."
+},
+{
+"id": "HS04",
+"name": "BÙI QUANG HUY",
+"score_actual": 9.0,
+"score_suggested": 9.0,
+"rank_label": "Giỏi",
+"focus_notes": [
+"L01"
+],
+"idea_1_sentence": "Ý tưởng: Dùng quan hệ vuông góc/sóng song từ tam giác vuông tại C để suy ra OM ⟂ ON và ∠MON=90°, sau đó suy ra NC·MC=OC^2 rồi thay NB, MA.",
+"evidence_tags": [
+{
+"tag": "E1",
+"where": "trang 1, đầu",
+"quote": "Xét ΔACB: CO là trung tuyến; CO = OA = OB = R => ΔACB vuông tại C => BC ⟂ AC"
+},
+{
+"tag": "E2",
+"where": "trang 1, giữa",
+"quote": "MA và MC là tiếp tuyến... => OM ... => OM ⟂ AC => OM ∥ BC; ... ON ⟂ BC => ON ∥ AC"
+},
+{
+"tag": "E3",
+"where": "trang 1, đoạn giữa-cuối",
+"quote": "OM ∥ BC và ON ∥ AC; mà BC ⟂ AC => OM ⟂ ON => ∠MON = 90°"
+},
+{
+"tag": "E4",
+"where": "trang 2, dòng đầu",
+"quote": "OC/NC = MC/OC => NC·MC = OC^2 = R^2"
+},
+{
+"tag": "E5",
+"where": "trang 2, dòng cuối",
+"quote": "Mà NC = NB (tiếp tuyến), MC = MA (tiếp tuyến) => NB·MA = R^2 => NB·MA không đổi"
+}
+],
+"rubric10": [
+{
+"step": "C1",
+"title": "Hình vẽ chính xác",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Có hình vẽ và các điểm chính, nhìn được cấu hình."
+},
+{
+"step": "C2",
+"title": "Ký hiệu đầy đủ trên hình",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [
+"L01"
+],
+"comment": "Có ký hiệu nhưng một số ký hiệu góc/điểm phụ khó đọc."
+},
+{
+"step": "C3",
+"title": "Quy cách hình vẽ",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Hình có đường phụ, tương đối đúng quy cách."
+},
+{
+"step": "C4",
+"title": "Mở bài/neo giả thiết",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Neo được CO là trung tuyến và tính chất tam giác vuông tại C."
+},
+{
+"step": "C5",
+"title": "Bước chính 1",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [
+"L01"
+],
+"comment": "Dùng tiếp tuyến để suy ra OM ⟂ AC (và ON ⟂ BC) nhưng câu 'Vì... nên...' chưa ghi thật đủ."
+},
+{
+"step": "C6",
+"title": "Bước chính 2",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Suy ra OM ⟂ ON và ∠MON=90° mạch lạc."
+},
+{
+"step": "C7",
+"title": "Bước chính 3",
+"standard": 1.0,
+"achieved": 0.8,
+"codes": [
+"L01"
+],
+"comment": "Bước dẫn đến tỉ lệ OC/NC = MC/OC có ghi nhưng phần chứng minh đồng dạng trước đó bị rút gọn."
+},
+{
+"step": "C8",
+"title": "Bước chính 4",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Suy ra NC·MC=OC^2 rõ."
+},
+{
+"step": "C9",
+"title": "Kết nối cuối",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Thay NC=NB, MC=MA hợp lý."
+},
+{
+"step": "C10",
+"title": "Kết luận",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Kết luận NB·MA không đổi."
+}
+],
+"teacher_advice": "Bài đúng và chặt ở phần ∠MON=90°. Cần viết rõ đoạn chứng minh tỉ lệ OC/NC = MC/OC (ghi đủ cặp góc và tên tam giác đồng dạng)."
+},
+{
+"id": "HS05",
+"name": "PHÍ ĐÌNH ĐƯỢC",
+"score_actual": 9.5,
+"score_suggested": 9.5,
+"rank_label": "Giỏi",
+"focus_notes": [],
+"idea_1_sentence": "Ý tưởng: Chứng minh ∠MON=90° bằng hình chữ nhật CQOP, rồi dùng AM=MC và BN=NC, tiếp theo dùng đồng dạng ΔMCO và ΔOCN để suy ra AM·BN = R^2.",
+"evidence_tags": [
+{
+"tag": "E1",
+"where": "dòng 1-4",
+"quote": "OC = OA = OB = R => ΔABC vuông tại C; QC là trung tuyến => PĈQ = 90°"
+},
+{
+"tag": "E2",
+"where": "dòng 4-6",
+"quote": "Vì PCQ = CQP = CPO = 90° nên CQOP là HCN => MÔN = 90°"
+},
+{
+"tag": "E3",
+"where": "dòng 8-10",
+"quote": "Ta có: AM = MC (Htc); BN = NC (Htc) => AM·BN = MC·NC (1)"
+},
+{
+"tag": "E4",
+"where": "dòng 10-14",
+"quote": "Xét ΔMCO và ΔOCN có: MĈO = OĈN = 90°; CÔM = CÑO => ΔMCO ∼ ΔOCN (g.g)"
+},
+{
+"tag": "E5",
+"where": "dòng 14-16",
+"quote": "=> MC/OC = OC/CN => MC·NC = OC^2 = R^2 (2); (1),(2) => AM·BN = R^2"
+}
+],
+"rubric10": [
+{
+"step": "C1",
+"title": "Hình vẽ chính xác",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Có hình vẽ rõ, thể hiện đường phụ và góc vuông."
+},
+{
+"step": "C2",
+"title": "Ký hiệu đầy đủ trên hình",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Ký hiệu điểm/đường khá đầy đủ."
+},
+{
+"step": "C3",
+"title": "Quy cách hình vẽ",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Hình đúng quy cách, dễ theo dõi."
+},
+{
+"step": "C4",
+"title": "Mở bài/neo giả thiết",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Neo OA=OB=OC=R và suy ra tam giác vuông tại C."
+},
+{
+"step": "C5",
+"title": "Bước chính 1",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Dựng được CQOP là HCN và suy ra ∠MON=90°."
+},
+{
+"step": "C6",
+"title": "Bước chính 2",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Dùng AM=MC, BN=NC đúng và liên kết được tích."
+},
+{
+"step": "C7",
+"title": "Bước chính 3",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Chỉ ra đủ hai góc để kết luận đồng dạng (g.g)."
+},
+{
+"step": "C8",
+"title": "Bước chính 4",
+"standard": 1.0,
+"achieved": 0.9,
+"codes": [],
+"comment": "Tỉ lệ MC/OC = OC/CN được viết rõ."
+},
+{
+"step": "C9",
+"title": "Kết nối cuối",
+"standard": 1.0,
+"achieved": 0.7,
+"codes": [],
+"comment": "Kết nối (1),(2) ổn; có thể thêm một dòng 'OC=R' ngay tại bước (2) để chặt hơn."
+},
+{
+"step": "C10",
+"title": "Kết luận",
+"standard": 1.0,
+"achieved": 1.0,
+"codes": [],
+"comment": "Kết luận AM·BN = R^2 (R không đổi) đúng."
+}
+],
+"teacher_advice": "Bài làm rất tốt, đồng dạng rõ. Chỉ cần thêm một dòng thế OC=R ngay tại bước ra R^2 để hoàn chỉnh."
+},
+{
+  "meta": {
+    "center": "Trung tâm TOÁN KỸ NĂNG",
+    "role_title": "Chuyên gia Khảo thí",
+    "class_name": "9B1",
+    "session_no": 29,
+    "topic": "Hình học – Tiếp tuyến, Pythagore, tích không đổi",
+    "max_score": 10.0,
+    "date": "2026-01-09"
+  },
+  "students": [
+    {
+      "id": "HS06",
+      "name": "VÂN KHANH",
+      "score_actual": 9.75,
+      "score_suggested": 9.75,
+      "rank_label": "Giỏi",
+      "focus_notes": [
+        "L01"
+      ],
+      "idea_1_sentence": "Ý tưởng: Chứng minh tam giác MON vuông tại O, áp dụng định lý Pythagore đúng trong tam giác vuông, rồi biến đổi đại số để suy ra AH·BN = R² là tích không đổi.",
+      "evidence_tags": [
+        {
+          "tag": "E1",
+          "where": "trang 1, dòng bôi vàng",
+          "quote": \"⇒ ΔMON vuông tại O\"
+        },
+        {
+          "tag": "E2",
+          "where": "trang 1, giữa trang",
+          "quote": \"theo định lý Pythagore, ta có … (ghi rõ công thức bình phương)\"
+        },
+        {
+          "tag": "E3",
+          "where": "trang 1–2, đoạn tiếp",
+          "quote": \"CN² = OB² + NB² (Pythagore)\"
+        },
+        {
+          "tag": "E4",
+          "where": "trang 1–2, đoạn tiếp",
+          "quote": \"CH² = AC² + AH² (Pythagore)\"
+        },
+        {
+          "tag": "E5",
+          "where": "trang 2, cuối bài",
+          "quote": \"⇒ 2AH·BN = 2R² ⇒ AH·BN = R² ⇒ AH·BN không đổi\"
+        }
+      ],
+      "rubric10": [
+        {
+          "step": "C1",
+          "title": "Hình vẽ chính xác",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Có hình vẽ, cấu hình đúng, thể hiện được các điểm và đường cần thiết."
+        },
+        {
+          "step": "C2",
+          "title": "Ký hiệu đầy đủ trên hình",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Ký hiệu đủ các điểm O, M, N, A, B, H; không có mâu thuẫn."
+        },
+        {
+          "step": "C3",
+          "title": "Quy cách hình vẽ",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Hình vẽ gọn, đúng quy cách."
+        },
+        {
+          "step": "C4",
+          "title": "Mở bài/neo giả thiết",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Nêu được các yếu tố tiếp tuyến/bán kính cần thiết cho bài toán."
+        },
+        {
+          "step": "C5",
+          "title": "Bước chính 1",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Chỉ ra rõ tam giác MON vuông tại O."
+        },
+        {
+          "step": "C6",
+          "title": "Bước chính 2",
+          "standard": 1.0,
+          "achieved": 0.75,
+          "codes": [
+            "L01"
+          ],
+          "comment": "Có áp dụng Pythagore đúng bản chất nhưng chưa gọi tên tam giác tương ứng ở từng công thức."
+        },
+        {
+          "step": "C7",
+          "title": "Bước chính 3",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Biến đổi đại số hợp lý từ các hệ thức bình phương."
+        },
+        {
+          "step": "C8",
+          "title": "Bước chính 4",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Suy ra được AH·BN = R²."
+        },
+        {
+          "step": "C9",
+          "title": "Kết nối cuối",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Liên kết mạch lập luận xuyên suốt, không mâu thuẫn."
+        },
+        {
+          "step": "C10",
+          "title": "Kết luận",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Kết luận tích AH·BN không đổi, đúng yêu cầu bài toán."
+        }
+      ],
+      "teacher_advice": "Bài làm đúng bản chất. Lần sau chỉ cần ghi rõ hơn tên tam giác khi áp dụng định lý Pythagore để đạt điểm tuyệt đối."
+    }
+  ]
+}
