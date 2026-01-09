@@ -789,3 +789,139 @@
     }
   ]
 }
+{
+  "meta": {
+    "center": "Trung tâm TOÁN KỸ NĂNG",
+    "role_title": "Chuyên gia Khảo thí",
+    "class_name": "9B1",
+    "session_no": 29,
+    "topic": "Hình học – Tiếp tuyến, tam giác vuông, tích không đổi",
+    "max_score": 10.0,
+    "date": "2026-01-09"
+  },
+  "students": [
+    {
+      "id": "HS07",
+      "name": "ANH HÀO",
+      "score_actual": 9.75,
+      "score_suggested": 9.75,
+      "rank_label": "Giỏi",
+      "focus_notes": [
+        "L01"
+      ],
+      "idea_1_sentence": "Ý tưởng: Dùng tính chất tiếp tuyến để suy ra các góc vuông tại C, chứng minh hai tam giác vuông đồng dạng nhằm suy ra MC·CN = OC², rồi thay MC = MA, CN = BN để kết luận MA·BN = R² không đổi.",
+      "evidence_tags": [
+        {
+          "tag": "E1",
+          "where": "trang 2, đầu bài",
+          "quote": "Ta có ∠MCO = 90° (tiếp tuyến tại C) và ∠MCN = 90° (tiếp tuyến tại C)"
+        },
+        {
+          "tag": "E2",
+          "where": "trang 2, giữa bài",
+          "quote": "Xét ΔOCM và ΔONC có: ∠MCO = ∠OCN = 90°, ∠COM = ∠CNO"
+        },
+        {
+          "tag": "E3",
+          "where": "trang 2, giữa bài",
+          "quote": "⇒ ΔOCM ∼ ΔONC (g.g)"
+        },
+        {
+          "tag": "E4",
+          "where": "trang 2, dưới",
+          "quote": "⇒ OC/MC = CN/OC ⇒ OC² = MC·CN"
+        },
+        {
+          "tag": "E5",
+          "where": "trang 2, cuối bài",
+          "quote": "Mà MA = MC; CN = BN ⇒ OC² = MA·BN ⇒ R² = MA·BN (không đổi)"
+        }
+      ],
+      "rubric10": [
+        {
+          "step": "C1",
+          "title": "Hình vẽ chính xác",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Hình vẽ rõ, đúng cấu hình: tiếp tuyến, bán kính, các điểm A, B, C, M, N, O."
+        },
+        {
+          "step": "C2",
+          "title": "Ký hiệu đầy đủ trên hình",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Ký hiệu các góc vuông và điểm liên quan đầy đủ."
+        },
+        {
+          "step": "C3",
+          "title": "Quy cách hình vẽ",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Hình gọn, không rối, dễ theo dõi lập luận."
+        },
+        {
+          "step": "C4",
+          "title": "Mở bài/neo giả thiết",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Nêu rõ tiếp tuyến tại C và các hệ quả góc vuông."
+        },
+        {
+          "step": "C5",
+          "title": "Bước chính 1",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Chỉ ra được các góc vuông do tiếp tuyến."
+        },
+        {
+          "step": "C6",
+          "title": "Bước chính 2",
+          "standard": 1.0,
+          "achieved": 0.75,
+          "codes": [
+            "L01"
+          ],
+          "comment": "Có xét hai tam giác và nêu đồng dạng, nhưng thiếu một dòng giải thích rõ vì sao ∠COM = ∠CNO."
+        },
+        {
+          "step": "C7",
+          "title": "Bước chính 3",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Suy ra được tỉ lệ OC/MC = CN/OC đúng."
+        },
+        {
+          "step": "C8",
+          "title": "Bước chính 4",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Biến đổi ra MC·CN = OC² mạch lạc."
+        },
+        {
+          "step": "C9",
+          "title": "Kết nối cuối",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Thay MC = MA, CN = BN hợp lý."
+        },
+        {
+          "step": "C10",
+          "title": "Kết luận",
+          "standard": 1.0,
+          "achieved": 1.0,
+          "codes": [],
+          "comment": "Kết luận MA·BN = R² không đổi."
+        }
+      ],
+      "teacher_advice": "Bài làm chắc chắn, mạch hình học rõ. Chỉ cần ghi rõ thêm lý do hai góc bằng nhau khi xét đồng dạng để đạt điểm tuyệt đối."
+    }
+  ]
+}
