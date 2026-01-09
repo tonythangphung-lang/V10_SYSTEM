@@ -121,70 +121,22 @@ C10	Kết luận (Đầy đủ, rõ ràng)	0.5-1.0 điểm
 MỘT SỐ CÁCH CHIA 
 CÁCH CHIA 1 Áp dụng cho đề bài chỉ có 1 bài hình có thể có 1 ý hoặc nhiều ý
 
-```plaintext
-Chặng	Tỷ lệ điểm	Nội dung chuẩn (Áp dụng chung)	Mã lỗi/Ghi chú
-C1	1.0	Hình vẽ chính xác:
-• Vẽ đúng dạng hình (tam giác, tứ giác, đường tròn...).
-• Vị trí điểm, đường thẳng đúng với giả thiết.
-• Dùng thước kẻ (trừ 0.5 nếu vẽ tay).	P01, P03
-• Hình sai → trừ thẳng 1.0.
-• Vẽ tay → trừ 0.5.
-C2	1.0	Ký hiệu đầy đủ trên hình:
-• Đúng ký hiệu vuông góc (⊥), song song (//), góc bằng nhau (cung tròn).
-• Ghi đủ tên điểm, tên đường theo đề bài.
-• Có ký hiệu phân giác, trung điểm nếu có.	P02, P03
-• Thiếu mỗi ký hiệu → trừ 0.25.
-C3	1.0	Quy cách hình vẽ:
-• Không tẩy xóa lem nhem.
-• Nếu sang trang mới, phải vẽ lại hình.
-• Ưu tiên bút mực (trừ 0.5 nếu dùng bút chì).
-• Hình vẽ rõ ràng, không quá nhỏ.	P03
-• Bút chì → trừ 0.5.
-• Tẩy xóa nhiều → trừ 0.25.
-C4	1.0	Tiêu đề/liên kết đầu bài:
-• Có câu dẫn như “Xét…”, “Ta có…”, “Vì…”.
-• Mạch lạc, không viết lan man, không thừa thông tin.	L01
-• Thiếu câu dẫn → trừ 0.25.
-• Viết lan man → trừ 0.5 (C-).
-C5	1.0	Nội dung chính bước 1 (Ví dụ: Chứng minh tam giác bằng nhau):
-• Liệt kê đủ yếu tố (cạnh, góc).
-• Đúng thứ tự đỉnh tương ứng.
-• Ghi rõ trường hợp (c-g-c, g-c-g…).	L01, C01
-• Thiếu yếu tố → L01.
-• Sai thứ tự đỉnh → C01.
-C6	1.0	Nội dung chính bước 2 (Ví dụ: Suy ra cạnh/góc bằng nhau):
-• Kế thừa từ bước trước.
-• Ghi rõ “(hai cạnh tương ứng)” hoặc “(hai góc tương ứng)”.	L01
-• Không ghi lý do → trừ 0.25.
-C7	1.0	Nội dung chính bước 3 (Ví dụ: Suy ra tam giác cân, song song…):
-• Dùng đúng tính chất (tam giác cân, đường trung trực…).
-• Có lý do “dấu hiệu nhận biết”.	L01, C01
-• Dùng tính chất không đúng → C01.
-C8	1.0	Nội dung chính bước 4 (Ví dụ: Quan hệ vuông góc → song song, góc so le trong…):
-• Nêu đủ điều kiện (cùng vuông góc với đường thứ ba).
-• Chỉ rõ cặp góc so le trong/đồng vị.	L01, C01
-• Thiếu điều kiện song song → L01.
-C9	1.0	Kết nối logic và chuẩn bị kết luận:
-• Ghép nối các bước trên lại.
-• Có dấu hiệu “Từ (1) và (2) suy ra…” hoặc “Mà…”.
-• Chuẩn bị đủ căn cứ cho bước kết luận.	L01
-• Thiếu bước kết nối → trừ 0.5.
-C10	1.0	Kết luận đúng và đủ:
-• Kết luận phải khớp yêu cầu đề.
-• Phải có bước “Tia nằm giữa” (nếu là phân giác).
-• Đáp số rõ ràng, không mập mờ.	L02, K01
-• Thiếu kết luận → K01.
-• Sai bản chất → L02.
-C+	+0.5	Ý tưởng sáng tạo/giải hay:
-• Cách giải khác ngắn gọn, thông minh.
-• Vẽ thêm đường phụ hợp lý.
-• Chứng minh được nhiều cách.	Điểm cộng
-• Chỉ cộng khi thực sự sáng tạo.
-C-	-0.5	Viết lan man, thừa, vòng vo:
-• Viết dài nhưng không đúng trọng tâm.
-• Lặp lại giả thiết không cần thiết.
-• Trình bày rối, không mạch lạc.	Điểm trừ
-• Trừ tối đa 0.5 toàn bài.
+## 4. QUY TẮC XỬ LÝ 10 CHẶNG LINH HOẠT - ÁP DỤNG CHO MỌI BÀI HÌNH
+```md
+| Chặng | Tỷ lệ điểm | Nội dung chuẩn (Áp dụng chung) | Mã lỗi/Ghi chú |
+|-------|------------|--------------------------------|----------------|
+| **C1** | 1.0 | **Hình vẽ chính xác:**<br>• Vẽ đúng dạng hình (tam giác, tứ giác, đường tròn...).<br>• Vị trí điểm, đường thẳng đúng với giả thiết.<br>• Dùng thước kẻ (trừ 0.5 nếu vẽ tay). | **P01, P03**<br>• Hình sai → trừ thẳng 1.0.<br>• Vẽ tay → trừ 0.5. |
+| **C2** | 1.0 | **Ký hiệu đầy đủ trên hình:**<br>• Đúng ký hiệu vuông góc (⊥), song song (//), góc bằng nhau (cung tròn).<br>• Ghi đủ tên điểm, tên đường theo đề bài.<br>• Có ký hiệu phân giác, trung điểm nếu có. | **P02, P03**<br>• Thiếu mỗi ký hiệu → trừ 0.25. |
+| **C3** | 1.0 | **Quy cách hình vẽ:**<br>• Không tẩy xóa lem nhem.<br>• Nếu sang trang mới, phải vẽ lại hình.<br>• Ưu tiên bút mực (trừ 0.5 nếu dùng bút chì).<br>• Hình vẽ rõ ràng, không quá nhỏ. | **P03**<br>• Bút chì → trừ 0.5.<br>• Tẩy xóa nhiều → trừ 0.25. |
+| **C4** | 1.0 | **Tiêu đề/liên kết đầu bài:**<br>• Có câu dẫn như "Xét...", "Ta có...", "Vì...".<br>• Mạch lạc, không viết lan man, không thừa thông tin. | **L01**<br>• Thiếu câu dẫn → trừ 0.25.<br>• Viết lan man → trừ 0.5 (C-). |
+| **C5** | 1.0 | **Nội dung chính bước 1 (Ví dụ: Chứng minh tam giác bằng nhau):**<br>• Liệt kê đủ yếu tố (cạnh, góc).<br>• Đúng thứ tự đỉnh tương ứng.<br>• Ghi rõ trường hợp (c-g-c, g-c-g...). | **L01, C01**<br>• Thiếu yếu tố → L01.<br>• Sai thứ tự đỉnh → C01. |
+| **C6** | 1.0 | **Nội dung chính bước 2 (Ví dụ: Suy ra cạnh/góc bằng nhau):**<br>• Kế thừa từ bước trước.<br>• Ghi rõ "(hai cạnh tương ứng)" hoặc "(hai góc tương ứng)". | **L01**<br>• Không ghi lý do → trừ 0.25. |
+| **C7** | 1.0 | **Nội dung chính bước 3 (Ví dụ: Suy ra tam giác cân, song song...):**<br>• Dùng đúng tính chất (tam giác cân, đường trung trực...).<br>• Có lý do "dấu hiệu nhận biết". | **L01, C01**<br>• Dùng tính chất không đúng → C01. |
+| **C8** | 1.0 | **Nội dung chính bước 4 (Ví dụ: Quan hệ vuông góc → song song, góc so le trong...):**<br>• Nêu đủ điều kiện (cùng vuông góc với đường thứ ba).<br>• Chỉ rõ cặp góc so le trong/đồng vị. | **L01, C01**<br>• Thiếu điều kiện song song → L01. |
+| **C9** | 1.0 | **Kết nối logic và chuẩn bị kết luận:**<br>• Ghép nối các bước trên lại.<br>• Có dấu hiệu "Từ (1) và (2) suy ra..." hoặc "Mà...".<br>• Chuẩn bị đủ căn cứ cho bước kết luận. | **L01**<br>• Thiếu bước kết nối → trừ 0.5. |
+| **C10** | 1.0 | **Kết luận đúng và đủ:**<br>• Kết luận phải khớp yêu cầu đề.<br>• Phải có bước "Tia nằm giữa" (nếu là phân giác).<br>• Đáp số rõ ràng, không mập mờ. | **L02, K01**<br>• Thiếu kết luận → K01.<br>• Sai bản chất → L02. |
+| **C+** | +0.5 | **Ý tưởng sáng tạo/giải hay:**<br>• Cách giải khác ngắn gọn, thông minh.<br>• Vẽ thêm đường phụ hợp lý.<br>• Chứng minh được nhiều cách. | **Điểm cộng**<br>• Chỉ cộng khi thực sự sáng tạo. |
+| **C-** | -0.5 | **Viết lan man, thừa, vòng vo:**<br>• Viết dài nhưng không đúng trọng tâm.<br>• Lặp lại giả thiết không cần thiết.<br>• Trình bày rối, không mạch lạc. | **Điểm trừ**<br>• Trừ tối đa 0.5 toàn bài. |
 ```
 
 BƯỚC 3: ĐIỀU CHỈNH TỶ LỆ LINH HOẠT
