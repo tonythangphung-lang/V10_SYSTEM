@@ -336,7 +336,7 @@ Từ Trang 2 trở đi: Xuất phiếu chấm chi tiết cho từng học sinh t
 
 Yêu cầu cao: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục y hệt file mẫu của thầy.
 
-#### 5.1 MÃ NGUỒN LATEX KHUNG BẮT BUỘC (LAYOUT L8-10C)
+#### 5.1 MÃ NGUỒN LATEX KHUNG BẮT BUỘC
 ```latex
 \documentclass[12pt]{article}
 \usepackage[utf8]{vietnam}
@@ -387,6 +387,13 @@ Yêu cầu cao: Bản PDF xuất ra phải có giao diện, màu sắc, bố c�
     \textbf{H/S: [HỌ TÊN HỌC SINH]}
 \end{center}
 
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{1. Ý TƯỞNG CỦA HỌC SINH}]
+    Học sinh sử dụng phương pháp chứng minh gián tiếp thông qua quan hệ song song: $OM \perp AC \Rightarrow OM \parallel BC \Rightarrow OM \perp ON$.
+\end{tcolorbox}
+
+\space{3cm}
+
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{2. ĐỐI SOÁT BAREM VÀ DIỄN GIẢI CHI TIẾT}]
 \begin{table}[h!]
 \small
 \renewcommand{\arraystretch}{1.6}
@@ -408,6 +415,7 @@ C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hli
 \multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{10.0} & \textbf{[Điểm]} & \textbf{Xếp loại: ...} \\ \hline
 \end{tabularx}
 \end{table}
+\end{tcolorbox}
 
 \begin{tcolorbox}[colback=yellow!5, colframe=orange, title=\textbf{NHẬN XÉT ĐIỂM CAO/THẤP}]
     \begin{itemize}[leftmargin=*]
@@ -418,7 +426,7 @@ C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hli
 
 \end{document}
 ```
-#### 5.2 MÃ NGUỒN LATEX MINH HỌA GỒM TRANG 1 VÀ TRANG 2
+#### 5.2 MÃ NGUỒN LATEX MINH HỌA GỒM TRANG 1 (TỔNG QUAN) VÀ TRANG 2 (BÀI LÀM CHI TIẾT CỦA MỖI HỌC SINH)
 ```latex
 \documentclass[12pt]{article}
 \usepackage[utf8]{vietnam}
@@ -479,8 +487,6 @@ C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hli
 \end{table}
 
 % ============================================================
-% CẤU TRÚC CHI TIẾT 10 CHẶNG - SẮP XẾP THEO ĐIỂM GIẢM DẦN
-
 % PHIẾU ĐÁNH GIÁ CHI TIẾT TỪNG HỌC SINH (MẪU CHUẨN V2.8)
 % ============================================================
 
@@ -492,6 +498,13 @@ C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hli
     \textcolor{NavyBlue}{\textbf{H/S: TRẦN VŨ BẢO LAM}}
 \end{center}
 
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{1. Ý TƯỞNG CỦA HỌC SINH}]
+    Học sinh sử dụng phương pháp chứng minh gián tiếp thông qua quan hệ song song: $OM \perp AC \Rightarrow OM \parallel BC \Rightarrow OM \perp ON$.
+\end{tcolorbox}
+
+\space{3cm}
+
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{2. ĐỐI SOÁT BAREM VÀ DIỄN GIẢI CHI TIẾT}]
 \begin{table}[h!]
 \small
 \renewcommand{\arraystretch}{1.6}
@@ -515,6 +528,7 @@ C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & 0.75 & \textbf{Th
 \multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{10.0} & \textbf{9.625} & \textbf{Xếp loại: Giỏi} \\ \hline
 \end{tabularx}
 \end{table}
+\end{tcolorbox}
 \end{document}
 ```
 #### 5.3 MÃ NGUỒN LATEX LINH HOẠT CHO BÀI HÌNH 3.5 ĐIỂM
