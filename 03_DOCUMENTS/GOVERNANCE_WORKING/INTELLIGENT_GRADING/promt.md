@@ -22,10 +22,10 @@ JSON PHA 1 (vừa được duyệt)
 Khung LaTeX 5.2 (file chuẩn thầy đã có)
 
 Rồi gõ:
-
+```css
 PHA 2 – RENDER LATEX.
 Map JSON vào khung 5.2.
 Không đổi form.
-
+```
 
 👉 Copy 1 lần → ra PDF
