@@ -391,26 +391,29 @@ Yêu cầu cao: Bản PDF xuất ra phải có giao diện, màu sắc, bố c�
     Học sinh sử dụng phương pháp chứng minh gián tiếp thông qua quan hệ song song: $OM \perp AC \Rightarrow OM \parallel BC \Rightarrow OM \perp ON$.
 \end{tcolorbox}
 
-\space{3cm}
+\vspace{0.3cm}
 
-\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{2. ĐỐI SOÁT BAREM VÀ DIỄN GIẢI CHI TIẾT}]
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{2. KIỂM TRA TỪNG BƯỚC LÀM }]
+    Bài làm của em được thầy chia thành 10 bước nhỏ, tiêu chí đánh giá bao gồm  hình vẽ và tư duy trình bày bài được mô tả trong bảng dưới,
+\end{tcolorbox}
+
 \begin{table}[h!]
 \small
 \renewcommand{\arraystretch}{1.6}
 \begin{tabularx}{\textwidth}{|c|L|c|c|X|}
 \hline
 \rowcolor{NavyBlue}
-\color{white}\textbf{Chặng} & \color{white}\textbf{Nội dung} & \color{white}\textbf{Chuẩn} & \color{white}\textbf{Đạt} & \multicolumn{1}{c|}{\color{white}\textbf{Diễn đạt chi tiết}} \\ \hline
-C1 & Hình vẽ: $\triangle ABC$ chuẩn tỉ lệ & 1.0 & ... & ... \\ \hline
-C2 & Ký hiệu vuông góc tại A, H & 1.0 & ... & ... \\ \hline
-C3 & Ký hiệu góc bằng nhau, pg BM & 1.0 & ... & ... \\ \hline
-C4 & Xét $\triangle$ bằng nhau (c-g-c) & 1.0 & ... & ... \\ \hline
-C5 & Suy ra $MA = MD$ (2 cạnh t/ứng) & 1.0 & ... & ... \\ \hline
-C6 & Kết luận $\triangle MAD$ cân tại M & 1.0 & ... & ... \\ \hline
-C7 & Suy ra $\widehat{MAD} = \widehat{MDA}$ & 1.0 & ... & ... \\ \hline
-C8 & Lập luận $AH \parallel MD$ (từ $\perp$ đến $\parallel$) & 1.0 & ... & ... \\ \hline
-C9 & Suy ra $\widehat{HAD} = \widehat{MDA}$ (so le trong) & 1.0 & ... & ... \\ \hline
-C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hline
+\color{white}\textbf{Bước} & \color{white}\textbf{Nội dung} & \color{white}\textbf{Chuẩn} & \color{white}\textbf{Đạt} & \multicolumn{1}{c|}{\color{white}\textbf{Mô tả}} \\ \hline
+   1 & Hình vẽ: $\triangle ABC$ chuẩn tỉ lệ & 1.0 & ... & ... \\ \hline
+   2 & Ký hiệu vuông góc tại A, H & 1.0 & ... & ... \\ \hline
+   3 & Ký hiệu góc bằng nhau, pg BM & 1.0 & ... & ... \\ \hline
+   4 & Xét $\triangle$ bằng nhau (c-g-c) & 1.0 & ... & ... \\ \hline
+   5 & Suy ra $MA = MD$ (2 cạnh t/ứng) & 1.0 & ... & ... \\ \hline
+   6 & Kết luận $\triangle MAD$ cân tại M & 1.0 & ... & ... \\ \hline
+   7 & Suy ra $\widehat{MAD} = \widehat{MDA}$ & 1.0 & ... & ... \\ \hline
+   8 & Lập luận $AH \parallel MD$ (từ $\perp$ đến $\parallel$) & 1.0 & ... & ... \\ \hline
+   9 & Suy ra $\widehat{HAD} = \widehat{MDA}$ (so le trong) & 1.0 & ... & ... \\ \hline
+   10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hline
 \rowcolor{NavyBlue!10}
 \multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{10.0} & \textbf{[Điểm]} & \textbf{Xếp loại: ...} \\ \hline
 \end{tabularx}
@@ -423,7 +426,6 @@ C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hli
         \item \textbf{Lỗi cần sửa:} ...
     \end{itemize}
 \end{tcolorbox}
-
 \end{document}
 ```
 #### 5.2 MÃ NGUỒN LATEX MINH HỌA GỒM TRANG 1 (TỔNG QUAN) VÀ TRANG 2 (BÀI LÀM CHI TIẾT CỦA MỖI HỌC SINH)
@@ -502,33 +504,35 @@ C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hli
     Học sinh sử dụng phương pháp chứng minh gián tiếp thông qua quan hệ song song: $OM \perp AC \Rightarrow OM \parallel BC \Rightarrow OM \perp ON$.
 \end{tcolorbox}
 
-\space{3cm}
+\vspace{0.3cm}
 
-\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{2. ĐỐI SOÁT BAREM VÀ DIỄN GIẢI CHI TIẾT}]
-\begin{table}[h!]
-\small
-\renewcommand{\arraystretch}{1.6}
-\begin{tabularx}{\textwidth}{|c|L|c|c|X|}
-\hline
-\rowcolor{NavyBlue} 
-\rowcolor{NavyBlue} \color{white}\textbf{Chặng} & \color{white}\textbf{Nội dung} & \color{white}\textbf{Chuẩn} & \color{white}\textbf{Đạt} & \multicolumn{1}{c|}{\color{white}\textbf{Diễn đạt chi tiết }} \\ \hline
-
-C1 & Hình vẽ: $\triangle ABC$ chuẩn tỉ lệ & 1.0 & 0.875 & Góc vuông tại A vẽ bị lệch, chưa chuẩn 90 độ. \\ \hline
-C2 & Ký hiệu vuông góc tại A, H & 1.0 & 1.0 & Đầy đủ. \\ \hline
-C3 & Ký hiệu góc bằng nhau, pg BM & 1.0 & 1.0 & Đầy đủ. \\ \hline
-C4 & Xét $\triangle BMA = \triangle BMD$ (c-g-c) & 1.0 & 1.0 & Trình bày rất sạch sẽ, đúng vị trí đỉnh tương ứng. \\ \hline
-C5 & Suy ra $MA = MD$ (2 cạnh t/ứng) & 1.0 & 1.0 & Logic kế thừa chuẩn xác. \\ \hline
-C6 & Kết luận $\triangle MAD$ cân tại M & 1.0 & 1.0 & Đạt (Châm chước lỗi thiếu dấu hiệu nhận biết). \\ \hline
-C7 & Suy ra $\widehat{MAD} = \widehat{MDA}$ & 1.0 & 1.0 & Đạt. \\ \hline
-C8 & Lập luận $AH \parallel MD$ (từ $\perp$ đến $\parallel$) & 1.0 & 1.0 & Có câu dẫn quan hệ vuông góc đến song song chuẩn. \\ \hline
-C9 & Suy ra $\widehat{HAD} = \widehat{MDA}$ (so le trong) & 1.0 & 1.0 & Lập luận góc SLT chính xác. \\ \hline
-C10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & 0.75 & \textbf{Thiếu lập luận then chốt "Tia AD nằm giữa".} \\ \hline
-
-\rowcolor{NavyBlue!10} 
-\multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{10.0} & \textbf{9.625} & \textbf{Xếp loại: Giỏi} \\ \hline
-\end{tabularx}
-\end{table}
+\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{2. KIỂM TRA TỪNG BƯỚC LÀM }]
+    Bài làm của em được thầy chia thành 10 bước nhỏ, tiêu chí đánh giá bao gồm  hình vẽ và tư duy trình bày bài được mô tả trong bảng dưới,
 \end{tcolorbox}
+
+\begin{table}[h!]
+    \small
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabularx}{\textwidth}{|c|L|c|c|X|}
+    \hline
+    \rowcolor{NavyBlue}    
+    \rowcolor{NavyBlue} \color{white}\textbf{Bước} & \color{white}\textbf{Nội dung} & \color{white}\textbf{Chuẩn} & \color{white}\textbf{Đạt} & \multicolumn{1}{c|}{\color{white}\textbf{Mô tả }} \\ \hline
+
+        1 & Hình vẽ: $\triangle ABC$ chuẩn tỉ lệ & 1.0 & 0.875 & Góc vuông tại A vẽ bị lệch, chưa chuẩn 90 độ. \\ \hline
+        2 & Ký hiệu vuông góc tại A, H & 1.0 & 1.0 & Đầy đủ. \\ \hline
+        3 & Ký hiệu góc bằng nhau, pg BM & 1.0 & 1.0 & Đầy đủ. \\ \hline
+        4 & Xét $\triangle BMA = \triangle BMD$ (c-g-c) & 1.0 & 1.0 & Trình bày rất sạch sẽ, đúng vị trí đỉnh tương ứng. \\ \hline
+        5 & Suy ra $MA = MD$ (2 cạnh t/ứng) & 1.0 & 1.0 & Logic kế thừa chuẩn xác. \\ \hline
+        6 & Kết luận $\triangle MAD$ cân tại M & 1.0 & 1.0 & Đạt (Châm chước lỗi thiếu dấu hiệu nhận biết). \\ \hline
+        7 & Suy ra $\widehat{MAD} = \widehat{MDA}$ & 1.0 & 1.0 & Đạt. \\ \hline
+        8 & Lập luận $AH \parallel MD$ (từ $\perp$ đến $\parallel$) & 1.0 & 1.0 & Có câu dẫn quan hệ vuông góc đến song song chuẩn. \\ \hline
+        9 & Suy ra $\widehat{HAD} = \widehat{MDA}$ (so le trong) & 1.0 & 1.0 & Lập luận góc SLT chính xác. \\ \hline
+        10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & 0.75 & \textbf{Thiếu lập luận then chốt "Tia AD nằm giữa".} \\ \hline
+
+    \rowcolor{NavyBlue!10} 
+        \multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{10.0} & \textbf{9.625} & \textbf{Xếp loại: Giỏi} \\ \hline
+    \end{tabularx}
+\end{table}
 \end{document}
 ```
 #### 5.3 MÃ NGUỒN LATEX LINH HOẠT CHO BÀI HÌNH 3.5 ĐIỂM
