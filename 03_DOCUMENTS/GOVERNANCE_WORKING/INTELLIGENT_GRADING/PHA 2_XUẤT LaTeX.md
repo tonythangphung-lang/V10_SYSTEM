@@ -1,13 +1,15 @@
 PHA 2 – XUẤT LaTeX TỪ 9B1_B29.json
 TỔNG QUAN LUỒNG (để thầy nắm bản chất)
+```css
 9B1_B29.json
    ↓ (script map)
 output_9B1_B29.tex
    ↓ (pdflatex)
 output_9B1_B29.pdf
-
+```
 
 👉 AI KHÔNG CÒN THAM GIA CHẤM Ở ĐÂY
+
 👉 Chỉ còn map dữ liệu → in ấn
 
 BƯỚC 1 — CHUẨN BỊ FILE (1 LẦN DUY NHẤT)
