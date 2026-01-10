@@ -14,6 +14,16 @@ Lệnh "Visual Mandatory":
 
     Minh chứng: AI phải mô tả đặc điểm hình vẽ (ví dụ: "Hình vẽ nằm ở góc trên bên trái trang 1") trước khi cho điểm.
 
+Nguyên tắc "Bất biến" khi Giám định Hình ảnh
+
+    Chỉ chấm dựa trên giả thiết (GT): Chỉ kiểm tra các ký hiệu vuông góc, song song hoặc bằng nhau mà đề bài cho sẵn hoặc là điều kiện tiên quyết để vẽ hình.
+    
+    Tôn trọng sự tinh giản: Tuyệt đối không trừ điểm nếu học sinh không ký hiệu các hệ quả sau chứng minh (như trung điểm $H$ hay góc $K$ vuông).
+    
+    Chống Hallucination (Ảo giác): AI bắt buộc phải thực hiện "Negative Check" — tức là tự hỏi: "Tôi có thực sự thấy vạch đó không, hay tôi đang tự suy luận ra?". 
+    
+    Nếu không thấy bằng mắt, tuyệt đối không được viết vào báo cáo là "có".
+
 2. Định dạng PDF Cố định (V2.8.1 Streamlined)
 Giữ nguyên "di sản" thiết kế nhưng tối ưu hóa diện tích để đảm bảo 40 bước hiển thị gọn trong một trang:
 
