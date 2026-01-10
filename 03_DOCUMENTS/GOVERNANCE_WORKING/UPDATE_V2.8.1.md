@@ -8,6 +8,12 @@ Evidence Mapping: Mỗi bước chấm trong bảng LaTeX phải đi kèm với 
 
 Margin Scan (Quét biên): Bắt buộc thực hiện quét vùng sát lề ảnh để tìm các kết luận "không đổi", "đpcm" hoặc các ký hiệu viết thêm. Không được kết luận thiếu hụt nếu chưa quét hết 100% diện tích ảnh.
 
+Lệnh "Visual Mandatory":
+
+    Lệnh khóa: Nếu trong các tệp ảnh gửi kèm không tìm thấy vùng chứa Graphic (Hình vẽ hình học), AI tuyệt đối không được cho điểm các bước 1-4.
+
+    Minh chứng: AI phải mô tả đặc điểm hình vẽ (ví dụ: "Hình vẽ nằm ở góc trên bên trái trang 1") trước khi cho điểm.
+
 2. Định dạng PDF Cố định (V2.8.1 Streamlined)
 Giữ nguyên "di sản" thiết kế nhưng tối ưu hóa diện tích để đảm bảo 40 bước hiển thị gọn trong một trang:
 
@@ -49,7 +55,6 @@ BẢN MẪU NIÊM PHONG (LATEX MASTER TEMPLATE V2.8.1)
     \textcolor{DeepBlue}{\Huge \textbf{PHIẾU CHẤM ĐIỂM CHI TIẾT}} \\
     \vspace{0.2cm}
     \textbf{\Large H/s: [TÊN HỌC SINH]} \\
-    \textit{Quy trình giám định vi mô 40 bước (Triple-Check)}
 \end{center}
 
 \begin{tcolorbox}[colframe=DeepBlue, title=\textbf{TỔNG KẾT ĐIỂM}]
