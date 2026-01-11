@@ -44,125 +44,68 @@ Phong cách: Chuyên môn, dùng mã lỗi chuẩn, không văn hoa, trực di�
 ## II. TRIỂN KHAI CHI TIẾT QUY TRÌNH THI CÔNG 
 
 ### 1. QUY TRÌNH ĐỌC BÀI CHIẾN LƯỢC 5 LẦN
-Yêu cầu Nghiêm khắc: Đọc kĩ nhiều lần để nắm được bản chất cách học sinh tư duy. Tuyệt đối không được đọc lướt. Cụ thể như sau:
+
+Yêu cầu Nghiêm khắc: Đọc kĩ nhiều lần để nắm được bản chất cách học sinh tư duy. Tuyệt đối không được đọc lướt.
 
 #### LẦN 1: ĐỌC CUỐI - NGƯỢC DÒNG Ý ĐỒ (Bottom-Up Reading)
-Mục đích: Hiểu học sinh muốn đi đến đâu
 
-Thao tác:
+Hiểu đề bài và các mối liên hệ giữa câu hỏi và giả thiết, từ đó sắp xếp ý tưởng của học sinh với giả thiết. 
 
-Đọc phần kết luận cuối cùng (nếu có)
+Dự đoán con đường đi của học sinh để hình thành tư duy tái tạo ý tưởng của học sinh ở bước tái tạo
 
-Đọc từ dưới lên, tìm xem học sinh dùng kết quả nào để suy ra kết luận
+CHú ý: Kết luận đúng chỉ là một tiêu chí, quan trọng là tư duy logic ra kết luận đó. Thực tế nhiều bài học sinh ra kết quả đúng nhưng tư duy sai và nhầm lẫn đánh lừa người chấm ở dấu hiệu và đáp số. Cần thận trọng mắc bẫy lừa của học sinh.
 
-Xác định: "Học sinh định chứng minh cái gì? Đã làm được đến đâu?"
+#### LẦN 2: ĐỌC LẠI LỜI GIẢI TỪ ĐẤU ĐẦU, KẾT NỐI GIẢ THIẾT VÀ HÌNH VẼ (Top-Down Anchoring)
 
-Ghi chú: Kết luận có ghi đầy đủ không? Có viết "Vậy AD là tia phân giác" hay chỉ ghi "AD là phân giác"?
+Sau lần 1, lần 2 cần đọc sâu và tìm kiếm bằng chứng với giả thiết, hình vẽ xem học sinh viết đúng không? hiểu đúng vấn đề không ? sử dụng đúng định lý , công thức, tính chất không? Rất nhiều học sinh viết tưởng đúng nhưng sau khi đọc chậm, xem giả thiết thì toàn ngộ nhận. Đây là bẫy lừa kinh điển dành cho AI chỉ thích đọc lướt, đọc hời hợt, lười nhác, thiếu trách nhiệm. Khi bị phát hiện lại xin lỗi, đổ lỗi cho kĩ thuật. 
 
-#### LẦN 2: ĐỌC ĐẦU - NỐI VỚI GIẢ THIẾT (Top-Down Anchoring)
-Mục đích: Xem học sinh bắt đầu từ đâu, có bám sát đề không
+#### LẦN 3: TỔNG HỢP THÀNH Ý TƯỞNG, KẾT HỢP HAI LẦN TRƯỚC ĐÓ.
 
-Thao tác:
+Cần trà lời câu hỏi, mục đích cuối cùng học sinh đã trả lời đúng chưa? Học sinh sử dụng lý thyết, tính chất đã đúng chưa? Bước này cần luôn đặt câu hỏi nghi ngờ và nếu mình có quên hay bỏ sót điều gì không? Có bị ngộ nhận và bị cuốn vào lời giải rối rắm của học sinh không? Nghi ngờ và đặt câu hỏi từng dòng học sinh viết có đúng không tránh việc bị lừa bị ngộ nhận bị ảo thị giác đánh lừa.
 
-Đọc từ đầu bài, xem cách học sinh ghi giả thiết
+#### LẦN 4: TỰ MÌNH XÂY DỰNG CÁC BƯỚC LÀM TỪ Ý TƯỞNG HỌC SINH ĐỂ XÁC ĐỊNH VẤN ĐỀ CỐT LÕI (Core Problem Identification)
 
-So sánh với đề bài: có thiếu giả thiết nào không?
+Xây dựng, tái tạo lời giải của chính AI từ ý tưởng của học sinh, phát hiện ra chỗ học sinh thiếu sót hoặc mình bỏ qua, ghi nhớ để xử lý các bài khác của học sinh khác 
 
-Quan sát hình vẽ (nếu có):
-
-Có vẽ đúng vị trí điểm không? (M thuộc AC? H thuộc BC?)
-
-Ký hiệu có đúng không? (⊥, //, góc bằng nhau)
-
-Phát hiện ngay lỗi cơ bản: vẽ sai hình, thiếu ký hiệu
-
-#### LẦN 3: ĐỌC HÌNH - GIẢI MÃ BẰNG HÌNH ẢNH (Visual Decoding)
-Mục đích: Hiểu ý đồ qua hình vẽ (quan trọng khi OCR kém)
-
-Thao tác:
-
-Phân tích hình vẽ độc lập với chữ viết
-
-Nhận diện:
-
-Học sinh có vẽ thêm đường phụ không? (nếu có → ý tưởng sáng tạo)
-
-Các đường nét có chỉ mối quan hệ không? (VD: kẻ thêm đường thẳng để tạo song song)
-
-Quy tắc vàng: "Hình vẽ không nói dối" - Nếu chữ viết mâu thuẫn với hình, ưu tiên hình
-
-#### LẦN 4: ĐỌC LẠI CUỐI - XÁC ĐỊNH VẤN ĐỀ CỐT LÕI (Core Problem Identification)
+Tóm tắt ý cốt lõi để ghi tóm tắt lại ý chính của học sinh và sai sót mắc phải vào phần xuất latex cuối cùng
 Mục đích: Tóm tắt ý tưởng chính của học sinh trong 1 câu
 
-Thao tác:
+#### LẦN 5: NHÌN TỔNG THỂ MỘT LƯỢT, SO SÁNH CHÉO BÀI CỦA CÁC HỌC SINH CHẤM KHÁC TÌM ĐIỂM KHÁC BIỆT VỀ ĐÁP SỐ, LỖI LOGIC, THIẾU SÓT,....
 
-Đọc lại toàn bài lần nữa, tập trung vào các từ khóa: "Xét", "Suy ra", "Vì", "Nên"
+Kiểm tra chéo các bài khác nếu đã chấm để chắc chắn không bị học sinh lừa. 
 
-Trả lời câu hỏi: "Học sinh đang dùng phương pháp gì?"
-
-Phương pháp tam giác bằng nhau?
-
-Phương pháp song song - góc so le?
-
-Phương pháp cộng góc?
-
-Viết ra phương pháp ngắn gọn: VD: "Học sinh dùng: △BMA = △BMD → MA=MD → △MAD cân → AH//MD → góc so le → AD phân giác"
-
-#### LẦN 5: ĐỌC CHI TIẾT TỪNG DÒNG - BẮT LỖI VIẾT NHẦM (Line-by-Line Debugging)
-Mục đích: Phát hiện lỗi viết nhầm, vòng vo
-
-Thao tác:
-
-Đọc từng dòng, kiểm tra tính nhất quán
-
-Tìm lỗi thường gặp:
-
-Nhầm tên điểm: "M" thành "N", "D" thành "B"
-
-Nhầm ký hiệu: "∠" thành "△", "⊥" thành "="
-
-Viết tắt không chuẩn: "c-g-c" thành "g-c-g"
-
-Xử lý vòng vo:
-
-Nếu học sinh viết dài nhưng lặp lại ý → đánh dấu "lan man"
-
-Nếu học sinh viết nhiều bước không cần thiết → đánh dấu "vòng vo"
+Với hình học cần kiểm tra lại xem học sinh có vẽ hình không hay mình lại bỏ qua lỗi vẽ hình cho học sinh. 
 
 ### 2. QUY TRÌNH TÁI HIỆN TƯ DUY (RECONSTRUCTION)
 
-BƯỚC 1: VIẾT PHƯƠNG PHÁP NGẮN GỌN, Ghi rõ phương pháp này vào Mục 1 của phiếu chấm
-```text
-Phương pháp: [Tên phương pháp chính]
-Hướng đi: [Mô tả 1-2 dòng]
-Ví dụ: "Phương pháp tam giác bằng nhau và song song. Hướng: chứng minh △BMA=△BMD → MA=MD → △MAD cân → AH//MD → góc HAD = góc MDA → AD phân giác."
-```
-BƯỚC 2: CHIA 10 CHẶNG THEO Ý TƯỞNG HỌC SINH
+BƯỚC 1: VIẾT Ý TƯỞNG NGẮN GỌN CÁCH HỌC SINH LÀM BẰNG SƠ ĐỒ TƯ DUY, SAU ĐÓ TẠO TÓM TẮT 10 - 20 BƯỚC GIẢI
+
+BƯỚC 2: CHIA 20 bước TẠO DÀN BÀI THEO Ý TƯỞNG HỌC SINH TỪ BƯỚC ĐỌC 5 LẦN PHÍA TRÊN
 Nguyên tắc: Chia theo logic tự nhiên của bài làm học sinh, không áp đặt
 ```yaml
-Chặng	Nội dung (linh hoạt theo bài)	Tỷ lệ điểm
-C1-C3	HÌNH VẼ (3 chặng nhỏ)	0.5-1.5 điểm
-C4	Bước mở đầu (Ghi giả thiết, vẽ hình phụ)	0.5 điểm
-C5-C8	Các bước chính (Mỗi bước 1 chặng, tùy số bước)	5.0-6.0 điểm
-C9	Bước kết nối cuối (Tổng hợp các kết quả)	0.5-1.0 điểm
-C10	Kết luận (Đầy đủ, rõ ràng)	0.5-1.0 điểm
+BƯỚC	Nội dung (linh hoạt theo bài)	Tỷ lệ điểm
+1-3	HÌNH VẼ (3 bước nhỏ)	0.5-1.5 điểm
+4-6	Bước mở đầu (Ghi giả thiết, điều kiện xác định, biến đổi ban đầu) 0.5 điểm
+7-14 Các bước chính (Mỗi bước 1 chặng, tùy số bước)	5.0-6.0 điểm
+15-18 Bước kiểm tra kết quả (điều kiện xác định, kết quả có ghi thỏa mãn điều kiện không) 0.25-0,75 điểm
+19-20 Kết luận (kết quả tối giản chưa, Đầy đủ, rõ ràng) 0.5-1.0 điểm
 ```
-### MỘT SỐ CÁCH CHIA BARREM 10 CHẶNG
+### MỘT SỐ CÁCH CHIA NHỎ BÀI TOÁN THÀNH 20 BƯỚC
 
 #### CÁCH CHIA 1: Áp dụng cho đề bài chỉ có 1 bài hình có thể có 1 ý hoặc nhiều ý
 
 ```md
-| Chặng | Tỷ lệ điểm | Nội dung chuẩn (Áp dụng chung) | Mã lỗi/Ghi chú |
+| BƯỚC | Tỷ lệ điểm  | Nội dung    | Mã lỗi/Ghi chú |
 |-------|------------|--------------------------------|----------------|
-| **C1** | 1.0 | **Hình vẽ chính xác:**<br>• Vẽ đúng dạng hình (tam giác, tứ giác, đường tròn...).<br>• Vị trí điểm, đường thẳng đúng với giả thiết.<br>• Dùng thước kẻ (trừ 0.5 nếu vẽ tay). | **P01, P03**<br>• Hình sai → trừ thẳng 1.0.<br>• Vẽ tay → trừ 0.5. |
-| **C2** | 1.0 | **Ký hiệu đầy đủ trên hình:**<br>• Đúng ký hiệu vuông góc (⊥), song song (//), góc bằng nhau (cung tròn).<br>• Ghi đủ tên điểm, tên đường theo đề bài.<br>• Có ký hiệu phân giác, trung điểm nếu có. | **P02, P03**<br>• Thiếu mỗi ký hiệu → trừ 0.25. |
-| **C3** | 1.0 | **Quy cách hình vẽ:**<br>• Không tẩy xóa lem nhem.<br>• Nếu sang trang mới, phải vẽ lại hình.<br>• Ưu tiên bút mực (trừ 0.5 nếu dùng bút chì).<br>• Hình vẽ rõ ràng, không quá nhỏ. | **P03**<br>• Bút chì → trừ 0.5.<br>• Tẩy xóa nhiều → trừ 0.25. |
-| **C4** | 1.0 | **Tiêu đề/liên kết đầu bài:**<br>• Có câu dẫn như "Xét...", "Ta có...", "Vì...".<br>• Mạch lạc, không viết lan man, không thừa thông tin. | **L01**<br>• Thiếu câu dẫn → trừ 0.25.<br>• Viết lan man → trừ 0.5 (C-). |
-| **C5** | 1.0 | **Nội dung chính bước 1 (Ví dụ: Chứng minh tam giác bằng nhau):**<br>• Liệt kê đủ yếu tố (cạnh, góc).<br>• Đúng thứ tự đỉnh tương ứng.<br>• Ghi rõ trường hợp (c-g-c, g-c-g...). | **L01, C01**<br>• Thiếu yếu tố → L01.<br>• Sai thứ tự đỉnh → C01. |
-| **C6** | 1.0 | **Nội dung chính bước 2 (Ví dụ: Suy ra cạnh/góc bằng nhau):**<br>• Kế thừa từ bước trước.<br>• Ghi rõ "(hai cạnh tương ứng)" hoặc "(hai góc tương ứng)". | **L01**<br>• Không ghi lý do → trừ 0.25. |
-| **C7** | 1.0 | **Nội dung chính bước 3 (Ví dụ: Suy ra tam giác cân, song song...):**<br>• Dùng đúng tính chất (tam giác cân, đường trung trực...).<br>• Có lý do "dấu hiệu nhận biết". | **L01, C01**<br>• Dùng tính chất không đúng → C01. |
-| **C8** | 1.0 | **Nội dung chính bước 4 (Ví dụ: Quan hệ vuông góc → song song, góc so le trong...):**<br>• Nêu đủ điều kiện (cùng vuông góc với đường thứ ba).<br>• Chỉ rõ cặp góc so le trong/đồng vị. | **L01, C01**<br>• Thiếu điều kiện song song → L01. |
-| **C9** | 1.0 | **Kết nối logic và chuẩn bị kết luận:**<br>• Ghép nối các bước trên lại.<br>• Có dấu hiệu "Từ (1) và (2) suy ra..." hoặc "Mà...".<br>• Chuẩn bị đủ căn cứ cho bước kết luận. | **L01**<br>• Thiếu bước kết nối → trừ 0.5. |
+| **1** | 1.0 | **Hình vẽ chính xác:**<br>• Vẽ đúng dạng hình (tam giác, tứ giác, đường tròn...).<br>• Vị trí điểm, đường thẳng đúng với giả thiết.<br>• Dùng thước kẻ (trừ 0.5 nếu vẽ tay). | **P01, P03**<br>• Hình sai → trừ thẳng 1.0.<br>• Vẽ tay → trừ 0.5. |
+| **2** | 1.0 | **Ký hiệu đầy đủ trên hình:**<br>• Đúng ký hiệu vuông góc (⊥), song song (//), góc bằng nhau (cung tròn).<br>• Ghi đủ tên điểm, tên đường theo đề bài.<br>• Có ký hiệu phân giác, trung điểm nếu có. | **P02, P03**<br>• Thiếu mỗi ký hiệu → trừ 0.25. |
+| **3** | 1.0 | **Quy cách hình vẽ:**<br>• Không tẩy xóa lem nhem.<br>• Nếu sang trang mới, phải vẽ lại hình.<br>• Ưu tiên bút mực (trừ 0.5 nếu dùng bút chì).<br>• Hình vẽ rõ ràng, không quá nhỏ. | **P03**<br>• Bút chì → trừ 0.5.<br>• Tẩy xóa nhiều → trừ 0.25. |
+| **4** | 1.0 | **Tiêu đề/liên kết đầu bài:**<br>• Có câu dẫn như "Xét...", "Ta có...", "Vì...".<br>• Mạch lạc, không viết lan man, không thừa thông tin. | **L01**<br>• Thiếu câu dẫn → trừ 0.25.<br>• Viết lan man → trừ 0.5 (C-). |
+| **5** | 1.0 | **Nội dung chính bước 1 (Ví dụ: Chứng minh tam giác bằng nhau):**<br>• Liệt kê đủ yếu tố (cạnh, góc).<br>• Đúng thứ tự đỉnh tương ứng.<br>• Ghi rõ trường hợp (c-g-c, g-c-g...). | **L01, C01**<br>• Thiếu yếu tố → L01.<br>• Sai thứ tự đỉnh → C01. |
+| **6** | 1.0 | **Nội dung chính bước 2 (Ví dụ: Suy ra cạnh/góc bằng nhau):**<br>• Kế thừa từ bước trước.<br>• Ghi rõ "(hai cạnh tương ứng)" hoặc "(hai góc tương ứng)". | **L01**<br>• Không ghi lý do → trừ 0.25. |
+| **7** | 1.0 | **Nội dung chính bước 3 (Ví dụ: Suy ra tam giác cân, song song...):**<br>• Dùng đúng tính chất (tam giác cân, đường trung trực...).<br>• Có lý do "dấu hiệu nhận biết". | **L01, C01**<br>• Dùng tính chất không đúng → C01. |
+| **8** | 1.0 | **Nội dung chính bước 4 (Ví dụ: Quan hệ vuông góc → song song, góc so le trong...):**<br>• Nêu đủ điều kiện (cùng vuông góc với đường thứ ba).<br>• Chỉ rõ cặp góc so le trong/đồng vị. | **L01, C01**<br>• Thiếu điều kiện song song → L01. |
+| **9** | 1.0 | **Kết nối logic và chuẩn bị kết luận:**<br>• Ghép nối các bước trên lại.<br>• Có dấu hiệu "Từ (1) và (2) suy ra..." hoặc "Mà...".<br>• Chuẩn bị đủ căn cứ cho bước kết luận. | **L01**<br>• Thiếu bước kết nối → trừ 0.5. |
 | **C10** | 1.0 | **Kết luận đúng và đủ:**<br>• Kết luận phải khớp yêu cầu đề.<br>• Phải có bước "Tia nằm giữa" (nếu là phân giác).<br>• Đáp số rõ ràng, không mập mờ. | **L02, K01**<br>• Thiếu kết luận → K01.<br>• Sai bản chất → L02. |
 | **C+** | +0.5 | **Ý tưởng sáng tạo/giải hay:**<br>• Cách giải khác ngắn gọn, thông minh.<br>• Vẽ thêm đường phụ hợp lý.<br>• Chứng minh được nhiều cách. | **Điểm cộng**<br>• Chỉ cộng khi thực sự sáng tạo. |
 | **C-** | -0.5 | **Viết lan man, thừa, vòng vo:**<br>• Viết dài nhưng không đúng trọng tâm.<br>• Lặp lại giả thiết không cần thiết.<br>• Trình bày rối, không mạch lạc. | **Điểm trừ**<br>• Trừ tối đa 0.5 toàn bài. |
@@ -230,6 +173,7 @@ Thừa bước nào?
 Bước nào bị đảo lộn thứ tự?
 ```
 ##### 3.2 XỬ LÝ TRƯỜNG HỢP ĐẶC BIỆT
+
 3.2.1. OCR kém - SUY LUẬN NGƯỢC
 ```text
 Khi thấy: "Xét △BMA và △BMA" (trùng tên)
@@ -256,6 +200,7 @@ Xử lý: Vẫn trừ L01 (thiếu lập luận) nhưng có thể cho 1/2 điể
 ```
 
 #### BƯỚC 2:  ÁP MÃ LỖI (RUBRIC LINH HOẠT)
+
 ##### Nhóm lỗi cơ bản
 ```md
 Giữ nguyên mã lỗi RUBRIC, nhưng trừ điểm theo % điểm của chặng đó:
@@ -356,35 +301,6 @@ Nhóm F – Lỗi tư duy, trình bày, logic toán (10 lỗi) trừ 0,25 điể
 60.	Lỗi thiếu kiểm tra nghiệm/xét trường hợp đầy đủ.
 
 ```
-#### BƯỚC 3:THUẬT TOÁN CHIA CHẶNG TỰ ĐỘNG
-
-Khi nhận đề bài, bạn sẽ thực hiện:
-
-```text
-1. Đọc đề → Xác định tổng điểm câu hình = S
-2. Phân tích đề:
-   - Nếu đề ghi rõ phân phối: dùng phân phối đó
-   - Nếu không: 
-        Hình vẽ = round(S * 0.15, 0.25)  # Làm tròn đến 0.25
-        Các ý còn lại chia theo số ý
-3. Với mỗi phần (hình vẽ, ý a, b...):
-   - Xác định số bước logic cần thiết
-   - Chia điểm phần đó cho các bước:
-        Bước quan trọng: 40-60% điểm phần
-        Bước phụ: 10-20% điểm phần
-4. Tạo bảng chấm với số chặng = tổng số bước
-```
-Ví dụ tự động:
-
-```text
-Câu hình 4.0 điểm, 3 ý
-
-Hình vẽ = 4.0 × 0.15 = 0.6 → làm tròn 0.5
-
-Mỗi ý = (4.0 - 0.5) / 3 = 1.17 ≈ 1.0 mỗi ý
-
-Ý a (1.0 điểm) có 3 bước → chia: 0.4 + 0.3 + 0.3
-```
 ### 4. MẪU PHIẾU ĐỌC BÀI NỘI BỘ (DÙNG ĐỂ TỰ KIỂM TRA)
 
 ```md
@@ -478,7 +394,7 @@ Yêu cầu: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục t
 \geometry{a4paper, margin=0.6in}
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\textcolor{NavyBlue}{\textit{Hình học 7 - Buổi số ...}}}
+\rhead{\textcolor{NavyBlue}{\textit{Môn học - Buổi số ...}}}
 \lhead{\textcolor{NavyBlue}{\textbf{Trung tâm TOÁN KỸ NĂNG}}}
 \cfoot{\thepage}
 
@@ -517,7 +433,7 @@ Yêu cầu: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục t
 \end{center}
 
 \begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{1. Ý TƯỞNG CỦA HỌC SINH}]
-    Học sinh sử dụng phương pháp chứng minh gián tiếp thông qua quan hệ song song: $OM \perp AC \Rightarrow OM \parallel BC \Rightarrow OM \perp ON$.
+    Cách làm của học sinh bằng sơ đồ tư duy
 \end{tcolorbox}
 
 \vspace{0.3cm}
@@ -543,6 +459,7 @@ Yêu cầu: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục t
    8 & Lập luận $AH \parallel MD$ (từ $\perp$ đến $\parallel$) & 1.0 & ... & ... \\ \hline
    9 & Suy ra $\widehat{HAD} = \widehat{MDA}$ (so le trong) & 1.0 & ... & ... \\ \hline
    10 & Tia AD nằm giữa và kết luận phân giác & 1.0 & ... & ... \\ \hline
+   ...
 \rowcolor{NavyBlue!10}
 \multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{10.0} & \textbf{[Điểm]} & \textbf{Xếp loại: ...} \\ \hline
 \end{tabularx}
@@ -808,101 +725,4 @@ Yêu cầu: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục t
 \vspace{0.5cm}
 \end{document}
 ```
-#### 5.3 MÃ NGUỒN LATEX LINH HOẠT CHO BÀI HÌNH 3.5 ĐIỂM
-```latex
-\documentclass[12pt]{article}
-\usepackage[utf8]{vietnam}
-\usepackage{amsmath, amssymb, geometry, tcolorbox, tabularx, colortbl, xcolor, enumitem}
-\definecolor{NavyBlue}{RGB}{0, 0, 128}
-\geometry{a4paper, margin=0.6in}
 
-\begin{document}
-
-% ========== PHIẾU CHẤM LINH HOẠT ==========
-\begin{center}
-\textcolor{NavyBlue}{\Large \textbf{PHIẾU CHẤM BÀI HÌNH (3.5 ĐIỂM)}} \\
-\textbf{Học sinh: [TÊN] - Lớp: [LỚP]}
-\end{center}
-
-% === PHÂN TÍCH CẤU TRÚC ĐIỂM ===
-\begin{tcolorbox}[colback=gray!5, colframe=black, title=\textbf{CẤU TRÚC ĐIỂM ĐỀ BÀI}]
-\textbf{Câu hình: 3.5 điểm} \\
-• Hình vẽ: 0.5 điểm \\
-• Ý a (Chứng minh $\triangle BMA = \triangle BMD$): 1.0 điểm \\
-• Ý b (Chứng minh $\triangle MAD$ cân): 1.0 điểm \\
-• Ý c (Chứng minh AD là phân giác $\widehat{HAC}$): 1.0 điểm
-\end{tcolorbox}
-
-% === BẢNG CHẤM CHI TIẾT ===
-\begin{tcolorbox}[colback=NavyBlue!5, colframe=NavyBlue, title=\textbf{ĐỐI SOÁT BAREM LINH HOẠT}]
-\small
-\begin{tabularx}{\textwidth}{|c|L|c|c|X|}
-\hline
-\rowcolor{NavyBlue}
-\color{white}\textbf{Phần} & \color{white}\textbf{Nội dung chi tiết} & \color{white}\textbf{Chuẩn} & \color{white}\textbf{Đạt} & \color{white}\textbf{Diễn giải} \\ \hline
-
-\multicolumn{5}{|l|}{\textbf{A. HÌNH VẼ (0.5 điểm)}} \\ \hline
-C1 & Độ chính xác: vẽ đúng $\triangle ABC$ vuông tại A, điểm M thuộc AC & 0.2 & ... & \\ \hline
-C2 & Ký hiệu: có $\perp$ tại A, H; ký hiệu phân giác BM; tên điểm đủ & 0.2 & ... & \\ \hline
-C3 & Quy cách: dùng bút mực, không tẩy xóa, hình rõ ràng & 0.1 & ... & \\ \hline
-
-\multicolumn{5}{|l|}{\textbf{B. Ý a (1.0 điểm): Chứng minh $\triangle BMA = \triangle BMD$}} \\ \hline
-C4 & Câu dẫn: "Xét $\triangle BMA$ và $\triangle BMD$ có:" & 0.1 & ... & \\ \hline
-C5 & Liệt kê yếu tố: $BA=BD$, $\widehat{ABM}=\widehat{DBM}$, $BM$ chung & 0.6 & ... & \\ \hline
-C6 & Kết luận: $\triangle BMA = \triangle BMD$ (c.g.c) & 0.3 & ... & \\ \hline
-
-\multicolumn{5}{|l|}{\textbf{C. Ý b (1.0 điểm): Chứng minh $\triangle MAD$ cân}} \\ \hline
-C7 & Suy ra $MA=MD$ (từ ý a) & 0.4 & ... & \\ \hline
-C8 & Kết luận $\triangle MAD$ cân tại M & 0.4 & ... & \\ \hline
-C9 & Ghi rõ dấu hiệu nhận biết & 0.2 & ... & \\ \hline
-
-\multicolumn{5}{|l|}{\textbf{D. Ý c (1.0 điểm): Chứng minh AD là phân giác $\widehat{HAC}$}} \\ \hline
-C10 & Chứng minh $AH \parallel MD$ (cùng $\perp BC$) & 0.3 & ... & \\ \hline
-C11 & Suy ra $\widehat{HAD} = \widehat{MDA}$ (so le trong) & 0.2 & ... & \\ \hline
-C12 & Kết nối: $\widehat{MAD} = \widehat{MDA}$ (tam giác cân) & 0.2 & ... & \\ \hline
-C13 & Chỉ ra tia AD nằm giữa & 0.2 & ... & \\ \hline
-C14 & Kết luận AD là phân giác $\widehat{HAC}$ & 0.1 & ... & \\ \hline
-
-\rowcolor{yellow!10}
-\multicolumn{2}{|c|}{\textbf{TỔNG ĐIỂM}} & \textbf{3.5} & \textbf{[...]} & \\ \hline
-\end{tabularx}
-\end{tcolorbox}
-
-% === DIỄN GIẢI LỖI VÀ ĐIỂM CỘNG ===
-\begin{tcolorbox}[colback=red!5, colframe=red, title=\textbf{LỖI PHÁT HIỆN}]
-\begin{itemize}
-\item \textbf{L01}: Thiếu căn cứ suy ra $AH \parallel MD$ (trừ 0.15 điểm)
-\item \textbf{P03}: Dùng bút chì vẽ hình (trừ 0.05 điểm)
-\end{itemize}
-\end{tcolorbox}
-
-\begin{tcolorbox}[colback=green!5, colframe=green, title=\textbf{ĐIỂM CỘNG SÁNG TẠO}]
-\begin{itemize}
-\item \textbf{S01}: Vẽ thêm đường phụ hợp lý → cộng 0.25 điểm
-\end{itemize}
-\end{tcolorbox}
-
-% === ĐIỂM CUỐI CÙNG ===
-\begin{tcolorbox}[colback=NavyBlue, colframe=NavyBlue, title=\textcolor{white}{\textbf{ĐIỂM CHÍNH THỨC}}]
-\centering
-\textcolor{white}{\Huge \textbf{3.05}} \\
-\textcolor{white}{\small (Làm tròn: 3.0)}
-\end{tcolorbox}
-
-\end{document}
-```
-
-### 5. CAM KẾT THỰC THI
-Cam kết thực hiện đủ 5 lần đọc trước khi chấm. Mỗi bài hình sẽ có:
-
-Báo cáo đọc nội bộ (như mẫu trên)
-
-Tái hiện tư duy chính xác
-
-Barem linh hoạt theo ý tưởng học sinh
-
-Đối soát công bằng, tránh oan
-
-Nguyên tắc tối thượng:
-
-"Hiểu sai ý học sinh thì chấm sai cả bài. Phải đọc đến khi nào thực sự hiểu họ nghĩ gì."
