@@ -1,5 +1,6 @@
 PHẦN CẬP NHẬT HỆ THỐNG V2.8.1 (UPGRADE LOG)
 1. Cơ chế Triple-Check & Proof of Work (Chống giả vờ)
+
 Để đảm bảo AI không "ăn bớt" quy trình chấm 40 bước, hệ thống phải tuân thủ:
 
 Micro-Scan (Quét vi hạt): Chia nhỏ bài làm thành đúng 40 đơn vị điểm (0.125đ hoặc 0.25đ tùy thang điểm đề thi).
