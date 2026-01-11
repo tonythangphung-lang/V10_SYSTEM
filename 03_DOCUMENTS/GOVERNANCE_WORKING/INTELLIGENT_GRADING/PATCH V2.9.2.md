@@ -75,8 +75,6 @@ bị trừ > 0.5 điểm LOGIC
 với lý do OCR-UNCERTAIN
 → BẮT BUỘC XEM LẠI
 
-👉 Trường hợp Vân Khanh là ví dụ chuẩn để kích hoạt điều khoản này.
-
 VI. CÂU LỆNH ƯU TIÊN CAO NHẤT (OVERRIDE)
 
 KHI LOGIC PHÙ HỢP – ƯU TIÊN TƯ DUY HỌC SINH.
