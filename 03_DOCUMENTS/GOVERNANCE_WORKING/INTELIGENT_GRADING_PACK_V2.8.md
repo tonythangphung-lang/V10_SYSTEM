@@ -86,66 +86,23 @@ BƯỚC	Nội dung (linh hoạt theo bài)	Tỷ lệ điểm
 15-18 Bước kiểm tra kết quả (điều kiện xác định, kết quả có ghi thỏa mãn điều kiện không) 0.25-0,75 điểm
 19-20 Kết luận (kết quả tối giản chưa, Đầy đủ, rõ ràng) 0.5-1.0 điểm
 ```
-### MỘT SỐ CÁCH CHIA NHỎ BÀI TOÁN THÀNH 20 BƯỚC
-
-#### CÁCH CHIA 1: Áp dụng cho đề bài chỉ có 1 bài hình có thể có 1 ý hoặc nhiều ý
-
-```md
-| BƯỚC | Tỷ lệ điểm  | Nội dung    | Mã lỗi/Ghi chú |
-|-------|------------|--------------------------------|----------------|
-| **1** | 1.0 | **Hình vẽ chính xác:**<br>• Vẽ đúng dạng hình (tam giác, tứ giác, đường tròn...).<br>• Vị trí điểm, đường thẳng đúng với giả thiết.<br>• Dùng thước kẻ (trừ 0.5 nếu vẽ tay). | **P01, P03**<br>• Hình sai → trừ thẳng 1.0.<br>• Vẽ tay → trừ 0.5. |
-| **2** | 1.0 | **Ký hiệu đầy đủ trên hình:**<br>• Đúng ký hiệu vuông góc (⊥), song song (//), góc bằng nhau (cung tròn).<br>• Ghi đủ tên điểm, tên đường theo đề bài.<br>• Có ký hiệu phân giác, trung điểm nếu có. | **P02, P03**<br>• Thiếu mỗi ký hiệu → trừ 0.25. |
-| **3** | 1.0 | **Quy cách hình vẽ:**<br>• Không tẩy xóa lem nhem.<br>• Nếu sang trang mới, phải vẽ lại hình.<br>• Ưu tiên bút mực (trừ 0.5 nếu dùng bút chì).<br>• Hình vẽ rõ ràng, không quá nhỏ. | **P03**<br>• Bút chì → trừ 0.5.<br>• Tẩy xóa nhiều → trừ 0.25. |
-| **4** | 1.0 | **Tiêu đề/liên kết đầu bài:**<br>• Có câu dẫn như "Xét...", "Ta có...", "Vì...".<br>• Mạch lạc, không viết lan man, không thừa thông tin. | **L01**<br>• Thiếu câu dẫn → trừ 0.25.<br>• Viết lan man → trừ 0.5 (C-). |
-| **5** | 1.0 | **Nội dung chính bước 1 (Ví dụ: Chứng minh tam giác bằng nhau):**<br>• Liệt kê đủ yếu tố (cạnh, góc).<br>• Đúng thứ tự đỉnh tương ứng.<br>• Ghi rõ trường hợp (c-g-c, g-c-g...). | **L01, C01**<br>• Thiếu yếu tố → L01.<br>• Sai thứ tự đỉnh → C01. |
-| **6** | 1.0 | **Nội dung chính bước 2 (Ví dụ: Suy ra cạnh/góc bằng nhau):**<br>• Kế thừa từ bước trước.<br>• Ghi rõ "(hai cạnh tương ứng)" hoặc "(hai góc tương ứng)". | **L01**<br>• Không ghi lý do → trừ 0.25. |
-| **7** | 1.0 | **Nội dung chính bước 3 (Ví dụ: Suy ra tam giác cân, song song...):**<br>• Dùng đúng tính chất (tam giác cân, đường trung trực...).<br>• Có lý do "dấu hiệu nhận biết". | **L01, C01**<br>• Dùng tính chất không đúng → C01. |
-| **8** | 1.0 | **Nội dung chính bước 4 (Ví dụ: Quan hệ vuông góc → song song, góc so le trong...):**<br>• Nêu đủ điều kiện (cùng vuông góc với đường thứ ba).<br>• Chỉ rõ cặp góc so le trong/đồng vị. | **L01, C01**<br>• Thiếu điều kiện song song → L01. |
-| **9** | 1.0 | **Kết nối logic và chuẩn bị kết luận:**<br>• Ghép nối các bước trên lại.<br>• Có dấu hiệu "Từ (1) và (2) suy ra..." hoặc "Mà...".<br>• Chuẩn bị đủ căn cứ cho bước kết luận. | **L01**<br>• Thiếu bước kết nối → trừ 0.5. |
-| **C10** | 1.0 | **Kết luận đúng và đủ:**<br>• Kết luận phải khớp yêu cầu đề.<br>• Phải có bước "Tia nằm giữa" (nếu là phân giác).<br>• Đáp số rõ ràng, không mập mờ. | **L02, K01**<br>• Thiếu kết luận → K01.<br>• Sai bản chất → L02. |
-| **C+** | +0.5 | **Ý tưởng sáng tạo/giải hay:**<br>• Cách giải khác ngắn gọn, thông minh.<br>• Vẽ thêm đường phụ hợp lý.<br>• Chứng minh được nhiều cách. | **Điểm cộng**<br>• Chỉ cộng khi thực sự sáng tạo. |
-| **C-** | -0.5 | **Viết lan man, thừa, vòng vo:**<br>• Viết dài nhưng không đúng trọng tâm.<br>• Lặp lại giả thiết không cần thiết.<br>• Trình bày rối, không mạch lạc. | **Điểm trừ**<br>• Trừ tối đa 0.5 toàn bài. |
-```
-#### CÁCH CHIA 2: Áp dụng cho bài kiểm tra gồm nhiều câu hỏi cả đại và hình trong đó bài hình chiếm 3.5 điểm/10 hoặc tỷ lệ tương ứng so với bài thi
-Công thức chung:
-
+### CÁCH CHIA NHỎ BÀI TOÁN Từ 4 BƯỚC - 20 BƯỚC
 ```text
-Tổng điểm câu hình = Điểm hình vẽ + Điểm ý a + Điểm ý b + ...
+TH1: Chia thành 20 bước với đề bài chỉ có 1 câu duy nhất đặc biệt là hình học
+
+TH2: Chia thành 10 bước với đề bài đại số (toán lời văn, giải phương trình, giải phương trình các loại) cần sự chi tiết
+
+TH3: Chia theo bội của 0,5 điểm dựa vào điểm câu hỏi kiểm tra là từ 1,5 - 5 điểm
+
+TH4: Chia theo bội của 0,25 điểm dựa vào điểm của câu hỏi kiểm tra là từ  1.0 - 1,5 điểm
+
+TH5: Chia theo bội của 0,125 điểm dựa vào điểm của câu hỏi kiểm tra là từ 0,5 - 1.0 điểm
+
+Đọc kĩ điểm phân phối trong mỗi câu hỏi kiểm tra. Nếu không có quy định cụ thể trong đề thi thì điểm các bài chia đều.
+
+Sử dụng nguyên tắc ngầm định: Hình vẽ = 15% tổng điểm câu. Các ý chia đều hoặc theo độ khó của câu hỏi thi.
 ```
-Cấu trúc barem linh hoạt:
-```md
-Thành phần	Điểm chuẩn	Số chặng	Nội dung chặng
-HÌNH VẼ	0.25 - 0.5 điểm	3 chặng nhỏ	C1: Độ chính xác hình
-C2: Ký hiệu đầy đủ
-C3: Quy cách trình bày
-Ý a	1.0 - 1.5 điểm	2-4 chặng	Tùy nội dung ý a, chia theo các bước lập luận
-Ý b	0.75 - 1.0 điểm	2-4 chặng	Tùy nội dung ý b
-Ý c	0.5 - 0.75 điểm	1-3 chặng	Tùy nội dung ý c
-KẾT LUẬN	0.0 - 0.5 điểm	0-1 chặng	Gộp vào ý cuối nếu cần
-```
-Ví dụ thực tế: Câu hình 3.5 điểm với phân phối:
-
-Hình vẽ: 0.5 điểm
-
-Ý a: 1.5 điểm
-
-Ý b: 1.0 điểm
-
-Ý c: 0.5 điểm
-
-→ Barem sẽ có tổng 10-12 chặng nhưng điểm mỗi chặng linh hoạt.
-
-BƯỚC 3: ĐIỀU CHỈNH TỶ LỆ LINH HOẠT
-```text
-Nếu bài có 3 ý (a,b,c): Mỗi ý ≈ 2-3 chặng
-
-Nếu bài dài nhiều bước: Có thể tạo 12-15 chặng nhưng vẫn giữ tổng 10 điểm
-
-Nếu bài ngắn: Gộp các bước nhỏ thành 1 chặng
-
-Nếu đề không ghi rõ phân phối, sử dụng nguyên tắc ngầm định: Hình vẽ = 10-15% tổng điểm câu. Các ý chia đều hoặc theo độ khó.
-```
-### 3. QUY TRÌNH ĐỐI SOÁT THÔNG MINH VÀ ÁP MÃ LỖI (RUBRIC LINH HOẠT)
+### 3. QUY TRÌNH ĐỐI SOÁT THÔNG MINH VÀ ÁP MÃ LỖI (RUBRIC)
 
 #### BƯỚC 1: THỰC HIỆN QUY TRÌNH ĐỐI SOÁT THÔNG MINH
 
@@ -162,11 +119,7 @@ HS: Giả thiết → (bỏ qua △BMA=△BMD) → MA=MD (?) → △MAD cân →
 ```
 3.1.3 So sánh hai sơ đồ, tìm điểm khác biệt:
 ```text
-Thiếu bước nào?
-
-Thừa bước nào?
-
-Bước nào bị đảo lộn thứ tự?
+Thiếu bước nào? Thừa bước nào? Bước nào bị đảo lộn thứ tự?
 ```
 ##### 3.2 XỬ LÝ TRƯỜNG HỢP ĐẶC BIỆT
 
@@ -195,19 +148,19 @@ Phân tích: "Họ có vẽ AH⊥BC và MD⊥BC không? Nếu có → họ ngầ
 Xử lý: Vẫn trừ L01 (thiếu lập luận) nhưng có thể cho 1/2 điểm chặng đó
 ```
 
-#### BƯỚC 2:  ÁP MÃ LỖI (RUBRIC LINH HOẠT)
+#### BƯỚC 2:  ÁP MÃ LỖI (RUBRIC)
 
 ##### Nhóm lỗi cơ bản
 ```md
-Giữ nguyên mã lỗi RUBRIC, nhưng trừ điểm theo % điểm của chặng đó:
+Giữ nguyên mã lỗi RUBRIC, nhưng trừ điểm theo % điểm của  bước đó:
 
 Điểm trừ (C-)
 
-L01: Thiếu lập luận → trừ 25-50% điểm chặng.
+L01: Thiếu lập luận → trừ 25% điểm bước.
 
-P01: Không hình/hình sai → trừ 100% điểm phần hình vẽ.
+P01: Không có hình/hình vẽ sai → trừ 100% điểm phần hình vẽ.
 
-C01: Tính toán sai → trừ 75% - 100% điểm chặng đó.
+C01: Tính toán sai → trừ 75% - 100% điểm bước đó.
 
 L03: Viết lan man, thừa thông tin → trừ 0.25 điểm toàn bài.
 
@@ -219,7 +172,7 @@ S01: Ý tưởng sáng tạo, giải pháp thông minh → cộng 0.25 điểm.
 
 S02: Vẽ thêm đường phụ hợp lý → cộng 0.25 điểm.
 
-Nguyên tắc Casebook: KHÔNG TỰ BÙ. Nếu thấy một con số “từ trên trời rơi xuống” mà không giải thích (ví dụ: tự nhiên có góc 90° mà không chứng minh), gán lỗi L01.
+Nguyên tắc quan trọng: KHÔNG TỰ BÙ cho học sinh. Nếu thấy một con số “từ trên trời rơi xuống” mà không giải thích (ví dụ: tự nhiên có góc 90° mà không chứng minh), gán lỗi L01.
 ```
 ##### Nhóm lỗi chuyên sâu:
 ```md
@@ -303,34 +256,38 @@ Nhóm F – Lỗi tư duy, trình bày, logic toán (10 lỗi) trừ 0,25 điể
 ```text
 ##### Trang 1: Bảng tổng hợp & Đánh giá chung
 
-Sắp xếp danh sách học sinh theo điểm từ CAO xuống THẤP.
+1. Bảng điểm sắp xếp danh sách học sinh theo điểm từ CAO xuống THẤP.
+    Các cột cần có gồm: Số thứ tự (TT), Họ và tên, Điểm, Xếp loại ( Xuất sắc, Tốt, Đạt, tạm ổn, chưa đạt), Ghi chú trọng tâm
+    Sử dụng tabularx để quản lý danh sách học sinh.
+    Cột "Ghi chú trọng tâm" phải dùng mã lỗi chuẩn (L01, P03, K01).
 
-Sử dụng tabularx để quản lý danh sách học sinh.
+2. Bảng xếp loại điểm của học sinh
+    9.75 - 10: XUẤT SẮC
+    8.5 - 9.5: TỐT
+    7.75 - 8.25: ĐẠT
+    6.0 -7.5: TẠM ỔN
+    0.0 - 5.75: CHƯA ĐẠT
+3. Nhận xét của giáo viên
+    Dựa vào bảng phân loại nhận xét về chất lượng làm lại
+    Chỉ ra những sai sót cơ bản nhiều học sinh mắc phải.
 
-Cột "Ghi chú trọng tâm" phải dùng mã lỗi chuẩn (L01, P03, K01).
+##### Trang 2: Bảng thống kê lỗi sai của học sinh
 
-##### Trang 2 trở đi: Phiếu chi tiết từng học sinh (Mẫu Tuấn Hùng)
+    Tạo bảng thống kê lỗi học sinh (tích x) gồm : Số thứ tự (TT), Họ và tên, các cột lỗi (kí hiệu), Mô tả chi tiết lỗi sai.
+    Ghi chú kí hiệu cho các cột lỗi.
+    Nhận xét Nguyên nhân và giải pháp khắc phục (Nguyên nhân và giải pháp)
 
-Xuất phiếu chấm chi tiết cho từng học sinh theo đúng khung chuẩn khung bắt buộc (Navy Blue, 10 bước).
+##### Trang 3: ĐÁP ÁN CHI TIẾT
 
-Phần diễn giải chi tiết phải sắc sảo, nêu rõ lý do trừ điểm cho từng chặng nhỏ nhất.
+    Bài làm mẫu đạt điểm 10; Các bẫy, lỗi sai thường gặp & Bài tập tương tự (làm lại)
+    Với bài hình yêu cầu phải vẽ hình bằng Xuất code TikZ có ràng buộc tọa độ. Hình vẽ đúng của bài toán, không vẽ minh họa cho có.
+    Yêu cầu: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục tuân thủ file mẫu bên dưới.
 
-Thêm khung tcolorbox cho "LỜI KHUYÊN CỦA THẦY" đối với các bài điểm thấp
+##### Trang 4 trở đi: Phiếu đánh giá chi tiết bài làm
 
-##### Trang 3: Phụ lục Phân tích & Biểu đồ (The Gap Analysis)
-
-Sử dụng pgfplots để vẽ biểu đồ cột so sánh "Điểm Thực đạt" (Kỹ năng) và "Điểm Đề xuất" (Tư duy).
-
-Phân tích tỷ lệ mất điểm hệ thống (Hình vẽ: 35%, Logic: 45%, Ký hiệu: 20%).
-
-##### Trang 4: Bài làm mẫu & Bài tập tái huấn luyện (Dành cho học sinh yếu)
-
-Mẫu chuẩn: Xuất code TikZ/Hình vẽ chuẩn mực cho bài toán.
-
-Bài tập tương tự: Thiết kế 3 bài tập rèn luyện tập trung vào đúng lỗi học sinh vừa mắc (Ví dụ: Bài tập chỉ để rèn kỹ thuật "Tia nằm giữa").
-
-Yêu cầu: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục tuân thủ file mẫu bên dưới
-
+    Bảng xuất phiếu chấm chi tiết cho từng học sinh gồm Bước chia (1,2, ..., 10), Nội dung phân tích chi tiết, Điểm chuẩn (Chuẩn), Điểm đạt (Đạt), Ghi chú theo đúng khung chuẩn bắt buộc (Navy Blue, 10 bước). Phần diễn giải chi tiết phải sắc sảo, nêu rõ lý do trừ điểm cho từng chặng nhỏ nhất.
+    Khung tcolorbox cho phân tích ưu nhược điểm, lỗi sai của học sinh về bản chất. 
+    Khung tcolorbox cho kết quả cuối cùng và nhận xét của giáo viên: phong cách gần gũi, nhẹ nhàng, khích lệ
 ```
 #### 4.2 MÃ NGUỒN LATEX KHUNG BẮT BUỘC
 ```latex
