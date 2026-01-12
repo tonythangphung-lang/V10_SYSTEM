@@ -598,13 +598,37 @@ Yêu cầu: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục t
 
 #### 5.2 MÃ NGUỒN LATEX KHUNG BẮT BUỘC
 ```latex
-\documentclass[12pt]{article}
-\usepackage[utf8]{vietnam}
-\usepackage{amsmath, amssymb, amsthm, geometry, tcolorbox, tabularx, fancyhdr, colortbl, xcolor, enumitem, pgfplots, tikz}
-\pgfplotsset{compat=1.18}
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath, amssymb, xcolor, colortbl, tabularx, tcolorbox, enumitem}
+\usepackage[left=1.5cm,right=1.5cm,top=2.5cm,bottom=2cm]{geometry} % Chừa lề trên rộng cho Header
 
+% ========== ĐỊNH NGHĨA HEADER TỰ ĐỘNG CHO TẤT CẢ CÁC TRANG ==========
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % Xóa sạch các cài đặt mặc định
+\renewcommand{\headrulewidth}{1pt} % Độ dày đường kẻ dưới header
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBlue}\leaders\hrule height \headrulewidth\hfill}}
+
+% Giữ nguyên màu NavyBlue đã thống nhất
 \definecolor{NavyBlue}{RGB}{0, 0, 128}
+\definecolor{ForestGreen}{RGB}{34, 139, 34}
+\definecolor{DarkRed}{RGB}{150, 0, 0}
 \definecolor{LightGray}{RGB}{245, 245, 245}
+
+\fancyhead[L]{\textbf{\textcolor{NavyBlue}{Trung tâm TOÁN KỸ NĂNG}}}
+\fancyhead[R]{\small \textit{\textcolor{NavyBlue}{Toán 7 - Buổi 21: Ứng dụng Dãy tỉ số bằng nhau}}}
+% ==================================================================
+
+
+
+
+
+
+
+
+
 
 \geometry{a4paper, margin=0.6in}
 \pagestyle{fancy}
@@ -629,15 +653,165 @@ Yêu cầu: Bản PDF xuất ra phải có giao diện, màu sắc, bố cục t
     \end{itemize}
 \end{tcolorbox}
 
+\begin{document}
+
 \begin{center}
+    \textcolor{NavyBlue}{\Large \textbf{TỔNG HỢP ĐIỂM KIỂM TRA LỚP 7B2}} \\
+    \vspace{0.2cm}
+    \textcolor{NavyBlue}{\textbf{CHUYÊN ĐỀ: DÃY TỈ SỐ BẰNG NHAU}} \\
+\end{center}
+\vspace{0.3cm}
+% --- BẢNG ĐIỂM CHI TIẾT ---
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
 \begin{tabularx}{\textwidth}{|c|l|c|l|X|}
 \hline
 \rowcolor{NavyBlue}
 \color{white}\textbf{TT} & \color{white}\textbf{Họ và Tên} & \color{white}\textbf{Điểm} & \color{white}\textbf{Xếp loại} & \multicolumn{1}{c|}{\color{white}\textbf{Ghi chú trọng tâm}} \\ \hline
-01 & [Họ tên] & [Điểm] & [Xếp loại] & [Ghi chú ngắn] \\ \hline
-... & ... & ... & ... & ... \\ \hline
+01 & Quang Lâm & 10.0 & Xuất sắc & Bài làm mẫu mực, trình bày chuẩn. \\ \hline
 \end{tabularx}
 \end{center}
+\vspace{0.3cm}
+% --- THỐNG KÊ (Đảm bảo độ rộng 100% văn bản để không bị lệch) ---
+\noindent
+\begin{tabularx}{\textwidth}{|c|c|c|X|}
+\hline
+\rowcolor{NavyBlue}
+\color{white}\textbf{Xếp loại} & \color{white}\textbf{Số lượng} & \color{white}\textbf{Tỷ lệ (\%)} & \multicolumn{1}{c|}{\color{white}{\textbf{Học sinh biểu tiêu}}} \\ \hline
+Xuất sắc (9.5 $\rightarrow$ 10) & 5 & 55.6\% & Quang Lâm, Thanh Bình, Tuấn Vinh... \\ \hline
+Giỏi (8.0 $\rightarrow$ 9.25) & 3 & 33.3\% & Tuấn Kiệt, Minh Hạnh, Xuân Nghi. \\ \hline
+Khá (6.5 $\rightarrow$ 7.75) & 1 & 11.1\% & Bảo Trâm. \\ \hline
+\end{tabularx}
+\vspace{0.4cm}
+% --- NHẬN XÉT CHUYÊN MÔN (Đã căn chỉnh cân đối bằng khung tcolorbox) ---
+\begin{tcolorbox}[colframe=NavyBlue, colback=white, title=\textbf{NHẬN XÉT CỦA GIÁO VIÊN}]
+\small
+\textbf{1. Ưu điểm:} 
+\textbf{2. Lỗi trọng tâm cần tránh:}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Lỗi Điều kiện:} Nhầm lẫn điều kiện hình học ($x > 0$) sang ($\mathbb{N}^*$) hoặc ($\ge 0$).
+    \item \textbf{Lỗi Đơn vị:} Thiếu đơn vị gọi ẩn và ghi đơn vị vào các bước giải phương trình.
+    \item \textbf{Lỗi Trình bày:} Thiếu bước đối chiếu (TMĐK) sau khi tìm giá trị ẩn.
+\end{itemize}
+\end{tcolorbox}
+\vspace{0.4cm}
+\noindent
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+    & \small \textit{Hà Nội, ngày 12 tháng 01 năm 2026} \\
+    & \textbf{Giáo viên bộ môn} \\
+    \vspace{1cm} & \\
+    & \textbf{..........................................} \\
+    & \textit{(Ký và ghi rõ họ tên)}
+\end{tabularx}
+%=========== THỐNG KÊ LỖI HỌC SINH MẮC PHẢI ======================
+%=================== BẢNG THỐNG KÊ LỖI =========================
+\newpage
+\begin{center}
+    {\Large \textbf{\textcolor{NavyBlue}{BẢNG THỐNG KÊ LỖI SAI CỦA HỌC SINH}}} \\
+    \vspace{0.2cm}
+    \small \textit{(Giáo viên rà soát dựa trên 10 bước quy chuẩn)}
+\end{center}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.4}
+\noindent
+\begin{tabularx}{\textwidth}{|c|p{3.5cm}|c|c|c|X|}
+\hline
+\rowcolor{NavyBlue}
+\color{white}\textbf{TT} & \multicolumn{1}{c|}{\color{white}\textbf{Họ và Tên}} & \color{white}\textbf{Lỗi ĐK} & \color{white}\textbf{Lỗi ĐV} & \color{white}\textbf{Lỗi Logic} & \multicolumn{1}{c|}{\color{white}\textbf{Mô tả chi tiết lỗi sai}} \\ \hline
+01 & Quang Lâm & & & & Bài làm hoàn hảo, không có lỗi. \\ \hline
+\end{tabularx}
+\vspace{0.3cm}
+\begin{tcolorbox}[colframe=NavyBlue, colback=white, title=\textbf{GHI CHÚ KÝ HIỆU}]
+\small
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Lỗi ĐK:} Sai hoặc thiếu điều kiện ẩn chính ($x,y,z$) hoặc ẩn phụ ($k$).
+    \item \textbf{Lỗi ĐV:} Thiếu đơn vị ở kết quả/gọi ẩn hoặc ghi đơn vị sai quy định vào phương trình.
+    \item \textbf{Lỗi Logic:} Thiếu bước đối chiếu (TMĐK) hoặc trình bày các bước không theo trình tự.
+\end{itemize}
+\end{tcolorbox}
+\vspace{0.3cm}
+% --- KHUNG PHÂN TÍCH SÂU ---
+\begin{tcolorbox}[colframe=NavyBlue, colback=white, title=\textbf{NGUYÊN NHÂN \& GIẢI PHÁP}]
+\small
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Về tư duy:} Một số học sinh vẫn làm toán theo bản năng, chưa chú trọng vào tính chặt chẽ của logic hình học (độ dài luôn phải dương và là số thực).
+    \item \textbf{Về kỹ năng:} Việc đưa đơn vị vào phương trình là thói quen xấu cần bỏ ngay để tránh làm rối biểu thức và sai lệch bản chất đại số.
+    \item \textbf{Giải pháp:} Yêu cầu các em làm lại các bước trình bày theo đúng khuôn mẫu 10 bước đã thống nhất trong phiếu đánh giá chi tiết.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{1cm}
+\begin{center}
+    \textit{"Sửa lỗi sai là cách nhanh nhất để đạt tới sự hoàn hảo."}
+\end{center}
+
+% ========== MỤC 3: BÀI TẬP MẪU ĐẠT ĐIỂM 10 ==========
+\newpage
+\begin{center}
+    {\Large \textbf{\textcolor{NavyBlue}{ĐÁP ÁN CHI TIẾT ĐỀ KIỂM TRA}}} \\
+\end{center}
+\begin{tcolorbox}[colback=white, colframe=NavyBlue, title=\textbf{ĐỀ BÀI KIỂM TRA BUỔI SỐ 21}]
+\begin{itemize}[leftmargin=*]
+
+    \textbf{Bài toán:} \\
+    Một khúc gỗ có dạng hình hộp chữ nhật có các kích thước chiều cao, chiều rộng và chiều dài lần lượt tỉ lệ với các số $2; 3; 6$.
+    
+    \vspace{0.5cm}
+    Biết rằng tổng diện tích tất cả các mặt (diện tích toàn phần) của khúc gỗ đó bằng $288 \, dm^2$.
+    
+    \vspace{0.5cm}
+    \textbf{Yêu cầu:} \\
+    Em hãy tính thể tích của khúc gỗ nêu trên.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white, colframe=NavyBlue, title=\textbf{BÀI GIẢI MẪU ĐẠT ĐIỂM 10}]
+\begin{itemize}[leftmargin=*]
+
+\begin{description}[leftmargin=2cm, labelsep=0.3cm, itemsep=0.4em] % Khoảng cách vừa phải
+    \item[\textbf{\textcolor{NavyBlue}{Bước 1:}}] Gọi chiều cao, chiều rộng, chiều dài lần lượt là $a, b, c$ ($dm$; điều kiện $a, b, c > 0$).
+    \item[\textbf{\textcolor{NavyBlue}{Bước 2:}}] Theo đề bài: $\frac{a}{2} = \frac{b}{3} = \frac{c}{6}$. Đặt $\frac{a}{2} = \frac{b}{3} = \frac{c}{6} = k$ (với $k > 0$).
+\end{description}
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{0.3cm}
+
+% ========== MỤC 4: CÁC BẪY VÀ LỖI SAI CẦN TRÁNH ==========
+\begin{tcolorbox}[colback=white, colframe=NavyBlue, title=\textbf{CÁC BẪY VÀ LỖI SAI HỌC SINH THƯỜNG MẮC}]
+\small
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Bẫy công thức diện tích:} Nhầm giữa diện tích xung quanh (4 mặt) hoặc nửa diện tích (3 mặt) với diện tích toàn phần (6 mặt). Công thức đúng phải có hệ số 2.
+    \item \textbf{Lỗi bậc của hằng số k:} Khi nhân hai kích thước (VD: $a \cdot b$), học sinh thường ghi $2k \cdot 3k = 6k$. Đây là lỗi \textbf{mất biến bậc 2} ($k^2$), dẫn đến tìm $k$ sai.
+    \item \textbf{Lỗi đơn vị:} Quên không đổi đơn vị hoặc ghi đơn vị thể tích là $dm^2$ thay vì $dm^3$.
+    \item \textbf{Lỗi lập luận:} Không đặt điều kiện cho ẩn ($a, b, c > 0$) dẫn đến không loại được giá trị $k = -2$.
+\end{itemize}
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 % ========== TRANG 2+: PHIẾU CHI TIẾT TỪNG HS ==========
 \newpage
