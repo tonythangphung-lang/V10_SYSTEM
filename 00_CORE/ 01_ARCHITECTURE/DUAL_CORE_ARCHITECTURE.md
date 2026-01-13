@@ -15,7 +15,7 @@ Tránh lộ công nghệ lõi
 Triết lý: Giống đối thủ ở bề ngoài – khác hoàn toàn ở lõi bên trong.
 
 ## 2. Sơ đồ tổng thể (logic)
-'''yaml
+```yaml
 
 [ INPUT (Image / Submission) ]
               |
