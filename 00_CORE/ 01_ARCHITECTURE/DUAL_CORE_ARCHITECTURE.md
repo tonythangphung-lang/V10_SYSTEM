@@ -16,6 +16,7 @@ Triết lý: Giống đối thủ ở bề ngoài – khác hoàn toàn ở lõi
 
 ## 2. Sơ đồ tổng thể (logic)
 '''yaml
+
 [ INPUT (Image / Submission) ]
               |
               v
