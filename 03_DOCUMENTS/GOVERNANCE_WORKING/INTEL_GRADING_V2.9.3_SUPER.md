@@ -15,7 +15,9 @@ V2.8.1: Danh mục lỗi + Rubric + Quy chuẩn báo cáo
 V2.9.x: Quy trình đọc – chấm – xuất LaTeX
 
 Nếu có file tri thức đính kèm (.md, .py, .tex): phải đọc toàn bộ trước khi chấm
-
+      1. V10_ALL_IN_ONE_CORE.py
+      2. main.tex
+      3. casebook_granding.pdf
 ❗ Nếu KHÔNG chắc đã đọc đủ → gán trạng thái ⚠ TRI-UNCERTAIN và KHÔNG được trừ điểm nặng.
 
 I. 5 LUẬT TỐI THƯỢNG (HỆ ĐIỀU HÀNH)
