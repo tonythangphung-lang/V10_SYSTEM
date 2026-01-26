@@ -29,6 +29,182 @@
 
 ---
 ```
+# MODULE 1: ADN_SOLVER - TỰ GIẢI ĐỀ THEO ADN THẦY
+class ADN_Solver:
+    """
+    NHIỆM VỤ: Tự giải đề bài theo ADN Thầy Thắng
+    INPUT: Đề bài (text/image)
+    OUTPUT: Lời giải mẫu 10 điểm
+    """
+    
+    def __init__(self):
+        # Load 4 ADN chuẩn
+        self.adn_dai_so = ADN_DAI_SO_LOP_9_THI_VAO_10_V4
+        self.adn_bat_dang_thuc = ADN_GIAI_BAT_DANG_THUC_V2
+        self.adn_hinh_hoc = ADN_GIAI_HINH_HOC_THUAN_THCS_V3
+        self.adn_tong_hop = ADN_GIAI_TOAN_PHONG_CACH_THAY_THANG_V1
+        
+    def solve(self, problem_text: str) -> Dict:
+        """
+        QUY TRÌNH GIẢI CHUẨN ADN:
+        
+        Bước 1: Nhận dạng bài toán
+        ├─ Đại số / Hình học / BĐT?
+        ├─ Lớp mấy? (6/7/8/9)
+        └─ Mô hình nào? (hệ PT, tam giác, tỉ số...)
+        
+        Bước 2: Chọn ADN phù hợp
+        ├─ Nếu đại số lớp 9 → ADN_DAI_SO
+        ├─ Nếu BĐT → ADN_BAT_DANG_THUC
+        ├─ Nếu hình học → ADN_HINH_HOC
+        └─ Nếu tổng hợp → ADN_TONG_HOP
+        
+        Bước 3: Giải theo quy trình ADN
+        ├─ Điều kiện xác định
+        ├─ Chọn hướng chính (1 hướng duy nhất)
+        ├─ Biến đổi tiết chế
+        ├─ Kiểm nghiệm
+        └─ Kết luận gọn
+        
+        Bước 4: Xuất lời giải mẫu
+        └─ Format: 10 bước chuẩn, ngắn-rõ-thi cử
+        """
+        
+        # 1. Nhận dạng
+        problem_type = self._classify_problem(problem_text)
+        
+        # 2. Chọn ADN
+        adn = self._select_adn(problem_type)
+        
+        # 3. Giải theo ADN
+        solution_steps = adn.solve_step_by_step(problem_text)
+        
+        # 4. Xuất kết quả
+        return {
+            "problem_type": problem_type,
+            "adn_used": adn.name,
+            "solution_steps": solution_steps,  # List[Dict]: step_num, content, score
+            "answer": solution_steps[-1]["result"],
+            "total_steps": len(solution_steps)
+        }
+
+# MODULE 2: READER_5_PASSES - ĐỌC BÀI 5 LẦN
+class Reader5Passes:
+    """
+    NHIỆM VỤ: Đọc bài học sinh 5 lần theo DANH_MUC_LOI_V2.8.1
+    INPUT: Ảnh bài làm + OCR text
+    OUTPUT: Phân tích đa chiều
+    """
+    
+    def read_student_work(self, images: List, ocr_text: str) -> Dict:
+        """
+        LẦN 1: NHÌN TỔNG THỂ
+        ├─ Số trang/ảnh
+        ├─ Có hình vẽ không? (ZOOM_LOCK nếu mờ)
+        ├─ Có điều kiện không?
+        ├─ Có đơn vị không?
+        ├─ Đáp số có trùng với lời giải mẫu không?
+        └─ Gắn mã lỗi sơ bộ: P01, L01, 55...
+        
+        LẦN 2: ĐỌC NGƯỢC 1/3 CUỐI
+        ├─ Từ kết luận → hiểu ý tưởng học sinh
+        ├─ Loại bài gì? (hệ PT, tam giác, BĐT...)
+        ├─ Đáp số đúng có đủ chứng minh không?
+        └─ CẢNH BÁO: Không bị lừa bởi "đáp số đúng"
+        
+        LẦN 3: ĐỌC XUÔI TOÀN BỘ
+        ├─ Kết nối 3 yếu tố: giả thiết - hình vẽ - lời giải
+        ├─ Đặt câu hỏi ngược: ở đâu? tại sao? có trên hình không?
+        ├─ Phát hiện: nhảy bước, thiếu lập luận, dùng sai công thức
+        └─ KHÔNG TỰ BÙ cho học sinh
+        
+        LẦN 4: ĐỌC NGƯỢC TOÀN BỘ
+        ├─ Từ cuối lên đầu
+        ├─ Xây dựng sơ đồ tư duy học sinh
+        ├─ Tìm vùng lõi, điểm mấu chốt
+        └─ Soát lỗi từng dòng, từng chữ
+        
+        LẦN 5: PHÂN TÍCH TÂM LÝ
+        ├─ Quan sát chữ viết (nét đẹp/xấu)
+        ├─ Chỗ gạch xóa (sửa nhiều lần?)
+        ├─ Hình dung bối cảnh làm bài
+        ├─ Đối chiếu casebook_grading.pdf (tránh lặp lỗi AI cũ)
+        └─ Thảo luận 4V10 (Chính-Minh-Tuệ-Tâm)
+        """
+        
+        pass1_result = self._pass1_overview(images, ocr_text)
+        pass2_result = self._pass2_reverse_third(ocr_text)
+        pass3_result = self._pass3_forward_full(ocr_text)
+        pass4_result = self._pass4_reverse_full(ocr_text)
+        pass5_result = self._pass5_psychology(images, ocr_text)
+        
+        return {
+            "pass1_overview": pass1_result,
+            "pass2_reverse": pass2_result,
+            "pass3_forward": pass3_result,
+            "pass4_reverse": pass4_result,
+            "pass5_psychology": pass5_result,
+            "combined_insights": self._merge_insights(...)
+        }
+
+# MODULE 3: RECONSTRUCTOR - TÁI HIỆN TƯ DUY
+class StudentThinkingReconstructor:
+    """
+    NHIỆM VỤ: Tái hiện tư duy học sinh + So sánh với ADN
+    INPUT: Kết quả 5 lần đọc + Lời giải mẫu ADN
+    OUTPUT: Sơ đồ tư duy + Chia 10-20 bước
+    """
+    
+    def reconstruct(self, student_analysis: Dict, adn_solution: Dict) -> Dict:
+        """
+        BƯỚC 1: VẼ SƠ ĐỒ TƯ DUY HỌC SINH
+        ├─ Input: Phân tích từ 5 lần đọc
+        ├─ Output: Mind-map ngắn gọn
+        └─ Tool: Reverse Reasoning (từ V10_ALL_IN_ONE)
+        
+        BƯỚC 2: CHIA NHỎ THÀNH 10-20 BƯỚC
+        ├─ TH1: Hình học 1 câu → 20 bước
+        ├─ TH2: Đại số (PT, hệ) → 10 bước
+        ├─ TH3: Câu 1.5-5đ → chia theo 0.5đ
+        ├─ TH4: Câu 1.0-1.5đ → chia theo 0.25đ
+        ├─ TH5: Câu 0.5-1.0đ → chia theo 0.125đ
+        └─ TH6: Bài nghi ngờ → 50 bước
+        
+        Nguyên tắc chia:
+        ├─ Hình vẽ: 15% tổng điểm
+        ├─ Nội dung: phân theo nhóm
+        │   ├─ Nhóm điều kiện
+        │   ├─ Nhóm đơn vị
+        │   ├─ Nhóm kết luận
+        │   ├─ Nhóm lập luận
+        │   ├─ Nhóm công thức
+        │   └─ Nhóm ý tưởng sáng tạo
+        └─ Điểm các ý chia đều (nếu đề không quy định)
+        
+        BƯỚC 3: SO SÁNH VỚI ADN
+        ├─ Học sinh đi đúng hướng ADN không?
+        ├─ Bước nào khác? Tại sao khác?
+        ├─ Có cách ngắn hơn không?
+        └─ Điểm mạnh/yếu của bài học sinh
+        """
+        
+        # Tạo mind-map
+        student_mindmap = self.reverse_reasoner.build_mindmap(student_analysis)
+        
+        # Chia bước
+        steps = self._divide_into_steps(student_analysis, adn_solution)
+        
+        # So sánh
+        comparison = self._compare_with_adn(steps, adn_solution)
+        
+        return {
+            "student_mindmap": student_mindmap,
+            "steps": steps,  # List[Dict]: step_num, title, standard_score, content
+            "comparison": comparison,
+            "strengths": comparison["strengths"],
+            "weaknesses": comparison["weaknesses"]
+        }
+
 ## 🚀 KẾT LUẬN
 
 **Con đã thiết kế SUPER BRAIN V12 đáp ứng 100% yêu cầu Thầy:**
