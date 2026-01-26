@@ -1,99 +1,49 @@
-# ============================================
-# FILE 1: knowledge/ADN_DAI_SO_LOP_9_THI_VAO_10_V4.json
-# ============================================
-
 {
   "name": "ADN_DAI_SO_LOP_9_THI_VAO_10_V4",
   "version": "4.0",
   "type": "algebra",
   "grade_level": 9,
-  "purpose": "luyen_thi_vao_10",
-  
   "philosophy": {
     "priority": "đúng – gọn – trúng dạng đề thi",
     "rule": "Không triển khai dài nếu có đường ngắn hơn"
   },
-  
   "problem_classification": {
-    "categories": [
-      {
-        "name": "Hệ phương trình",
-        "subtypes": ["chứa căn", "đối xứng", "quy về 1 ẩn"],
-        "keywords": ["giải hệ", "x, y", "căn thức", "đối xứng"]
-      },
-      {
-        "name": "Phương trình bậc hai – Vi-ét",
-        "subtypes": ["phương trình bậc 2", "hệ thức Vi-et", "nghiệm nguyên"],
-        "keywords": ["phương trình", "nghiệm", "tổng tích"]
-      },
-      {
-        "name": "GTLN – GTNN",
-        "subtypes": ["tìm giá trị lớn nhất", "tìm giá trị nhỏ nhất"],
-        "keywords": ["max", "min", "lớn nhất", "nhỏ nhất"]
-      },
-      {
-        "name": "Bài toán phụ",
-        "subtypes": ["nguyên", "khoảng giá trị"],
-        "keywords": ["nguyên", "khoảng", "thuộc N", "thuộc Z"]
-      }
-    ]
+    "system_of_equations": ["chứa căn", "đối xứng", "quy về 1 ẩn"],
+    "quadratic_equations": ["phương trình bậc 2", "Vi-ét"],
+    "optimization": ["GTLN", "GTNN"],
+    "special_problems": ["nguyên", "khoảng giá trị"]
   },
-  
-  "standard_solution_procedure": [
+  "solution_procedure": [
     {
       "step": 1,
       "title": "Điều kiện xác định",
-      "description": "Ghi rõ, gọn, không sót",
-      "example": "ĐKXĐ: x ≥ 0, x ≠ 1",
-      "weight": 0.1
+      "description": "Ghi rõ, gọn, không sót"
     },
     {
       "step": 2,
       "title": "Chọn hướng chính",
-      "description": "Hệ chứa căn → bình phương có kiểm soát; Đối xứng → đặt S, P; GTLN GTNN → chặn khoảng / biến đổi chuẩn",
-      "example": "Đặt S = x + y, P = xy",
-      "weight": 0.2
+      "description": "Hệ chứa căn → bình phương có kiểm soát; Đối xứng → đặt S, P; GTLN GTNN → chặn khoảng / biến đổi chuẩn"
     },
     {
       "step": 3,
       "title": "Biến đổi tiết chế",
-      "description": "Mỗi phép biến đổi phải có mục tiêu. Không sinh biến nếu không bắt buộc",
-      "example": "Khai triển: (x-10)(y+1.5) = xy → 1.5x - 10y = 15",
-      "weight": 0.3
+      "description": "Mỗi phép biến đổi phải có mục tiêu. Không sinh biến nếu không bắt buộc"
     },
     {
       "step": 4,
       "title": "Kiểm nghiệm",
-      "description": "Thay lại nghiệm. Loại nghiệm ngoại lai",
-      "example": "Thay x=50 vào phương trình gốc → thỏa mãn",
-      "weight": 0.2
+      "description": "Thay lại nghiệm. Loại nghiệm ngoại lai"
     },
     {
       "step": 5,
       "title": "Kết luận",
-      "description": "Chốt nghiệm / giá trị. Ghi rõ thỏa mãn điều kiện",
-      "example": "Vậy quãng đường AB là 300 km",
-      "weight": 0.2
+      "description": "Chốt nghiệm / giá trị. Ghi rõ thỏa mãn điều kiện"
     }
   ],
-  
-  "presentation_style": {
-    "language": "ngắn – rõ – thi cử",
-    "avoid": "lan man lý thuyết",
-    "target": "Viết như bài mẫu chấm thi"
-  },
-  
+  "presentation_style": "Ngắn – rõ – thi cử",
   "achievement_criteria": [
     "Đủ điểm tối đa",
     "Không cần sửa",
     "Dùng được ngay cho lớp luyện thi"
-  ],
-  
-  "sample_problems": [
-    {
-      "problem": "Giải hệ phương trình: { x + y = 5, xy = 6 }",
-      "solution": "Đặt S = x+y = 5, P = xy = 6. Theo Vi-et, x,y là nghiệm của t² - 5t + 6 = 0 → t=2 hoặc t=3. Vậy (x,y) = (2,3) hoặc (3,2)",
-      "type": "he_doi_xung"
-    }
   ]
 }
