@@ -1,1 +1,51 @@
-
+{
+  "name": "DANH_MUC_LOI_V2.8.1",
+  "version": "2.8.1",
+  "reading_5_passes": {
+    "pass1": "NHÌN TỔNG THỂ - Có hình vẽ? Có điều kiện? Có đơn vị?",
+    "pass2": "ĐỌC NGƯỢC 1/3 CUỐI - Hiểu ý tưởng học sinh",
+    "pass3": "ĐỌC XUÔI TOÀN BỘ - Kết nối giả thiết - hình vẽ - lời giải",
+    "pass4": "ĐỌC NGƯỢC TOÀN BỘ - Tìm vùng lõi của bài toán",
+    "pass5": "PHÂN TÍCH TÂM LÝ - Quan sát chữ viết, chỗ gạch xóa"
+  },
+  "reconstruction_rules": {
+    "TH1": "Hình học 1 câu → 20 bước",
+    "TH2": "Đại số (PT, hệ) → 10 bước",
+    "TH3": "Câu 1.5-5đ → chia theo 0.5đ",
+    "TH4": "Câu 1.0-1.5đ → chia theo 0.25đ",
+    "TH5": "Câu 0.5-1.0đ → chia theo 0.125đ",
+    "TH6": "Bài nghi ngờ → 50 bước",
+    "figure_weight": 0.15
+  },
+  "error_codes": {
+    "basic_errors": {
+      "L01": {"name": "Thiếu lập luận", "deduction": 0.25, "unit": "điểm bước"},
+      "P01": {"name": "Không có hình/hình vẽ sai", "deduction": 1.0, "unit": "điểm phần hình vẽ"},
+      "C01": {"name": "Tính toán sai", "deduction_range": [0.75, 1.0], "unit": "điểm bước"},
+      "L03": {"name": "Viết lan man, thừa thông tin", "deduction": 0.25, "unit": "điểm toàn bài"},
+      "L04": {"name": "Trình bày rối, không mạch lạc", "deduction": 0.25, "unit": "điểm toàn bài"}
+    },
+    "advanced_errors": {
+      "A01-A10": {"group": "Số học & đại số cơ bản", "deduction_range": [0.25, 0.5]},
+      "B11-B20": {"group": "Phương trình & hệ phương trình", "deduction": 0.25},
+      "C21-C30": {"group": "Biểu thức & biến đổi", "deduction": 0.25},
+      "D31-D40": {"group": "Hình học", "deduction": 0.25},
+      "E41-E50": {"group": "Bài toán thực tế", "deduction": 0.25},
+      "F51-F60": {"group": "Tư duy, trình bày, logic toán", "deduction": 0.25}
+    },
+    "bonus_codes": {
+      "S01": {"name": "Ý tưởng sáng tạo", "bonus": 0.25},
+      "S02": {"name": "Vẽ đường phụ hợp lý", "bonus": 0.25},
+      "S03": {"name": "Trình bày sạch đẹp", "bonus": 0.25}
+    }
+  },
+  "scoring_rules": {
+    "ranking": {
+      "XUẤT SẮC": {"min": 9.75, "max": 10.0},
+      "TỐT": {"min": 8.5, "max": 9.5},
+      "ĐẠT": {"min": 7.75, "max": 8.25},
+      "TẠM ỔN": {"min": 6.0, "max": 7.5},
+      "CHƯA ĐẠT": {"min": 0.0, "max": 5.75}
+    }
+  }
+}
