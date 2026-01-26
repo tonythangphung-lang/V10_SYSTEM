@@ -1,3 +1,4 @@
+```yaml
 ┌─────────────────────────────────────────────────────────────┐
 │          🎯 SUPER BRAIN V12 - ULTIMATE GRADING ENGINE       │
 │               "Chấm Đúng - Có Bằng Chứng - Chuẩn LaTeX"     │
@@ -40,3 +41,4 @@
     │  - Trang 3: Đáp án mẫu (ADN)                    │
     │  - Trang 4+: Phiếu chấm chi tiết từng HS       │
     └─────────────────────────────────────────────────┘
+```
