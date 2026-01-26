@@ -1,4 +1,4 @@
-```yamli
+```yaml
 ---
 
 ## 📋 CHECKLIST HOÀN THÀNH - 21 TINH HOA
