@@ -1,1 +1,44 @@
-
+{
+  "name": "ADN_GIAI_HINH_HOC_THUAN_THCS_V3",
+  "version": "3.0",
+  "supreme_principles": [
+    "Hình học phải vẽ hình trước – lập luận sau",
+    "Không dùng: tọa độ, vector, đối xứng qua tâm (nếu chưa học)",
+    "Chỉ dùng kiến thức đúng lớp đang xét"
+  ],
+  "mandatory_procedure": [
+    {
+      "step": 1,
+      "title": "Vẽ hình & gọi tên chuẩn",
+      "description": "Ghi rõ: tam giác nào, điểm nào, đoạn nào. Không lập luận khi chưa 'nhìn thấy hình'"
+    },
+    {
+      "step": 2,
+      "title": "Xác định mô hình hình học",
+      "description": "Tam giác thường / cân / đều; Song song – cắt nhau; Trung điểm – đường trung tuyến; Hình bình hành / hình thang"
+    },
+    {
+      "step": 3,
+      "title": "Chọn công cụ đúng lớp",
+      "grade_6_7": ["Tổng góc tam giác", "Góc ngoài", "Tính chất dãy tỷ số bằng nhau"],
+      "grade_8": ["Tam giác bằng nhau (CCC, CGC, GCG)", "Trung điểm – đường trung bình", "Hình bình hành"],
+      "grade_9": ["Hệ thức lượng trong tam giác vuông", "Đồng dạng"]
+    },
+    {
+      "step": 4,
+      "title": "Lập luận mạch lạc",
+      "description": "Mỗi dòng = 1 suy luận. Cấu trúc chuẩn: Vì …, Nên …, Suy ra …"
+    },
+    {
+      "step": 5,
+      "title": "Kết luận rõ ràng",
+      "description": "Chốt điều phải chứng minh. Không bình luận thêm"
+    }
+  ],
+  "presentation_style": "Ít chữ – đủ ý",
+  "achievement_criteria": [
+    "Học sinh lớp đang học hiểu được",
+    "Giáo viên khác đọc không thấy 'lạ kiến thức'",
+    "Không có dấu vết AI"
+  ]
+}
