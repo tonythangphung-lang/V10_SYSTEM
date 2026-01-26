@@ -88,6 +88,13 @@ class ADN_Solver:
             "total_steps": len(solution_steps)
         }
 
+TINH HOA:
+
+✅ Giải đúng theo ADN Thầy (không AI tự sáng tạo)
+✅ Phong cách: ngắn-gọn-trúng dạng thi
+✅ Tạo chuẩn mực để so sánh với bài học sinh
+
+
 # MODULE 2: READER_5_PASSES - ĐỌC BÀI 5 LẦN
 class Reader5Passes:
     """
@@ -147,6 +154,13 @@ class Reader5Passes:
             "combined_insights": self._merge_insights(...)
         }
 
+TINH HOA:
+
+✅ Bắt buộc đọc 5 lần (không được lười)
+✅ Mỗi lần 1 góc nhìn khác nhau
+✅ Phát hiện "bẫy lừa" của học sinh
+✅ Không tự bù logic cho học sinh
+
 # MODULE 3: RECONSTRUCTOR - TÁI HIỆN TƯ DUY
 class StudentThinkingReconstructor:
     """
@@ -204,6 +218,253 @@ class StudentThinkingReconstructor:
             "strengths": comparison["strengths"],
             "weaknesses": comparison["weaknesses"]
         }
+
+TINH HOA:
+
+✅ Hiểu cách học sinh suy nghĩ (Reverse Reasoning)
+✅ Chia bước công bằng (TH1-TH6)
+✅ So sánh với chuẩn ADN
+✅ Tìm điểm mạnh để khen (Sư phạm)
+
+# MODULE 4: ERROR_DETECTOR - ÁP MÃ LỖI + RED-TEAM
+
+class ErrorDetector:
+    """
+    NHIỆM VỤ: Áp mã lỗi 60 mã + Red-Team kiểm tra chéo
+    INPUT: Phân tích 20 bước
+    OUTPUT: Danh sách lỗi + Chain of Evidence
+    """
+    
+    def __init__(self):
+        # Load 60 mã lỗi từ DANH_MUC_LOI_V2.8.1
+        self.rubric_60 = self._load_rubric()
+        
+        # Khởi tạo 4V10
+        self.v10_chinh = V10_Chinh()  # Quyết định chính
+        self.v10_minh = V10_Minh()    # Audit lỗi
+        self.v10_tue = V10_Tue()      # Đối soát barem
+        self.v10_tam = V10_Tam()      # Nhận xét sư phạm
+        
+    def detect_errors(self, student_steps: List[Dict], adn_steps: List[Dict]) -> Dict:
+        """
+        BƯỚC 1: ÁP MÃ LỖI CHUYÊN SÂU (60 MÃ)
+        ├─ Nhóm A: Số học & đại số (A01-A10) → trừ 0.25-0.5đ
+        ├─ Nhóm B: Phương trình (B11-B20) → trừ 0.25đ
+        ├─ Nhóm C: Biểu thức (C21-C30) → trừ 0.25đ
+        ├─ Nhóm D: Hình học (D31-D40) → trừ 0.25đ
+        ├─ Nhóm E: Thực tế (E41-E50) → trừ 0.25đ
+        └─ Nhóm F: Tư duy (F51-F60) → trừ 0.25đ
+        
+        MÃ THƯỞNG:
+        ├─ S01: Ý tưởng sáng tạo → +0.25đ
+        ├─ S02: Vẽ đường phụ hợp lý → +0.25đ
+        └─ S03: Trình bày sạch đẹp → +0.25đ
+        
+        NGUYÊN TẮC:
+        ├─ Mỗi lỗi PHẢI có bằng chứng (where + quote)
+        ├─ Không chắc → gắn ⚠ OCR-UNCERTAIN
+        └─ OCR kém KHÔNG có quyền trừ logic
+        
+        BƯỚC 2: RED-TEAM KIỂM TRA CHÉO
+        ├─ V10_Chính: "Tôi quyết định trừ L01 ở bước 5"
+        ├─ V10_Minh: "Có bằng chứng không? Xem lại!"
+        ├─ V10_Tuệ: "Đối soát barem: trừ 0.25đ/1.0đ = OK"
+        └─ V10_Tâm: "Lời khuyên: Em cần lập luận rõ hơn"
+        
+        BƯỚC 3: CHAIN OF EVIDENCE
+        ├─ Evidence_1: "Bước 5: Thiếu lập luận"
+        │   ├─ Where: "Dòng 8-9"
+        │   ├─ Quote: "... (x-10)(y+1.5) = xy [nhảy sang] 1.5x - 10y = 15"
+        │   ├─ Expected: "Phải có dòng khai triển"
+        │   ├─ Code: L01
+        │   └─ Deduction: -0.25đ
+        └─ Evidence_2: ...
+        """
+        
+        # Bước 1: Duyệt từng bước học sinh
+        errors = []
+        for i, student_step in enumerate(student_steps):
+            adn_step = adn_steps[i] if i < len(adn_steps) else None
+            
+            # So sánh
+            step_errors = self._compare_step(student_step, adn_step)
+            errors.extend(step_errors)
+        
+        # Bước 2: Red-Team
+        errors = self._redteam_validate(errors)
+        
+        # Bước 3: Chain of Evidence
+        evidence_chain = self._build_evidence_chain(errors)
+        
+        return {
+            "errors": errors,
+            "evidence_chain": evidence_chain,
+            "v10_logs": self._get_4v10_logs(),
+            "total_deduction": sum(e["deduction"] for e in errors)
+        }
+
+TINH HOA:
+
+✅ 60 mã lỗi chuẩn (không tự bịa)
+✅ Mỗi lỗi có bằng chứng (where + quote)
+✅ Red-Team 4V10 kiểm tra chéo
+✅ Chain of Evidence minh bạch
+
+# MODULE 5: SCORER - TÍNH ĐIỂM CÔNG BẰNG
+
+class FairScorer:
+    """
+    NHIỆM VỤ: Tính điểm chính xác + Xếp loại
+    INPUT: Danh sách lỗi + Điểm chuẩn từng bước
+    OUTPUT: Điểm cuối cùng + Xếp loại
+    """
+    
+    def calculate_score(self, steps: List[Dict], errors: List[Dict], max_score: float = 10.0) -> Dict:
+        """
+        CÔNG THỨC TÍNH ĐIỂM:
+        
+        1. Điểm chuẩn từng bước (từ chia nhỏ 10-20 bước)
+        2. Trừ điểm theo mã lỗi
+        3. Cộng điểm thưởng (S01-S03)
+        4. Áp luật đặc biệt:
+           ├─ Conceptual Error → Điểm max chỉ còn 5/10
+           ├─ Không có hình (P01) → Trừ 15% tổng điểm
+           └─ Lỗi lan truyền (Propagated) → Không trừ
+        
+        NGUYÊN TẮC:
+        ├─ Trừ đúng chỗ, không trừ lan
+        ├─ Lỗi gốc (CONCEPTUAL) → trừ nặng
+        ├─ Lỗi do bị ảnh hưởng (PROPAGATED) → trừ 0đ
+        └─ Ưu tiên kết quả đúng (Luật L3)
+        """
+        
+        # Tính điểm từng bước
+        step_scores = []
+        for step in steps:
+            standard = step["standard_score"]
+            achieved = standard  # Bắt đầu từ điểm tối đa
+            
+            # Trừ điểm theo lỗi trong bước này
+            for error in errors:
+                if error["step_num"] == step["step_num"]:
+                    achieved -= error["deduction"]
+            
+            achieved = max(0, achieved)  # Không âm
+            step_scores.append(achieved)
+        
+        # Tổng điểm
+        total = sum(step_scores)
+        
+        # Cộng thưởng
+        bonus = sum(e["bonus"] for e in errors if e.get("bonus", 0) > 0)
+        total += bonus
+        
+        # Xếp loại
+        rank = self._rank(total)
+        
+        return {
+            "total_score": round(total, 2),
+            "max_score": max_score,
+            "step_scores": step_scores,
+            "rank": rank,  # XUẤT SẮC, TỐT, ĐẠT, TẠM ỔN, CHƯA ĐẠT
+            "bonus_applied": bonus
+        }
+    
+    def _rank(self, score: float) -> str:
+        """Xếp loại theo thang DANH_MUC_LOI"""
+        if score >= 9.75:
+            return "XUẤT SẮC"
+        elif score >= 8.5:
+            return "TỐT"
+        elif score >= 7.75:
+            return "ĐẠT"
+        elif score >= 6.0:
+            return "TẠM ỔN"
+        else:
+            return "CHƯA ĐẠT"
+
+TINH HOA:
+
+✅ Trừ đúng chỗ, không trừ lan
+✅ Áp luật đặc biệt (Conceptual, Propagated)
+✅ Xếp loại chuẩn
+✅ Công bằng cho tất cả học sinh
+
+# MODULE 6: LATEX_GENERATOR - XUẤT CHUẨN MAIN.TEX
+
+class LaTeXGenerator:
+    """
+    NHIỆM VỤ: Xuất LaTeX ĐÚNG 100% file main.tex
+    INPUT: Kết quả chấm tất cả học sinh
+    OUTPUT: File .tex KHÔNG SAI 1 CHỮ
+    """
+    
+    def __init__(self):
+        # Load template MAIN.TEX
+        with open("main.tex", "r", encoding="utf-8") as f:
+            self.TEMPLATE = f.read()
+    
+    def generate(self, all_students: List[Dict]) -> str:
+        """
+        QUY TẮC VÀNG: GIỮ 100% CẤU TRÚC MAIN.TEX
+        
+        TRANG 1: BẢNG TỔNG HỢP
+        ├─ Sắp xếp: Điểm cao → thấp
+        ├─ Cột: TT, Họ tên, Điểm, Xếp loại, Ghi chú
+        ├─ Màu: NavyBlue cho header
+        └─ Font: Như mẫu (12pt, tabularx)
+        
+        TRANG 2: BẢNG THỐNG KÊ LỖI
+        ├─ Cột: TT, Họ tên, Lỗi ĐK, Lỗi ĐV, Lỗi Logic, Mô tả
+        ├─ Tích x vào ô lỗi
+        └─ Ghi chú kí hiệu + Nguyên nhân/Giải pháp
+        
+        TRANG 3: ĐÁP ÁN MẪU (ADN)
+        ├─ Đề bài (tái tạo)
+        ├─ Lời giải mẫu 10 bước (từ ADN_Solver)
+        ├─ Hình vẽ TikZ (nếu hình học)
+        └─ Các bẫy thường gặp
+        
+        TRANG 4+: PHIẾU CHI TIẾT TỪNG HS
+        ├─ Bảng 10-20 bước
+        ├─ Cột: Bước, Nội dung, Chuẩn, Đạt, Ghi chú
+        ├─ Tcolorbox phân tích lỗi (màu đỏ)
+        ├─ Tcolorbox kết quả + nhận xét (màu xanh)
+        └─ Phong cách: Gần gũi, nhẹ nhàng, khích lệ
+        
+        LỆNH QUAN TRỌNG (AI HAY SAI):
+        └─ Header bảng:
+            \color{white}\textbf{TT} & 
+            \multicolumn{1}{c|}{\color{white}\textbf{Họ và Tên}} & ...
+        """
+        
+        # Chuẩn bị dữ liệu
+        latex_content = self.TEMPLATE
+        
+        # Thay placeholder TRANG 1
+        table1 = self._generate_table1(all_students)
+        latex_content = latex_content.replace("#PLACEHOLDER_STUDENT_TABLE#", table1)
+        
+        # Thay placeholder TRANG 2
+        table2 = self._generate_table2(all_students)
+        latex_content = latex_content.replace("#PLACEHOLDER_ERROR_TABLE#", table2)
+        
+        # Thay placeholder TRANG 3
+        solution = self._generate_adn_solution(all_students[0]["adn_solution"])
+        latex_content = latex_content.replace("#PLACEHOLDER_SOLUTION#", solution)
+        
+        # Thay placeholder TRANG 4+
+        sheets = self._generate_student_sheets(all_students)
+        latex_content = latex_content.replace("#PLACEHOLDER_SHEETS#", sheets)
+        
+        return latex_content
+
+TINH HOA:
+
+✅ Không tự ý sáng tạo layout
+✅ Giữ 100% cấu trúc main.tex
+✅ Màu sắc, font chữ giống hệt mẫu
+✅ Lệnh LaTeX chuẩn (không bị lỗi compile)
 
 ## 🚀 KẾT LUẬN
 
