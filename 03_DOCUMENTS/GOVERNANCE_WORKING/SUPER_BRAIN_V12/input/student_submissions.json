@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Nguyễn Văn A",
+    "student_id": "HS001",
+    "problem_text": "Giải hệ phương trình: { x + y = 5, xy = 6 }",
+    "images": ["bai_lam_hs001.jpg"],
+    "ocr_text": "Gọi x, y là 2 số cần tìm. Ta có hệ: x + y = 5 và xy = 6. Theo Vi-et, x,y là nghiệm của t² - 5t + 6 = 0. Giải ra t=2 hoặc t=3. Vậy (x,y)=(2,3) hoặc (3,2).",
+    "max_score": 10.0
+  },
+  {
+    "name": "Trần Thị B",
+    "student_id": "HS002",
+    "problem_text": "Giải hệ phương trình: { x + y = 5, xy = 6 }",
+    "images": ["bai_lam_hs002.jpg"],
+    "ocr_text": "x+y=5, xy=6. Từ đây suy ra x=2, y=3.",
+    "max_score": 10.0
+  }
+]
