@@ -1,0 +1,48 @@
+# ============================================
+# SUPER BRAIN V12 - REQUIREMENTS
+# Python 3.9+ recommended
+# ============================================
+
+# 📦 CORE DEPENDENCIES
+python>=3.9
+
+# 🧮 MATHEMATICAL COMPUTATION
+sympy==1.12              # Kiểm tra toán học, symbolic computation
+numpy==1.24.3            # Tính toán số học, xử lý mảng
+scipy==1.11.4            # Toán học khoa học nâng cao
+
+# 📊 DATA PROCESSING
+pandas==2.1.4            # Xử lý dữ liệu bảng
+openpyxl==3.1.2          # Đọc/ghi Excel
+
+# 🖼️ IMAGE PROCESSING
+Pillow==10.1.0           # Xử lý ảnh cơ bản
+opencv-python==4.8.1.78  # Xử lý ảnh nâng cao, OCR pre-processing
+pytesseract==0.3.10      # OCR engine wrapper
+
+# 📝 DOCUMENT PROCESSING
+PyPDF2==3.0.1            # Xử lý PDF
+reportlab==4.0.4         # Tạo PDF từ Python
+
+# 🔧 UTILITIES
+typing-extensions==4.8.0 # Type hints nâng cao
+python-dotenv==1.0.0     # Quản lý biến môi trường
+colorama==0.4.6          # Màu sắc terminal
+tqdm==4.66.1             # Progress bar
+
+# 🧠 AI/ML (Optional - cho tương lai)
+torch==2.1.0             # PyTorch (nếu dùng AI training)
+transformers==4.35.0     # Hugging Face models
+scikit-learn==1.3.2      # Machine learning cơ bản
+
+# 🚀 PERFORMANCE
+ujson==5.8.0             # JSON nhanh hơn
+psutil==5.9.6            # Theo dõi tài nguyên hệ thống
+
+# ✅ TESTING (Development only)
+pytest==7.4.3            # Unit testing
+pytest-cov==4.1.0        # Test coverage
+
+# 📋 DOCUMENTATION (Development only)
+sphinx==7.2.6            # Tạo documentation
+sphinx-rtd-theme==1.3.0  # ReadTheDocs theme
