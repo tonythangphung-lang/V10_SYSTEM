@@ -15,7 +15,7 @@ graph TD
     I -->|Có| J[Xuất kết quả]
     I -->|Không| K[Vòng xoáy sâu]
     K --> G
-
+```
 LUỒNG XỬ LÝ CHI TIẾT
 Bài thi → OCR → Text
 
