@@ -100,7 +100,7 @@ Mô-đun kích hoạt khi mọi thứ khác thất bại.
 ---
 
 # 📦 KẾT CẤU THƯ MỤC TRÊN GITHUB
-
+```yaml
 V10_SYSTEM/
 └── 06_ARSENAL/
 ├── V10_WEAPON_01_HAWKEYE.md
@@ -123,4 +123,4 @@ V10_SYSTEM/
 ├── V10_WEAPON_18_HYPERFOCUS.md
 ├── V10_WEAPON_19_SIGNATURE.md
 └── V10_WEAPON_20_LASTSTAND.md
-
+```
