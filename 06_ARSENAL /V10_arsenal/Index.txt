@@ -1,0 +1,64 @@
+gemini-arsenal/
+├── 📁 src/
+│   ├── 📁 brain/                    # Bộ não AI
+│   │   ├── __init__.py
+│   │   ├── geometry_engine.py       # Hình học (tên gốc: MATH_CONTEXT_ENGINE)
+│   │   ├── algebra_engine.py        # Đại số (tên gốc: ALGEBRAIC_CONTEXT_ENGINE)
+│   │   ├── combinatorics_engine.py  # Tổ hợp (tên gốc: COMBINATORICS_CONTEXT_ENGINE)
+│   │   └── universal_engine.py      # Tổng hợp (tên gốc: UNIVERSAL_CONTEXT_ENGINE)
+│   │
+│   ├── 📁 vision/                   # Đôi mắt AI (đổi từ "eyes")
+│   │   ├── __init__.py
+│   │   ├── context_corrector.py     # Sửa lỗi (tên gốc: CONTEXT_AWARE_CORRECTOR)
+│   │   ├── geometry_validator.py    # Kiểm tra hình học (tên gốc: GEOMETRY_CONTEXT_VALIDATOR)
+│   │   └── ocr_enhancer.py         # Tăng cường OCR
+│   │
+│   ├── 📁 shield/                   # Áo giáp bảo vệ
+│   │   ├── __init__.py
+│   │   ├── error_shield.py          # Chịu lỗi (tên gốc: ERROR_TOLERANCE_SHIELD)
+│   │   ├── pattern_recovery.py      # Phục hồi mẫu (tên gốc: PATTERN_RECOVERY_LAYER)
+│   │   ├── handwriting_adapter.py   # Thích ứng chữ viết (tên gốc: HANWRITING_ADAPTER)
+│   │   └── noise_model.py           # Mô hình nhiễu (tên gốc: ADAPTIVE_NOISE_MODEL)
+│   │
+│   ├── 📁 core/                     # Lõi hệ thống (đổi từ "integration")
+│   │   ├── __init__.py
+│   │   ├── gemini_brain.py          # Hệ thống chính (tên gốc: GEMINI_UNIVERSAL_BRAIN)
+│   │   ├── pipeline.py              # Quy trình xử lý
+│   │   └── arsenal.py               # Kho vũ khí (tên gốc: ARSENAL.PY)
+│   │
+│   └── 📁 utils/                    # Tiện ích
+│       ├── __init__.py
+│       ├── file_manager.py          # Quản lý file
+│       ├── config_loader.py         # Tải cấu hình
+│       └── logger.py               # Ghi log
+│
+├── 📁 tests/                        # Kiểm thử
+│   ├── test_geometry.py
+│   ├── test_algebra.py
+│   ├── test_combinatorics.py
+│   └── test_integration.py
+│
+├── 📁 data/                         # Dữ liệu
+│   ├── math_vocabulary.json
+│   ├── error_patterns.json
+│   └── student_profiles/
+│
+├── 📁 examples/                     # Ví dụ mẫu
+│   ├── demo_geometry.ipynb
+│   ├── demo_algebra.ipynb
+│   └── sample_images/
+│
+├── 📁 docs/                         # Tài liệu
+│   ├── API.md
+│   ├── ARCHITECTURE.md
+│   └── DEPLOYMENT.md
+│
+├── 📄 setup.py                      # Cài đặt package
+├── 📄 requirements.txt              # Thư viện phụ thuộc
+├── 📄 pyproject.toml               # Cấu hình hiện đại
+├── 📄 README.md                     # Hướng dẫn chính
+├── 📄 .gitignore                    # Bỏ qua file không cần thiết
+├── 📄 .github/                      # GitHub Actions
+│   └── workflows/
+│       └── ci.yml
+└── 📄 makefile                      # Lệnh tự động hoá
