@@ -1999,3 +1999,1410 @@ class DeepMathematicalBrain:
     
     def _assess_insight_quality(self, results: Dict) -> float:
         """ĐÁNH GIÁ CHẤT LƯỢNG INS
+
+  # ========== BỔ SUNG 4 CLASS PHỤ TRỢ ĐÃ THIẾU ==========
+
+class StepAnalyzer:
+    """PHÂN TÍCH CHI TIẾT TỪNG BƯỚC GIẢI CỦA HỌC SINH"""
+    
+    def __init__(self):
+        self.reasoning_keywords = ["vì", "do", "nên", "suy ra", "⇒", "→", "do đó", "từ đó", "vậy"]
+        self.math_operations = ["=", "+", "-", "×", "÷", "√", "∫", "∑", "∏", "→", "∈", "⊂", "∠", "∥", "⊥"]
+        
+    def analyze_steps(self, solution_text: str) -> List[StepAnalysis]:
+        """
+        PHÂN TÍCH TỪNG BƯỚC TRONG LỜI GIẢI
+        
+        Args:
+            solution_text: Toàn bộ lời giải học sinh
+            
+        Returns:
+            Danh sách StepAnalysis cho từng bước
+        """
+        
+        # Phân tách thành các bước
+        steps_raw = self._split_into_steps(solution_text)
+        
+        step_analyses = []
+        for i, step_text in enumerate(steps_raw, 1):
+            analysis = self._analyze_single_step(i, step_text)
+            step_analyses.append(analysis)
+            
+        return step_analyses
+    
+    def _split_into_steps(self, solution_text: str) -> List[str]:
+        """PHÂN TÁCH VĂN BẢN THÀNH CÁC BƯỚC RIÊNG LẺ"""
+        
+        # Các dấu hiệu phân tách bước
+        step_delimiters = [
+            "Bước", "bước", "bước 1", "bước 2", "bước 3", "bước 4", "bước 5",
+            "1)", "2)", "3)", "4)", "5)", "6)", "7)", "8)", "9)", "10)",
+            "•", "✓", "→", "⇒", "do đó", "tiếp theo", "sau đó",
+            "đầu tiên", "thứ nhất", "thứ hai", "thứ ba", "cuối cùng"
+        ]
+        
+        lines = [line.strip() for line in solution_text.split('\n') if line.strip()]
+        steps = []
+        current_step = []
+        
+        for line in lines:
+            is_new_step = any(line.lower().startswith(delim.lower()) for delim in step_delimiters)
+            
+            if is_new_step and current_step:
+                steps.append(' '.join(current_step))
+                current_step = [line]
+            else:
+                current_step.append(line)
+        
+        if current_step:
+            steps.append(' '.join(current_step))
+            
+        return steps
+    
+    def _analyze_single_step(self, step_num: int, step_text: str) -> StepAnalysis:
+        """PHÂN TÍCH CHI TIẾT MỘT BƯỚC"""
+        
+        # Làm sạch văn bản
+        cleaned = self._clean_step_text(step_text)
+        
+        # Trích xuất thông tin
+        math_ops = self._extract_mathematical_operations(cleaned)
+        logical_connectors = self._extract_logical_connectors(cleaned)
+        variables = self._extract_variables(cleaned)
+        assumptions = self._extract_assumptions(cleaned)
+        
+        # Đánh giá chất lượng
+        completeness = self._assess_completeness(cleaned, math_ops, logical_connectors)
+        quality_score = self._calculate_quality_score(cleaned, math_ops, logical_connectors, assumptions)
+        potential_issues = self._identify_potential_issues(cleaned, math_ops, logical_connectors)
+        improvements = self._suggest_improvements(cleaned, potential_issues)
+        
+        return StepAnalysis(
+            step_number=step_num,
+            raw_content=step_text,
+            cleaned_content=cleaned,
+            mathematical_operations=math_ops,
+            logical_connectors=logical_connectors,
+            variables_involved=variables,
+            assumptions_made=assumptions,
+            completeness_status=completeness,
+            quality_score=quality_score,
+            potential_issues=potential_issues,
+            improvement_suggestions=improvements
+        )
+    
+    def _clean_step_text(self, text: str) -> str:
+        """LÀM SẠCH VÀ CHUẨN HÓA VĂN BẢN BƯỚC"""
+        import re
+        
+        # Loại bỏ số bước và ký tự đặc biệt ở đầu
+        cleaned = re.sub(r'^(Bước\s*\d+[:\.\)\s]*|bước\s*\d+[:\.\)\s]*|\d+[\.\)]\s*)', '', text)
+        
+        # Chuẩn hóa khoảng trắng
+        cleaned = re.sub(r'\s+', ' ', cleaned).strip()
+        
+        # Chuẩn hóa ký hiệu toán học
+        replacements = {
+            '\\times': '×',
+            '\\div': '÷',
+            '\\sqrt': '√',
+            '\\int': '∫',
+            '\\sum': '∑',
+            '\\prod': '∏',
+            '\\to': '→',
+            '\\in': '∈',
+            '\\subset': '⊂',
+            '\\angle': '∠',
+            '\\parallel': '∥',
+            '\\perp': '⊥',
+            '\\infty': '∞',
+            '\\pi': 'π'
+        }
+        
+        for latex, symbol in replacements.items():
+            cleaned = cleaned.replace(latex, symbol)
+            
+        return cleaned
+    
+    def _extract_mathematical_operations(self, text: str) -> List[str]:
+        """TRÍCH XUẤT CÁC PHÉP TOÁN"""
+        operations = []
+        
+        for op in self.math_operations:
+            if op in text:
+                # Tìm ngữ cảnh xung quanh phép toán
+                start = max(0, text.find(op) - 20)
+                end = min(len(text), text.find(op) + 20)
+                context = text[start:end]
+                operations.append(f"{op} ({context.strip()})")
+                
+        return operations
+    
+    def _extract_logical_connectors(self, text: str) -> List[str]:
+        """TRÍCH XUẤT TỪ NỐI LOGIC"""
+        connectors = []
+        text_lower = text.lower()
+        
+        for connector in self.reasoning_keywords:
+            if connector in text_lower:
+                connectors.append(connector)
+                
+        return connectors
+    
+    def _extract_variables(self, text: str) -> List[str]:
+        """TRÍCH XUẤT BIẾN SỐ"""
+        import re
+        
+        # Tìm các chữ cái đơn lẻ (biến thông thường)
+        single_vars = re.findall(r'\b[a-zA-Z]\b', text)
+        
+        # Tìm các ký hiệu có subscript (x₁, y₂)
+        subscript_vars = re.findall(r'[a-zA-Z]_\{?\d+\}?', text)
+        
+        # Tìm các biến ghép (AB, CD)
+        compound_vars = re.findall(r'\b[A-Z]{2,}\b', text)
+        
+        # Lọc bỏ từ thông dụng
+        common_words = {'và', 'có', 'là', 'để', 'từ', 'theo', 'ta', 'cho', 'với'}
+        filtered_vars = [v for v in single_vars if v.lower() not in common_words]
+        
+        return list(set(filtered_vars + subscript_vars + compound_vars))
+    
+    def _extract_assumptions(self, text: str) -> List[str]:
+        """TRÍCH XUẤT CÁC GIẢ ĐỊNH"""
+        import re
+        
+        assumptions = []
+        text_lower = text.lower()
+        
+        # Tìm các mẫu giả định
+        assumption_patterns = [
+            r'giả sử\s+(.+?)(?:\.|,)',
+            r'cho\s+(.+?)(?:\.|,)',
+            r'với\s+(.+?)(?:\.|,)',
+            r'ta có\s+(.+?)(?:\.|,)',
+            r'biết rằng\s+(.+?)(?:\.|,)'
+        ]
+        
+        for pattern in assumption_patterns:
+            matches = re.findall(pattern, text_lower)
+            assumptions.extend(matches)
+            
+        return assumptions
+    
+    def _assess_completeness(self, text: str, math_ops: List[str], 
+                           logical_connectors: List[str]) -> str:
+        """ĐÁNH GIÁ ĐỘ ĐỦ CỦA BƯỚC"""
+        
+        # Nếu có cả phép toán và lập luận → COMPLETE
+        if math_ops and logical_connectors:
+            return "COMPLETE"
+        
+        # Chỉ có phép toán, không có lập luận → PARTIAL
+        elif math_ops and not logical_connectors:
+            return "PARTIAL"
+        
+        # Không có gì → INCOMPLETE
+        else:
+            return "INCOMPLETE"
+    
+    def _calculate_quality_score(self, text: str, math_ops: List[str], 
+                               logical_connectors: List[str], 
+                               assumptions: List[str]) -> float:
+        """TÍNH ĐIỂM CHẤT LƯỢNG (0-1)"""
+        
+        score = 0.0
+        
+        # Độ dài vừa phải (20-150 ký tự)
+        length = len(text)
+        if 20 <= length <= 150:
+            score += 0.3
+        elif length < 20:
+            score += 0.1
+        else:
+            score += 0.2
+        
+        # Có phép toán
+        if math_ops:
+            score += 0.3
+            
+        # Có lập luận logic
+        if logical_connectors:
+            score += 0.3
+            
+        # Có giả định rõ ràng
+        if assumptions:
+            score += 0.1
+            
+        return min(1.0, score)
+    
+    def _identify_potential_issues(self, text: str, math_ops: List[str], 
+                                  logical_connectors: List[str]) -> List[str]:
+        """XÁC ĐỊNH VẤN ĐỀ TIỀM ẨN"""
+        
+        issues = []
+        text_lower = text.lower()
+        
+        # Thiếu lập luận
+        if math_ops and not logical_connectors:
+            issues.append("Có phép toán nhưng thiếu lập luận")
+            
+        # Quá ngắn
+        if len(text) < 15:
+            issues.append("Bước quá ngắn, có thể thiếu thông tin")
+            
+        # Quá dài
+        if len(text) > 200:
+            issues.append("Bước quá dài, nên chia nhỏ")
+            
+        # Thiếu ký hiệu toán học
+        if not math_ops and any(kw in text_lower for kw in ["tính", "tìm", "chứng minh"]):
+            issues.append("Có lời nhưng thiếu ký hiệu toán học cụ thể")
+            
+        return issues
+    
+    def _suggest_improvements(self, text: str, issues: List[str]) -> List[str]:
+        """ĐỀ XUẤT CẢI THIỆN"""
+        
+        suggestions = []
+        
+        for issue in issues:
+            if "thiếu lập luận" in issue:
+                suggestions.append("Thêm từ nối logic như 'vì... nên...', 'do đó...'")
+            elif "quá ngắn" in issue:
+                suggestions.append("Bổ sung giải thích cho phép toán")
+            elif "quá dài" in issue:
+                suggestions.append("Chia thành 2-3 bước nhỏ hơn")
+            elif "thiếu ký hiệu" in issue:
+                suggestions.append("Viết rõ công thức, phương trình thay vì mô tả bằng lời")
+                
+        return suggestions
+
+
+class LogicChainBuilder:
+    """XÂY DỰNG CHUỖI LOGIC TỪ CÁC BƯỚC PHÂN TÍCH"""
+    
+    def __init__(self):
+        self.connection_threshold = 0.5
+        
+    def build_chain(self, step_analyses: List[StepAnalysis]) -> ChainAnalysis:
+        """
+        XÂY DỰNG CHUỖI LOGIC TỪ CÁC BƯỚC
+        
+        Args:
+            step_analyses: Danh sách phân tích từng bước
+            
+        Returns:
+            Phân tích chuỗi logic hoàn chỉnh
+        """
+        
+        if not step_analyses:
+            return ChainAnalysis(
+                chain_id="EMPTY",
+                steps=[],
+                logical_flow=[],
+                connection_strengths=[],
+                weakest_links=[],
+                overall_coherence=0.0,
+                missing_connections=[],
+                suggested_bridges=[]
+            )
+        
+        # Xây dựng luồng logic
+        logical_flow = self._build_logical_flow(step_analyses)
+        
+        # Tính độ mạnh kết nối giữa các bước
+        connection_strengths = self._calculate_connection_strengths(step_analyses)
+        
+        # Tìm weak links
+        weakest_links = self._identify_weakest_links(step_analyses, connection_strengths)
+        
+        # Tìm kết nối bị thiếu
+        missing_connections = self._identify_missing_connections(step_analyses, logical_flow)
+        
+        # Đề xuất cầu nối
+        suggested_bridges = self._suggest_bridges(missing_connections, step_analyses)
+        
+        # Tính độ mạch lạc tổng thể
+        overall_coherence = self._calculate_overall_coherence(connection_strengths)
+        
+        return ChainAnalysis(
+            chain_id=f"CHAIN_{hash(str(step_analyses)) % 10000:04d}",
+            steps=step_analyses,
+            logical_flow=logical_flow,
+            connection_strengths=connection_strengths,
+            weakest_links=weakest_links,
+            overall_coherence=overall_coherence,
+            missing_connections=missing_connections,
+            suggested_bridges=suggested_bridges
+        )
+    
+    def _build_logical_flow(self, steps: List[StepAnalysis]) -> List[Dict]:
+        """XÂY DỰNG LUỒNG LOGIC GIỮA CÁC BƯỚC"""
+        
+        flow = []
+        
+        for i in range(len(steps)):
+            current = steps[i]
+            
+            flow_node = {
+                "step": current.step_number,
+                "content_summary": current.cleaned_content[:50] + ("..." if len(current.cleaned_content) > 50 else ""),
+                "variables": current.variables_involved,
+                "assumptions": current.assumptions_made,
+                "connects_to": []
+            }
+            
+            # Tìm các bước kết nối
+            if i > 0:
+                prev = steps[i-1]
+                connection_strength = self._calculate_step_connection(prev, current)
+                
+                if connection_strength > self.connection_threshold:
+                    flow_node["connects_to"].append({
+                        "from_step": prev.step_number,
+                        "strength": connection_strength,
+                        "connection_type": self._determine_connection_type(prev, current)
+                    })
+            
+            flow.append(flow_node)
+            
+        return flow
+    
+    def _calculate_step_connection(self, step1: StepAnalysis, step2: StepAnalysis) -> float:
+        """TÍNH ĐỘ MẠNH KẾT NỐI GIỮA 2 BƯỚC"""
+        
+        strength = 0.0
+        
+        # 1. Biến chung (40%)
+        vars1 = set(step1.variables_involved)
+        vars2 = set(step2.variables_involved)
+        common_vars = vars1.intersection(vars2)
+        
+        if vars1 or vars2:
+            var_similarity = len(common_vars) / max(len(vars1), len(vars2))
+            strength += var_similarity * 0.4
+            
+        # 2. Lập luận logic (30%)
+        connectors1 = set(step1.logical_connectors)
+        connectors2 = set(step2.logical_connectors)
+        
+        if connectors1 or connectors2:
+            connector_score = 1.0 if (connectors1 and connectors2) else 0.5
+            strength += connector_score * 0.3
+            
+        # 3. Nội dung tương đồng (30%)
+        content_similarity = self._calculate_content_similarity(
+            step1.cleaned_content,
+            step2.cleaned_content
+        )
+        strength += content_similarity * 0.3
+        
+        return min(1.0, strength)
+    
+    def _calculate_content_similarity(self, text1: str, text2: str) -> float:
+        """TÍNH ĐỘ TƯƠNG ĐỒNG NỘI DUNG"""
+        from difflib import SequenceMatcher
+        return SequenceMatcher(None, text1, text2).ratio()
+    
+    def _determine_connection_type(self, step1: StepAnalysis, step2: StepAnalysis) -> str:
+        """XÁC ĐỊNH LOẠI KẾT NỐI"""
+        
+        # Nếu có biến chung
+        common_vars = set(step1.variables_involved).intersection(set(step2.variables_involved))
+        if common_vars:
+            return "VARIABLE_TRANSFER"
+        
+        # Nếu có từ nối logic
+        if step2.logical_connectors:
+            return "LOGICAL_INFERENCE"
+        
+        # Nếu có giả định được sử dụng
+        for assumption in step1.assumptions_made:
+            if assumption in step2.cleaned_content.lower():
+                return "ASSUMPTION_APPLICATION"
+                
+        return "WEAK_CONNECTION"
+    
+    def _calculate_connection_strengths(self, steps: List[StepAnalysis]) -> List[float]:
+        """TÍNH ĐỘ MẠNH KẾT NỐI CHO TOÀN BỘ CHUỖI"""
+        
+        strengths = []
+        
+        for i in range(len(steps) - 1):
+            strength = self._calculate_step_connection(steps[i], steps[i+1])
+            strengths.append(strength)
+            
+        return strengths
+    
+    def _identify_weakest_links(self, steps: List[StepAnalysis], 
+                              connection_strengths: List[float]) -> List[Tuple[int, int, str]]:
+        """TÌM CÁC LIÊN KẾT YẾU TRONG CHUỖI"""
+        
+        weakest_links = []
+        
+        if not connection_strengths:
+            return weakest_links
+        
+        # Tìm các kết nối dưới ngưỡng
+        for i, strength in enumerate(connection_strengths):
+            if strength < self.connection_threshold:
+                weakest_links.append((
+                    steps[i].step_number,
+                    steps[i+1].step_number,
+                    f"Kết nối yếu (strength={strength:.2f})"
+                ))
+                
+        return weakest_links
+    
+    def _identify_missing_connections(self, steps: List[StepAnalysis], 
+                                    logical_flow: List[Dict]) -> List[str]:
+        """TÌM CÁC KẾT NỐI BỊ THIẾU"""
+        
+        missing = []
+        
+        # Kiểm tra xem mỗi bước có kết nối với bước trước không
+        for i in range(1, len(steps)):
+            flow_node = logical_flow[i]
+            
+            if not flow_node["connects_to"]:
+                missing.append(
+                    f"Bước {steps[i].step_number} không kết nối rõ ràng với bước trước"
+                )
+        
+        return missing
+    
+    def _suggest_bridges(self, missing_connections: List[str], 
+                        steps: List[StepAnalysis]) -> List[str]:
+        """ĐỀ XUẤT CẦU NỐI CHO CÁC KẾT NỐI BỊ THIẾU"""
+        
+        suggestions = []
+        
+        for missing in missing_connections:
+            # Tìm số bước từ thông báo
+            import re
+            match = re.search(r'Bước (\d+)', missing)
+            if match:
+                step_num = int(match.group(1))
+                
+                if 1 <= step_num <= len(steps):
+                    step = steps[step_num - 1]
+                    prev_step = steps[step_num - 2] if step_num > 1 else None
+                    
+                    if prev_step:
+                        suggestion = self._create_bridge_suggestion(prev_step, step)
+                        suggestions.append(suggestion)
+        
+        return suggestions
+    
+    def _create_bridge_suggestion(self, prev_step: StepAnalysis, 
+                                 current_step: StepAnalysis) -> str:
+        """TẠO ĐỀ XUẤT CẦU NỐI CỤ THỂ"""
+        
+        # Tìm biến chung
+        common_vars = set(prev_step.variables_involved).intersection(
+            set(current_step.variables_involved)
+        )
+        
+        if common_vars:
+            var_str = ", ".join(common_vars)
+            return f"Dùng biến {var_str} để kết nối bước {prev_step.step_number} và {current_step.step_number}"
+        
+        # Nếu không có biến chung, đề xuất lập luận
+        return f"Thêm lập luận 'Vì [kết quả bước {prev_step.step_number}] nên [bắt đầu bước {current_step.step_number}]'"
+    
+    def _calculate_overall_coherence(self, connection_strengths: List[float]) -> float:
+        """TÍNH ĐỘ MẠCH LẠC TỔNG THỂ CỦA CHUỖI"""
+        
+        if not connection_strengths:
+            return 0.0
+        
+        # Độ mạch lạc là trung bình độ mạnh kết nối
+        return sum(connection_strengths) / len(connection_strengths)
+
+
+class SolutionOptimizer:
+    """TỐI ƯU HÓA ĐƯỜNG ĐI GIẢI BÀI TOÁN"""
+    
+    def __init__(self):
+        self.optimization_criteria = {
+            "BREVITY": {"weight": 0.3, "description": "Độ ngắn gọn"},
+            "CLARITY": {"weight": 0.3, "description": "Độ rõ ràng"},
+            "RIGOR": {"weight": 0.2, "description": "Độ chặt chẽ"},
+            "CREATIVITY": {"weight": 0.2, "description": "Độ sáng tạo"}
+        }
+    
+    def analyze_current_path(self, solution_text: str) -> Dict:
+        """
+        PHÂN TÍCH ĐƯỜNG ĐI HIỆN TẠI
+        
+        Args:
+            solution_text: Lời giải hiện tại
+            
+        Returns:
+            Phân tích chi tiết đường đi
+        """
+        
+        # Phân tích cơ bản
+        step_analyzer = StepAnalyzer()
+        steps = step_analyzer.analyze_steps(solution_text)
+        
+        # Tính các chỉ số
+        metrics = {
+            "length": len(steps),
+            "avg_step_length": sum(len(s.cleaned_content) for s in steps) / len(steps) if steps else 0,
+            "reasoning_steps": sum(1 for s in steps if s.logical_connectors),
+            "math_steps": sum(1 for s in steps if s.mathematical_operations),
+            "quality_avg": sum(s.quality_score for s in steps) / len(steps) if steps else 0
+        }
+        
+        # Đánh giá theo tiêu chí
+        criterion_scores = {}
+        
+        # BREVITY: càng ít bước càng tốt (chuẩn hóa: 5 bước là tối ưu)
+        if metrics["length"] <= 5:
+            brevity_score = 1.0
+        elif metrics["length"] <= 10:
+            brevity_score = 0.7
+        elif metrics["length"] <= 15:
+            brevity_score = 0.4
+        else:
+            brevity_score = 0.1
+        criterion_scores["BREVITY"] = brevity_score
+        
+        # CLARITY: độ dài bước vừa phải, có lập luận
+        clarity_score = 0.0
+        if 50 <= metrics["avg_step_length"] <= 120:
+            clarity_score += 0.5
+        if metrics["reasoning_steps"] / max(metrics["length"], 1) > 0.5:
+            clarity_score += 0.5
+        criterion_scores["CLARITY"] = clarity_score
+        
+        # RIGOR: có phép toán, chất lượng cao
+        rigor_score = 0.0
+        if metrics["math_steps"] / max(metrics["length"], 1) > 0.7:
+            rigor_score += 0.6
+        rigor_score += metrics["quality_avg"] * 0.4
+        criterion_scores["RIGOR"] = min(1.0, rigor_score)
+        
+        # CREATIVITY: đa dạng phương pháp (ước tính)
+        # Giả sử nếu có trên 3 loại phép toán khác nhau thì có tính sáng tạo
+        all_ops = []
+        for step in steps:
+            all_ops.extend(step.mathematical_operations)
+        unique_ops = len(set(all_ops))
+        
+        if unique_ops >= 4:
+            creativity_score = 0.9
+        elif unique_ops >= 2:
+            creativity_score = 0.6
+        else:
+            creativity_score = 0.3
+        criterion_scores["CREATIVITY"] = creativity_score
+        
+        # Tổng điểm
+        total_score = sum(
+            criterion_scores[crit] * self.optimization_criteria[crit]["weight"]
+            for crit in criterion_scores
+        )
+        
+        return {
+            "steps": steps,
+            "metrics": metrics,
+            "criterion_scores": criterion_scores,
+            "total_score": total_score,
+            "optimization_potential": 1.0 - total_score  # Tiềm năng cải thiện
+        }
+    
+    def generate_alternative_paths(self, solution_text: str,
+                                 pattern_recognition: Dict,
+                                 scenario_prediction: Dict) -> List[Dict]:
+        """
+        SINH CÁC ĐƯỜNG ĐI THAY THẾ
+        
+        Args:
+            solution_text: Lời giải gốc
+            pattern_recognition: Nhận diện pattern
+            scenario_prediction: Dự đoán kịch bản
+            
+        Returns:
+            Danh sách đường đi thay thế
+        """
+        
+        alternative_paths = []
+        
+        # Lấy các kịch bản dự đoán
+        scenarios = scenario_prediction.get("layer1_algorithmic", [])
+        
+        for i, scenario in enumerate(scenarios[:3]):  # Xét 3 kịch bản đầu
+            alt_path = {
+                "name": f"Alternative_{i+1}",
+                "scenario": scenario.get("name", ""),
+                "steps": scenario.get("steps", []),
+                "estimated_length": len(scenario.get("steps", [])),
+                "elegance": scenario.get("elegance", 0.5),
+                "advantages": self._extract_advantages(scenario, pattern_recognition),
+                "disadvantages": self._extract_disadvantages(scenario, solution_text)
+            }
+            
+            alternative_paths.append(alt_path)
+        
+        return alternative_paths
+    
+    def evaluate_paths_by_criteria(self, current_path: Dict,
+                                 alternative_paths: List[Dict]) -> List[Dict]:
+        """
+        ĐÁNH GIÁ CÁC ĐƯỜNG ĐI THEO TIÊU CHÍ
+        
+        Returns:
+            Danh sách đường đi đã đánh giá
+        """
+        
+        evaluated_paths = []
+        
+        # Đánh giá đường đi hiện tại
+        current_eval = self._evaluate_single_path(current_path, is_current=True)
+        evaluated_paths.append(current_eval)
+        
+        # Đánh giá các đường đi thay thế
+        for alt_path in alternative_paths:
+            alt_eval = self._evaluate_single_path(alt_path, is_current=False)
+            evaluated_paths.append(alt_eval)
+        
+        # Sắp xếp theo điểm tổng
+        evaluated_paths.sort(key=lambda x: x["total_score"], reverse=True)
+        
+        return evaluated_paths
+    
+    def select_optimal_path(self, evaluated_paths: List[Dict]) -> Dict:
+        """
+        CHỌN ĐƯỜNG ĐI TỐI ƯU
+        
+        Returns:
+            Đường đi tối ưu với lý do lựa chọn
+        """
+        
+        if not evaluated_paths:
+            return {"error": "Không có đường đi để lựa chọn"}
+        
+        optimal = evaluated_paths[0]
+        
+        # Thêm lý do lựa chọn
+        optimal["selection_reason"] = self._generate_selection_reason(
+            optimal, evaluated_paths
+        )
+        
+        return optimal
+    
+    def generate_improvement_suggestions(self, current_path: Dict,
+                                       optimal_path: Dict) -> List[str]:
+        """
+        SINH ĐỀ XUẤT CẢI THIỆN
+        
+        Returns:
+            Danh sách đề xuất cụ thể
+        """
+        
+        suggestions = []
+        
+        # So sánh các tiêu chí
+        current_scores = current_path.get("criterion_scores", {})
+        optimal_scores = optimal_path.get("criterion_scores", {})
+        
+        for criterion in self.optimization_criteria:
+            current = current_scores.get(criterion, 0)
+            optimal = optimal_scores.get(criterion, 0)
+            
+            if optimal > current + 0.2:  # Có thể cải thiện đáng kể
+                suggestion = self._generate_criterion_suggestion(criterion, current, optimal)
+                suggestions.append(suggestion)
+        
+        return suggestions
+    
+    # ========== PHƯƠNG THỨC PHỤ TRỢ ==========
+    
+    def _extract_advantages(self, scenario: Dict, pattern_recognition: Dict) -> List[str]:
+        """TRÍCH XUẤT ƯU ĐIỂM CỦA KỊCH BẢN"""
+        
+        advantages = []
+        
+        elegance = scenario.get("elegance", 0)
+        if elegance > 0.7:
+            advantages.append("Giải pháp thanh lịch, ngắn gọn")
+        
+        complexity = scenario.get("complexity", 0.5)
+        if complexity < 0.4:
+            advantages.append("Đơn giản, dễ hiểu")
+        elif complexity > 0.8:
+            advantages.append("Mạnh mẽ, xử lý được nhiều trường hợp")
+        
+        variations = scenario.get("elegant_variations", [])
+        if variations:
+            advantages.append(f"Có {len(variations)} biến thể tối ưu")
+        
+        return advantages
+    
+    def _extract_disadvantages(self, scenario: Dict, original_solution: str) -> List[str]:
+        """TRÍCH XUẤT NHƯỢC ĐIỂM"""
+        
+        disadvantages = []
+        
+        steps = scenario.get("steps", [])
+        if len(steps) > 10:
+            disadvantages.append("Hơi dài so với lời giải gốc")
+        
+        complexity = scenario.get("complexity", 0.5)
+        if complexity > 0.7:
+            disadvantages.append("Phức tạp, khó áp dụng")
+        
+        # So với lời giải gốc
+        original_steps = original_solution.count('\n') + 1
+        if len(steps) > original_steps * 1.5:
+            disadvantages.append(f"Dài hơn {len(steps)/original_steps:.1f} lần so với cách hiện tại")
+        
+        return disadvantages
+    
+    def _evaluate_single_path(self, path: Dict, is_current: bool) -> Dict:
+        """ĐÁNH GIÁ MỘT ĐƯỜNG ĐI"""
+        
+        if is_current:
+            # Đường đi hiện tại đã có phân tích đầy đủ
+            scores = path.get("criterion_scores", {})
+        else:
+            # Đánh giá đường đi thay thế
+            scores = self._estimate_criterion_scores(path)
+        
+        # Tính tổng điểm
+        total_score = sum(
+            scores.get(crit, 0.5) * self.optimization_criteria[crit]["weight"]
+            for crit in self.optimization_criteria
+        )
+        
+        return {
+            "name": path.get("name", "Unknown"),
+            "is_current": is_current,
+            "criterion_scores": scores,
+            "total_score": total_score,
+            "estimated_improvement": total_score - (0.5 if not is_current else 0)
+        }
+    
+    def _estimate_criterion_scores(self, path: Dict) -> Dict[str, float]:
+        """ƯỚC TÍNH ĐIỂM TIÊU CHÍ CHO ĐƯỜNG ĐI MỚI"""
+        
+        scores = {}
+        
+        # BREVITY: dựa trên số bước
+        length = path.get("estimated_length", 10)
+        if length <= 5:
+            scores["BREVITY"] = 1.0
+        elif length <= 8:
+            scores["BREVITY"] = 0.8
+        elif length <= 12:
+            scores["BREVITY"] = 0.5
+        else:
+            scores["BREVITY"] = 0.2
+        
+        # CLARITY: dựa trên elegance và advantages
+        elegance = path.get("elegance", 0.5)
+        advantages = path.get("advantages", [])
+        
+        clarity = elegance * 0.6
+        if any("dễ hiểu" in adv.lower() or "đơn giản" in adv.lower() for adv in advantages):
+            clarity += 0.4
+        scores["CLARITY"] = min(1.0, clarity)
+        
+        # RIGOR: giả định đường đi mới có độ chặt chẽ cao
+        scores["RIGOR"] = 0.7
+        
+        # CREATIVITY: dựa trên số lượng advantages và elegance
+        creativity = 0.0
+        if elegance > 0.7:
+            creativity += 0.5
+        creativity += min(len(advantages) * 0.1, 0.5)
+        scores["CREATIVITY"] = creativity
+        
+        return scores
+    
+    def _generate_selection_reason(self, optimal_path: Dict,
+                                 all_paths: List[Dict]) -> str:
+        """TẠO LÝ DO LỰA CHỌN"""
+        
+        if optimal_path["is_current"]:
+            return "Đường đi hiện tại đã tối ưu, không cần thay đổi"
+        
+        # So sánh với đường đi hiện tại
+        current_path = next((p for p in all_paths if p["is_current"]), None)
+        
+        if current_path:
+            improvement = optimal_path["total_score"] - current_path["total_score"]
+            
+            if improvement > 0.3:
+                return f"Tốt hơn đáng kể so với cách hiện tại (+{improvement:.2f} điểm)"
+            elif improvement > 0.1:
+                return f"Tốt hơn một chút so với cách hiện tại (+{improvement:.2f} điểm)"
+            else:
+                return "Tương đương với cách hiện tại, nhưng có thể thử để đa dạng hóa"
+        
+        return "Đường đi được chọn vì có điểm tổng cao nhất"
+    
+    def _generate_criterion_suggestion(self, criterion: str,
+                                     current_score: float,
+                                     optimal_score: float) -> str:
+        """TẠO ĐỀ XUẤT CẢI THIỆN CHO TIÊU CHÍ"""
+        
+        suggestions = {
+            "BREVITY": {
+                "low": "Giảm số bước bằng cách gộp các phép toán tương tự",
+                "medium": "Tìm cách giải ngắn hơn, loại bỏ bước thừa",
+                "high": "Đã ngắn gọn, có thể giữ nguyên"
+            },
+            "CLARITY": {
+                "low": "Thêm giải thích cho từng bước, dùng từ nối logic",
+                "medium": "Trình bày rõ ràng hơn, chia nhỏ bước phức tạp",
+                "high": "Đã rõ ràng, có thể thêm hình minh họa nếu cần"
+            },
+            "RIGOR": {
+                "low": "Bổ sung điều kiện, kiểm tra tính hợp lệ của phép toán",
+                "medium": "Chứng minh đầy đủ hơn, tránh nhảy bước",
+                "high": "Đã chặt chẽ, có thể thêm phần kiểm chứng"
+            },
+            "CREATIVITY": {
+                "low": "Thử cách giải khác, áp dụng phương pháp mới",
+                "medium": "Kết hợp nhiều phương pháp, tìm cách giải độc đáo",
+                "high": "Đã sáng tạo, có thể phát triển thành phương pháp tổng quát"
+            }
+        }
+        
+        # Xác định mức độ cần cải thiện
+        if optimal_score - current_score > 0.4:
+            level = "low"
+        elif optimal_score - current_score > 0.2:
+            level = "medium"
+        else:
+            level = "high"
+        
+        criterion_name = self.optimization_criteria[criterion]["description"]
+        suggestion = suggestions[criterion].get(level, "Có thể cải thiện")
+        
+        return f"{criterion_name}: {suggestion}"
+
+
+class InsightSynthesizer:
+    """TỔNG HỢP INSIGHT ĐA CHIỀU TỪ BÀI TOÁN"""
+    
+    def __init__(self):
+        self.insight_categories = [
+            "mathematical", "pedagogical", "cognitive", 
+            "historical", "creative"
+        ]
+    
+    def extract_mathematical_insights(self, problem_data: Dict,
+                                    previous_results: Dict) -> List[ProblemInsight]:
+        """
+        TRÍCH XUẤT INSIGHT TOÁN HỌC
+        
+        Returns:
+            Danh sách insight toán học
+        """
+        
+        insights = []
+        
+        # Insight về pattern
+        pattern_recognition = previous_results.get("pattern_recognition", {})
+        primary_pattern = pattern_recognition.get("primary_pattern")
+        
+        if primary_pattern:
+            insights.append(ProblemInsight(
+                insight_type="PATTERN_DISCOVERY",
+                content=f"Nhận diện pattern: {primary_pattern.get('pattern_name')}",
+                depth_level=2,
+                evidence=[primary_pattern.get("signatures_found", [])[0] if primary_pattern.get("signatures_found") else ""],
+                applications=["Giải bài toán tương tự", "Nhận diện nhanh dạng bài"],
+                related_patterns=pattern_recognition.get("all_patterns", []),
+                confidence=primary_pattern.get("match_score", 0.5)
+            ))
+        
+        # Insight về phương pháp giải
+        scenario_prediction = previous_results.get("scenario_prediction", {})
+        top_scenario = scenario_prediction.get("recommended_primary_scenario")
+        
+        if top_scenario:
+            insights.append(ProblemInsight(
+                insight_type="SOLUTION_STRATEGY",
+                content=f"Chiến lược giải tối ưu: {top_scenario.get('name')}",
+                depth_level=3,
+                evidence=[f"Xác suất: {top_scenario.get('probability', 0):.1%}"],
+                applications=["Áp dụng cho bài toán cùng dạng", "Dạy học sinh phương pháp này"],
+                related_patterns=[primary_pattern.get("pattern_name")] if primary_pattern else [],
+                confidence=top_scenario.get("probability", 0.5)
+            ))
+        
+        # Insight về độ khó
+        surface_scan = previous_results.get("surface_scan", {})
+        complexity = surface_scan.get("complexity_estimate", 5)
+        
+        insights.append(ProblemInsight(
+            insight_type="DIFFICULTY_ANALYSIS",
+            content=f"Độ khó ước tính: {complexity}/10",
+            depth_level=1,
+            evidence=[f"Mật độ toán học: {surface_scan.get('mathematical_density', 0):.2f}"],
+            applications=["Phân loại bài tập", "Xác định thời gian cần thiết để giải"],
+            related_patterns=[],
+            confidence=0.8
+        ))
+        
+        return insights
+    
+    def extract_pedagogical_insights(self, problem_data: Dict,
+                                   previous_results: Dict) -> List[ProblemInsight]:
+        """
+        TRÍCH XUẤT INSIGHT SƯ PHẠM
+        
+        Returns:
+            Danh sách insight sư phạm
+        """
+        
+        insights = []
+        
+        # Insight về lỗi thường gặp
+        scenario_prediction = previous_results.get("scenario_prediction", {})
+        error_scenarios = scenario_prediction.get("layer2_error", [])
+        
+        for error in error_scenarios[:2]:  # Lấy 2 lỗi phổ biến nhất
+            insights.append(ProblemInsight(
+                insight_type="COMMON_ERROR",
+                content=f"Học sinh thường mắc lỗi: {error.get('error_type')}",
+                depth_level=2,
+                evidence=[f"Mô tả: {error.get('description', '')}", 
+                         f"Xác suất: {error.get('probability', 0):.1%}"],
+                applications=["Cảnh báo học sinh trước", "Thiết kế bài tập phòng ngừa"],
+                related_patterns=[],
+                confidence=error.get("probability", 0.5)
+            ))
+        
+        # Insight về điểm mạnh/yếu trong lời giải
+        logic_chain = previous_results.get("logic_chain_analysis", {})
+        quality_assessment = logic_chain.get("quality_assessment", {})
+        
+        if quality_assessment:
+            strengths = quality_assessment.get("strengths", [])
+            weaknesses = quality_assessment.get("weaknesses", [])
+            
+            for strength in strengths[:2]:
+                insights.append(ProblemInsight(
+                    insight_type="STRENGTH_IDENTIFICATION",
+                    content=f"Điểm mạnh: {strength}",
+                    depth_level=2,
+                    evidence=["Phân tích chất lượng chuỗi logic"],
+                    applications=["Khen ngợi học sinh", "Khuyến khích phát huy"],
+                    related_patterns=[],
+                    confidence=0.7
+                ))
+            
+            for weakness in weaknesses[:2]:
+                insights.append(ProblemInsight(
+                    insight_type="IMPROVEMENT_OPPORTUNITY",
+                    content=f"Cần cải thiện: {weakness}",
+                    depth_level=2,
+                    evidence=["Phân tích chất lượng chuỗi logic"],
+                    applications=["Hướng dẫn học sinh sửa lỗi", "Thiết kế bài tập bổ trợ"],
+                    related_patterns=[],
+                    confidence=0.7
+                ))
+        
+        return insights
+    
+    def extract_cognitive_insights(self, problem_data: Dict,
+                                 previous_results: Dict) -> List[ProblemInsight]:
+        """
+        TRÍCH XUẤT INSIGHT NHẬN THỨC
+        
+        Returns:
+            Danh sách insight nhận thức
+        """
+        
+        insights = []
+        
+        # Insight về tư duy học sinh
+        student_solution = problem_data.get("student_solution", "")
+        if student_solution:
+            # Phân tích mức độ tư duy
+            thinking_level = self._assess_thinking_level(student_solution)
+            
+            insights.append(ProblemInsight(
+                insight_type="COGNITIVE_LEVEL",
+                content=f"Mức độ tư duy: {thinking_level}",
+                depth_level=3,
+                evidence=[f"Phân tích lời giải học sinh: {student_solution[:50]}..."],
+                applications=["Điều chỉnh phương pháp dạy", "Giao bài tập phù hợp"],
+                related_patterns=[],
+                confidence=0.6
+            ))
+        
+        # Insight về khó khăn nhận thức
+        completeness_audit = previous_results.get("completeness_audit", {})
+        missing_items = completeness_audit.get("missing_items", [])
+        
+        if missing_items:
+            insights.append(ProblemInsight(
+                insight_type="COGNITIVE_GAP",
+                content=f"Khoảng trống nhận thức: Thiếu {len(missing_items)} yếu tố quan trọng",
+                depth_level=2,
+                evidence=missing_items[:3],
+                applications=["Bổ sung kiến thức nền", "Luyện tập kỹ năng còn yếu"],
+                related_patterns=[],
+                confidence=0.7
+            ))
+        
+        return insights
+    
+    def extract_historical_insights(self, problem_data: Dict,
+                                  previous_results: Dict) -> List[ProblemInsight]:
+        """
+        TRÍCH XUẤT INSIGHT LỊCH SỬ
+        
+        Returns:
+            Danh sách insight lịch sử
+        """
+        
+        insights = []
+        
+        # Insight về nguồn gốc bài toán
+        pattern_recognition = previous_results.get("pattern_recognition", {})
+        primary_pattern = pattern_recognition.get("primary_pattern")
+        
+        if primary_pattern:
+            pattern_name = primary_pattern.get("pattern_name", "")
+            
+            historical_context = self._get_historical_context(pattern_name)
+            if historical_context:
+                insights.append(ProblemInsight(
+                    insight_type="HISTORICAL_CONTEXT",
+                    content=f"Bài toán thuộc dạng: {pattern_name}",
+                    depth_level=1,
+                    evidence=[historical_context],
+                    applications=["Giới thiệu lịch sử phát triển", "Kết nối với kiến thức cổ điển"],
+                    related_patterns=[pattern_name],
+                    confidence=0.8
+                ))
+        
+        # Insight về sự phát triển của phương pháp giải
+        scenario_prediction = previous_results.get("scenario_prediction", {})
+        elegant_variations = []
+        
+        for layer in ["layer1_algorithmic", "layer3_optimization"]:
+            scenarios = scenario_prediction.get(layer, [])
+            for scenario in scenarios:
+                elegant_variations.extend(scenario.get("elegant_variations", []))
+        
+        if elegant_variations:
+            insights.append(ProblemInsight(
+                insight_type="METHOD_EVOLUTION",
+                content=f"Phương pháp giải đã phát triển qua {len(elegant_variations)} biến thể",
+                depth_level=3,
+                evidence=elegant_variations[:2],
+                applications=["Dạy lịch sử toán học", "Khuyến khích sáng tạo"],
+                related_patterns=[],
+                confidence=0.6
+            ))
+        
+        return insights
+    
+    def extract_creative_insights(self, problem_data: Dict,
+                                previous_results: Dict) -> List[ProblemInsight]:
+        """
+        TRÍCH XUẤT INSIGHT SÁNG TẠO
+        
+        Returns:
+            Danh sách insight sáng tạo
+        """
+        
+        insights = []
+        
+        # Insight về cách giải sáng tạo
+        path_optimization = previous_results.get("path_optimization", {})
+        optimal_path = path_optimization.get("optimal_path", {})
+        
+        if optimal_path and not optimal_path.get("is_current", True):
+            insights.append(ProblemInsight(
+                insight_type="CREATIVE_SOLUTION",
+                content=f"Cách giải sáng tạo: {optimal_path.get('name', '')}",
+                depth_level=3,
+                evidence=[optimal_path.get("selection_reason", "")],
+                applications=["Mở rộng tư duy", "Thiết kế bài tập nâng cao"],
+                related_patterns=[],
+                confidence=0.7
+            ))
+        
+        # Insight về mở rộng bài toán
+        scenario_prediction = previous_results.get("scenario_prediction", {})
+        extension_scenarios = scenario_prediction.get("layer4_extension", [])
+        
+        for scenario in extension_scenarios[:2]:
+            insights.append(ProblemInsight(
+                insight_type="PROBLEM_EXTENSION",
+                content=f"Mở rộng bài toán: {scenario.get('extension_type')}",
+                depth_level=3,
+                evidence=[scenario.get("description", "")],
+                applications=["Thiết kế bài tập mở rộng", "Phát triển đề thi"],
+                related_patterns=[],
+                confidence=0.6
+            ))
+        
+        return insights
+    
+    def synthesize_principles(self, all_insights: Dict) -> List[Dict]:
+        """
+        TỔNG HỢP CÁC INSIGHT THÀNH NGUYÊN TẮC
+        
+        Returns:
+            Danh sách nguyên tắc tổng hợp
+        """
+        
+        principles = []
+        
+        # Nguyên tắc từ insight toán học
+        math_insights = all_insights.get("mathematical_insights", [])
+        if math_insights:
+            principles.append({
+                "principle": "PATTERN_FIRST",
+                "description": "Luôn nhận diện pattern trước khi giải",
+                "source_insights": [insight.insight_type for insight in math_insights],
+                "applicability": "HIGH"
+            })
+        
+        # Nguyên tắc từ insight sư phạm
+        pedagogical_insights = all_insights.get("pedagogical_insights", [])
+        if pedagogical_insights:
+            principles.append({
+                "principle": "ANTICIPATE_ERRORS",
+                "description": "Dự đoán và phòng ngừa lỗi trước khi chúng xảy ra",
+                "source_insights": [insight.insight_type for insight in pedagogical_insights],
+                "applicability": "MEDIUM"
+            })
+        
+        # Nguyên tắc từ insight nhận thức
+        cognitive_insights = all_insights.get("cognitive_insights", [])
+        if cognitive_insights:
+            principles.append({
+                "principle": "ADAPT_TO_LEVEL",
+                "description": "Điều chỉnh phương pháp theo mức độ tư duy của học sinh",
+                "source_insights": [insight.insight_type for insight in cognitive_insights],
+                "applicability": "HIGH"
+            })
+        
+        return principles
+    
+    # ========== PHƯƠNG THỨC PHỤ TRỢ ==========
+    
+    def _assess_thinking_level(self, solution_text: str) -> str:
+        """ĐÁNH GIÁ MỨC ĐỘ TƯ DUY"""
+        
+        text_lower = solution_text.lower()
+        
+        # Kiểm tra các dấu hiệu tư duy bậc cao
+        high_level_indicators = [
+            "tổng quát", "khái quát", "trường hợp", "giả sử", 
+            "phản chứng", "quy nạp", "tương đương"
+        ]
+        
+        low_level_indicators = [
+            "tính", "thay số", "áp dụng", "công thức"
+        ]
+        
+        high_count = sum(1 for indicator in high_level_indicators if indicator in text_lower)
+        low_count = sum(1 for indicator in low_level_indicators if indicator in text_lower)
+        
+        if high_count > low_count:
+            return "TƯ DUY BẬC CAO"
+        elif high_count == low_count:
+            return "TƯ DUY TRUNG BÌNH"
+        else:
+            return "TƯ DUY CƠ BẢN"
+    
+    def _get_historical_context(self, pattern_name: str) -> str:
+        """LẤY NGỮ CẢNH LỊCH SỬ CHO PATTERN"""
+        
+        historical_map = {
+            "HỆ_PHƯƠNG_TRÌNH_ĐỐI_XỨNG": "Phương pháp đặt S,P có từ thế kỷ 16",
+            "PHƯƠNG_TRÌNH_CHỨA_CĂN_THỨC": "Bài toán căn thức xuất hiện từ thời Hy Lạp cổ đại",
+            "CHỨNG_MINH_HAI_TAM_GIÁC_ĐỒNG_DẠNG": "Khái niệm đồng dạng do Thales phát hiện",
+            "CHỨNG_MINH_BẤT_ĐẲNG_THỨC_BẰNG_AM_GM": "Bất đẳng thức AM-GM được chứng minh bởi Cauchy"
+        }
+        
+        return historical_map.get(pattern_name, "Không có thông tin lịch sử cụ thể")
+
+
+# ========== HOÀN THIỆN PHƯƠNG THỨC BỊ CẮT ==========
+
+def _assess_insight_quality(self, results: Dict) -> float:
+    """
+    ĐÁNH GIÁ CHẤT LƯỢNG INSIGHT
+    
+    Tính điểm từ 0-100 dựa trên số lượng và độ sâu của insight
+    """
+    
+    insight_synthesis = results.get("insight_synthesis", {})
+    
+    # Tổng hợp tất cả insight
+    all_insights = []
+    for category in ["mathematical_insights", "pedagogical_insights", 
+                    "cognitive_insights", "historical_insights", 
+                    "creative_insights"]:
+        insights = insight_synthesis.get(category, [])
+        if isinstance(insights, list):
+            all_insights.extend(insights)
+    
+    if not all_insights:
+        return 0.0
+    
+    # Tính điểm số lượng (tối đa 40 điểm)
+    quantity_score = min(len(all_insights) * 4, 40)  # 10 insight = 40 điểm
+    
+    # Tính điểm độ sâu (tối đa 60 điểm)
+    total_depth = 0
+    valid_insights = 0
+    
+    for insight in all_insights:
+        if hasattr(insight, 'depth_level'):
+            total_depth += insight.depth_level
+            valid_insights += 1
+    
+    if valid_insights > 0:
+        avg_depth = total_depth / valid_insights
+        depth_score = (avg_depth / 3) * 60  # depth_level max = 3
+    else:
+        depth_score = 0
+    
+    # Tổng điểm
+    total_score = quantity_score + depth_score
+    
+    # Điều chỉnh dựa trên confidence
+    total_confidence = 0
+    for insight in all_insights:
+        if hasattr(insight, 'confidence'):
+            total_confidence += insight.confidence
+    
+    if valid_insights > 0:
+        avg_confidence = total_confidence / valid_insights
+        adjusted_score = total_score * avg_confidence
+    else:
+        adjusted_score = total_score * 0.7  # Mặc định
+    
+    return min(100.0, adjusted_score)
+
+
+def _check_item_in_solution(self, item: str, solution_text: str) -> bool:
+    """
+    KIỂM TRA XEM CHECKLIST ITEM CÓ TRONG LỜI GIẢI KHÔNG
+    """
+    
+    item_lower = item.lower()
+    solution_lower = solution_text.lower()
+    
+    # Chuyển checklist item thành từ khóa tìm kiếm
+    keywords = self._extract_keywords_from_item(item_lower)
+    
+    if not keywords:
+        return False
+    
+    # Kiểm tra xem có đủ từ khóa không
+    found_keywords = sum(1 for kw in keywords if kw in solution_lower)
+    required_ratio = 0.7  # Cần 70% từ khóa xuất hiện
+    
+    return found_keywords >= len(keywords) * required_ratio
+
+
+def _extract_keywords_from_item(self, item: str) -> List[str]:
+    """
+    TRÍCH XUẤT TỪ KHÓA TỪ CHECKLIST ITEM
+    """
+    
+    # Loại bỏ từ dừng
+    stop_words = {'cần', 'kiểm tra', 'xem', 'có', 'đã', 'chưa', 'nên', 'phải'}
+    
+    words = item.split()
+    keywords = [word for word in words if word not in stop_words and len(word) > 1]
+    
+    return keywords
+
+
+def _find_evidence(self, item: str, solution_text: str) -> str:
+    """
+    TÌM BẰNG CHỨNG CHO CHECKLIST ITEM TRONG LỜI GIẢI
+    """
+    
+    keywords = self._extract_keywords_from_item(item.lower())
+    solution_lines = solution_text.split('\n')
+    
+    for line in solution_lines:
+        line_lower = line.lower()
+        if any(keyword in line_lower for keyword in keywords):
+            return line.strip()[:100]  # Trả về 100 ký tự đầu
+    
+    return "Không tìm thấy bằng chứng cụ thể"
+
+
+# ========== TEST HOÀN THIỆN ==========
+
+if __name__ == "__main__":
+    """
+    KIỂM TRA TOÀN BỘ DEEP MATHEMATICAL BRAIN
+    """
+    
+    print("🧠 KIỂM TRA DEEP MATHEMATICAL BRAIN - HOÀN THIỆN")
+    
+    # Tạo MathematicalReflexChain
+    reflex_chain = MathematicalReflexChain()
+    
+    # Tạo DeepMathematicalBrain
+    brain = DeepMathematicalBrain(reflex_chain)
+    
+    # Dữ liệu test
+    problem_data = {
+        "problem_text": "Cho x, y > 0 thỏa mãn x + y = 1. Tìm giá trị nhỏ nhất của P = 1/x + 1/y.",
+        "student_solution": "Bước 1: Ta có x + y = 1.\nBước 2: Áp dụng bất đẳng thức AM-GM: P = (x+y)(1/x+1/y) = 2 + y/x + x/y.\nBước 3: Ta có y/x + x/y ≥ 2 (theo AM-GM).\nBước 4: Suy ra P ≥ 4.\nBước 5: Vậy min P = 4 khi x = y = 1/2.",
+        "context": "Toán lớp 9 - Bất đẳng thức",
+        "expected_outcome": "P ≥ 4, min P = 4"
+    }
+    
+    print("\n🔍 BẮT ĐẦU PHÂN TÍCH SÂU...")
+    
+    try:
+        # Phân tích sâu
+        results = brain.analyze_problem_deeply(problem_data)
+        
+        print("\n✅ PHÂN TÍCH THÀNH CÔNG!")
+        print(f"- Tổng số insight: {len(results.get('insight_synthesis', {}).get('mathematical_insights', []))}")
+        print(f"- Điểm chất lượng insight: {results.get('overall_assessment', {}).get('insight_quality', 0):.1f}")
+        print(f"- Đánh giá tổng thể: {results.get('overall_assessment', {}).get('rating_level', 'CHƯA XÁC ĐỊNH')}")
+        
+        # Kiểm tra từng module
+        print("\n🧩 KIỂM TRA CÁC MODULE:")
+        
+        # StepAnalyzer
+        analyzer = StepAnalyzer()
+        steps = analyzer.analyze_steps(problem_data["student_solution"])
+        print(f"✓ StepAnalyzer: Phân tích được {len(steps)} bước")
+        
+        # LogicChainBuilder
+        builder = LogicChainBuilder()
+        chain = builder.build_chain(steps)
+        print(f"✓ LogicChainBuilder: Xây dựng chuỗi với {len(chain.steps)} bước, coherence={chain.overall_coherence:.2f}")
+        
+        # SolutionOptimizer
+        optimizer = SolutionOptimizer()
+        current_path = optimizer.analyze_current_path(problem_data["student_solution"])
+        print(f"✓ SolutionOptimizer: Điểm hiện tại = {current_path['total_score']:.2f}")
+        
+        # InsightSynthesizer
+        synthesizer = InsightSynthesizer()
+        insights = synthesizer.extract_mathematical_insights(problem_data, results)
+        print(f"✓ InsightSynthesizer: Trích xuất được {len(insights)} insight toán học")
+        
+        print("\n🎯 DEEP MATHEMATICAL BRAIN ĐÃ HOẠT ĐỘNG HOÀN CHỈNH!")
+        
+    except Exception as e:
+        print(f"\n❌ LỖI TRONG QUÁ TRÌNH KIỂM TRA: {e}")
+        import traceback
+        traceback.print_exc()      
