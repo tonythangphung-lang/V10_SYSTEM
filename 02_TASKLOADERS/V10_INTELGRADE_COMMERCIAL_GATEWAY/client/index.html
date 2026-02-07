@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IntelGrade V6.1</title>
+
+    <!-- 1. Preconnect to Google Fonts for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- 2. Google Fonts: Exo 2 (400, 700) & Rajdhani (500, 700) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Rajdhani:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 3. Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 4. Tailwind Configuration (Optional: Map fonts for utility usage) -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              deepIndigo: '#0F172A',
+            },
+            fontFamily: {
+              // Sử dụng class="font-main" cho tiêu đề
+              main: ['"Exo 2"', 'sans-serif'],
+              // Sử dụng class="font-tech" cho số liệu
+              tech: ['"Rajdhani"', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <!-- 5. Body Setup: Deep Indigo Background & Default Text Color -->
+  <body class="bg-[#0F172A] text-white antialiased">
+    
+    <!-- Root Application Container -->
+    <div id="root"></div>
+
+    <!-- 6. Main Script -->
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>
