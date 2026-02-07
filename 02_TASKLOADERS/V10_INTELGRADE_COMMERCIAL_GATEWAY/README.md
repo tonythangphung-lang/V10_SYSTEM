@@ -14,7 +14,7 @@ V10_INTELGRADE_FINAL/
 
 CHI TIẾT THƯ MỤC
 
-PHASE01_V6_1/
+client/
 ├── public/              # Chứa các tài nguyên tĩnh như Logo, Icon
 ├── src/                 # "Trái tim" của ứng dụng
 │   ├── assets/          # Chứa hình ảnh, font chữ nội thất nhập khẩu
