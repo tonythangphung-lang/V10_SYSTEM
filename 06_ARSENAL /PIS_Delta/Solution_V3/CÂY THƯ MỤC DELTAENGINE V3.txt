@@ -1,0 +1,87 @@
+DELTAENGINE_V3_SYSTEM/
+│
+├── 00_CORE_PHILOSOPHY/
+│   ├── TRITAM_MANIFESTO.md           # Tuyên ngôn toán học thuần khiết
+│   ├── ZEROCOST_PHILOSOPHY.md        # Triết lý Zero Cost
+│   ├── DELTA_MATHEMATICS.md          # Toán học đằng sau Delta Engine
+│   └── ARCHITECTURE_PRINCIPLES.md    # Nguyên tắc kiến trúc
+│
+├── 01_IMAGE_PREPROCESSOR/
+│   ├── MODULE_SUMMARY.md             # [M01] Xử lý ảnh đầu vào
+│   ├── ColorSpaceFilter.ts           # Lọc không gian màu RGB/HSV
+│   ├── AdaptiveBinarizer.ts          # Nhị phân hóa thích nghi
+│   └── NoiseReducer.ts               # Khử nhiễu wavelet
+│
+├── 02_SLANT_DETECTOR/
+│   ├── MODULE_SUMMARY.md             # [M02] Phát hiện góc nghiêng
+│   ├── RadonTransform.ts             # Biến đổi Radon
+│   ├── HoughLineDetector.ts          # Phát hiện đường Hough
+│   └── GlobalSkewEstimator.ts        # Ước lượng nghiêng toàn ảnh
+│
+├── 03_INTEGRAL_OPTIMIZER/
+│   ├── MODULE_SUMMARY.md             # [M03] Tối ưu tích phân ảnh
+│   ├── SummedAreaTable.ts            # Bảng tích phân Viola-Jones
+│   ├── FastRegionCalculator.ts       # Tính vùng O(1)
+│   └── MultiScaleIntegral.ts         # Tích phân đa tỷ lệ
+│
+├── 04_GRID_DETECTOR/
+│   ├── MODULE_SUMMARY.md             # [M04] Phát hiện lưới ô ly
+│   ├── RotatedProjection.ts          # Chiếu xoay theo góc
+│   ├── PeakDetection.ts              # Phát hiện đỉnh thông minh
+│   └── LineClassifier.ts             # Phân loại dòng kẻ vs nét chữ
+│
+├── 05_SOFT_ERASER/
+│   ├── MODULE_SUMMARY.md             # [M05] Xóa mờ thông minh
+│   ├── AdaptiveEraser.ts             # Xóa thích nghi theo ngữ cảnh
+│   ├── GhostPixelGenerator.ts        # Tạo pixel ma bảo toàn thông tin
+│   └── IntersectionPreserver.ts      # Bảo vệ điểm giao cắt
+│
+├── 06_DIRECTIONAL_HEALER/
+│   ├── MODULE_SUMMARY.md             # [M06] Hàn gắn định hướng
+│   ├── StrokeVectorMapper.ts         # Bản đồ vector nét chữ
+│   ├── DirectionalMorphology.ts      # Hình thái học định hướng
+│   └── InpaintingEngine.ts           # Động cơ tái tạo ảnh
+│
+├── 07_FINGERPRINT_EXTRACTOR/
+│   ├── MODULE_SUMMARY.md             # [M07] Trích xuất định danh
+│   ├── SlantAngleAnalyzer.ts         # Phân tích góc nghiêng viết
+│   ├── StrokeDensityCalculator.ts    # Tính mật độ nét
+│   ├── WritingPressureEstimator.ts   # Ước lượng áp lực viết
+│   └── FingerprintVectorizer.ts      # Vector hóa vân tay chữ
+│
+├── 08_CLUSTERING_ENGINE/
+│   ├── MODULE_SUMMARY.md             # [M08] Gom nhóm học sinh
+│   ├── DeltaComparator.ts            # So sánh Delta Δ
+│   ├── HierarchicalClustering.ts     # Phân cụm phân cấp
+│   ├── SimilarityMatrix.ts           # Ma trận tương đồng
+│   └── ClusterVisualizer.ts          # Trực quan hóa nhóm
+│
+├── 09_PERFORMANCE_OPTIMIZER/
+│   ├── MODULE_SUMMARY.md             # [M09] Tối ưu hiệu năng
+│   ├── WebWorkerOrchestrator.ts      # Điều phối xử lý song song
+│   ├── WebGLAccelerator.ts           # Tăng tốc GPU
+│   ├── MemoryPoolManager.ts          # Quản lý bộ nhớ
+│   └── CacheStrategies.ts            # Chiến lược cache
+│
+├── 10_API_ORCHESTRATOR/
+│   ├── MODULE_SUMMARY.md             # [M10] Điều phối tổng thể
+│   ├── PipelineOrchestrator.ts       # Điều phối pipeline
+│   ├── DeltaEngineFacade.ts          # Facade pattern chính
+│   ├── ErrorHandler.ts               # Xử lý lỗi thông minh
+│   └── ProgressTracker.ts            # Theo dõi tiến độ
+│
+├── 11_TEST_SUITE/
+│   ├── MODULE_SUMMARY.md             # Bộ kiểm thử
+│   ├── UnitTestRunner.ts             # Chạy unit test
+│   ├── IntegrationTestSuite.ts       # Kiểm thử tích hợp
+│   ├── PerformanceBenchmark.ts       # Đo hiệu năng
+│   └── VisualTestVerifier.ts         # Kiểm tra bằng mắt
+│
+├── 12_DEPLOYMENT_PACKAGE/
+│   ├── MODULE_SUMMARY.md             # Gói triển khai
+│   ├── DockerConfigs/                # Cấu hình Docker
+│   ├── CloudDeployment/              # Triển khai đám mây
+│   ├── APIDocumentation/             # Tài liệu API
+│   └── Examples/                     # Ví dụ sử dụng
+│
+└── DELTAENGINE_V3_MAIN.ts            # File chính tích hợp
