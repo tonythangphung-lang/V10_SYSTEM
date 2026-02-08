@@ -1,4 +1,4 @@
-Passive image separation delta (PIS_Delta)
+## Passive image separation delta (PIS_Delta)
 
 1. Tư duy "Đo và So sánh Sai lệch" là CHÍNH XÁC:
 Mỗi học sinh có "chữ ký số" riêng qua các chỉ số
