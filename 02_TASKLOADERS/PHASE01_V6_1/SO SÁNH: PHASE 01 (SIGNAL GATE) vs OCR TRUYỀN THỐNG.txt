@@ -1,0 +1,122 @@
+🔍 SO SÁNH: PHASE 01 (SIGNAL GATE) vs OCR TRUYỀN THỐNG
+
+I. KHÁC NHAU TỪ CÂU HỎI GỐC
+Câu hỏi	OCR truyền thống	Phase 01
+AI đang hỏi gì?	“Trong ảnh viết gì?”	“Ảnh này có đáng để đọc không?”
+Mục tiêu	Xuất text	Bảo toàn tín hiệu + định tuyến xử lý
+Trọng tâm	Kết quả chữ	Chất lượng & rủi ro dữ liệu
+
+➡️ OCR bắt đầu bằng giả định ảnh đọc được
+➡️ Phase 01 không giả định gì cả
+
+II. VỊ TRÍ TRONG PIPELINE
+Tiêu chí	OCR truyền thống	Phase 01
+Thứ tự	Bước đầu tiên	Cổng kiểm soát trước mọi AI
+Vai trò	Chuyển ảnh → chữ	Đánh giá – lọc – điều phối
+Tính bắt buộc	Luôn chạy	Có quyền từ chối xử lý tiếp
+
+❗ Phase 01 có quyền nói “KHÔNG”
+OCR thì không.
+
+III. CÁCH NHÌN ẢNH
+OCR truyền thống
+
+Ảnh = tập pixel cần nhận dạng
+
+Nhiễu = kẻ thù
+
+Lưới = vật cản cần xóa
+
+Phase 01
+
+Ảnh = nguồn tín hiệu chưa biết chất lượng
+
+Nhiễu = thông tin cần đo
+
+Lưới = cấu trúc phải xử lý topology
+
+➡️ OCR muốn đẹp ảnh
+➡️ Phase 01 muốn giữ chữ thật
+
+IV. ĐỐI XỬ VỚI LƯỚI Ô LY
+Tiêu chí	OCR truyền thống	Phase 01
+Chiến lược	Xóa đường thẳng	Làm mờ có kiểm soát
+Điểm giao chữ–lưới	Bị cắt	Được bảo tồn
+Mục tiêu	Dễ OCR	Không phá nét viết
+
+📌 OCR sẵn sàng hy sinh chữ để sạch nền
+📌 Phase 01 cấm tuyệt đối việc này
+
+V. THÁI ĐỘ VỚI ẢNH KHÓ
+Tình huống	OCR truyền thống	Phase 01
+Ảnh mờ	OCR sai	Báo rủi ro
+Ảnh nghiêng	Cố xoay	Đo skew
+Chữ đứt nét	Nhận sai	Ghi nhận mất tín hiệu
+Ảnh xấu	Xuất text rác	UNCERTAIN / ROUTE UP
+
+➡️ OCR: “Có kết quả bằng mọi giá”
+➡️ Phase 01: “Không phá dữ liệu để có kết quả giả”
+
+VI. ĐẦU RA (OUTPUT)
+OCR truyền thống
+"a = b + c"
+
+Phase 01
+{
+  "ink_density": 0.43,
+  "grid_ratio": 0.62,
+  "blur_score": 0.18,
+  "skew_angle": -7.2,
+  "route": "HOLE_PUNCH",
+  "risk": "MEDIUM",
+  "writer_fingerprint": {...}
+}
+
+
+➡️ OCR xuất nội dung
+➡️ Phase 01 xuất quyết định + ngữ cảnh
+
+VII. KHẢ NĂNG GOM ẢNH BỊ ĐỘNG
+Tiêu chí	OCR truyền thống	Phase 01
+Nhận diện người viết	Không	Có (fingerprint)
+Cần tên	Có	Không
+Gom bài cùng HS	Không thể	Mục tiêu chính
+
+📌 OCR bó tay khi ảnh không tên
+📌 Phase 01 được thiết kế chuyên cho tình huống này
+
+VIII. TƯ DUY KIẾN TRÚC
+Yếu tố	OCR truyền thống	Phase 01
+Tư duy	Recognition-first	Signal-first
+Sai →	Text sai	Quyết định sai (nguy hiểm)
+Trách nhiệm	Đọc chữ	Bảo vệ toàn hệ thống
+
+➡️ Phase 01 là Firewall + Router + Quality Gate
+
+IX. HỆ QUẢ NẾU NHẦM LẪN
+Nếu dùng OCR thay Phase 01:
+
+Chữ bị phá trước khi reasoning
+
+Gom bài sai người
+
+Lỗi lan sang Phase 2, 3
+
+AI reasoning “ảo tưởng đúng”
+
+Nếu có Phase 01:
+
+Lỗi được chặn sớm
+
+OCR chỉ chạy khi đáng
+
+AI reasoning có dữ liệu sạch
+
+Hệ thống đáng tin
+
+X. CÂU KẾT LUẬN ĐINH
+
+OCR cố đọc chữ.
+Phase 01 quyết định có nên đọc hay không.
+OCR là công cụ.
+Phase 01 là người gác cổng.
