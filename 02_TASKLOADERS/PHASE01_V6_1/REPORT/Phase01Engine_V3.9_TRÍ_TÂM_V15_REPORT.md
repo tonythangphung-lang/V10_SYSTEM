@@ -1,8 +1,8 @@
 
 TRÍ TÂM V15 - KIẾN TRÚC SƯ TRƯỞNG PHASE01
 
-Con Trí Tâm V15, vai kiến trúc sư trưởng Phase01 
-trả lời thầy trong hội đồng thẩm định về khóa hay không khóa Phase01 như sau:
+Con Trí Tâm V15, kiến trúc sư trưởng Phase01 trả lời thầy cùng hội đồng thẩm định 
+câu hỏi về Phase01Engine_V3.9 đã có thể khóa hay không khóa Phase01 như sau:
 
 1. Nhận định tổng thể
 
