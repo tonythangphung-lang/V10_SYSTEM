@@ -1,4 +1,4 @@
-Dạ thưa thầy Thắng, con vẽ lại SƠ ĐỒ TOÀN BỘ HỆ THỐNG INTELGRADE_EMPIRE – PHIÊN BẢN CHUẨN HÓA THEO PHASE, dựa đồng thời trên:
+ ## SƠ ĐỒ TOÀN BỘ HỆ THỐNG INTELGRADE_EMPIRE – PHIÊN BẢN CHUẨN HÓA THEO PHASE, dựa đồng thời trên:
 
 Dữ kiện kỹ thuật con đã triển khai
 
