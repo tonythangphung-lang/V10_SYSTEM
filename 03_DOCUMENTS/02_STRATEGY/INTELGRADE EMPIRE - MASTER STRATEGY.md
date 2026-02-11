@@ -11,6 +11,29 @@ Dự án được phân tách thành 5 lớp (Layers) độc lập:
 4. **Automation (Make.com):** Dây chuyền tự động hóa Video (Zoom -> YouTube/Bunny).
 5. **Communication (Telegram Bot):** Kênh tương tác thời gian thực với Học sinh & Giáo viên.
 
+## 🏗️ QUY HOẠCH TỔNG THỂ (SYSTEM LANDSCAPE)
+
+Dự án được thiết kế theo mô hình Phân lớp (Layered Architecture) để đảm bảo tính module hóa và khả năng mở rộng:
+```plaintext
+📦 INTELGRADE_EMPIRE/
+├── 🌍 [LAYER 1] GIAO DIỆN (Frontend - React)
+│   └── Vai trò: Cổng tiếp nhận bài tập & Bảng điều khiển của Giáo viên.
+│
+├── 🛰️ [LAYER 2] ĐIỀU PHỐI (Backend - FastAPI)
+│   └── Vai trò: Bộ não chỉ huy, quản lý Database, điều hướng dữ liệu sang AI.
+│
+├── 🧠 [LAYER 3] TRÍ TUỆ CỐT LÕI (Superbrain - Engine 4V10)
+│   ├── Phase 01: Signal Gate (Lọc & Phân loại)
+│   ├── Phase 02: Stabilization (Chuẩn hóa tín hiệu)
+│   └── Phase 03: Judgement V12 (Chấm điểm & Phản biện)
+│
+├── 🤖 [LAYER 4] TỰ ĐỘNG HÓA (Automation - Make/Telegram/Bunny)
+│   └── Vai trò: Dây chuyền tải video, lưu trữ và trả kết quả tự động.
+│
+└── 🗄️ [LAYER 5] HẠ TẦNG (Infrastructure - Docker/DB)
+    └── Vai trò: Nơi lưu trữ vĩnh viễn toàn bộ dữ liệu của Đế chế.
+```
+
 ## 👥 PHÂN VAI AI (AI ROLES)
 - **Nhóm A (Architect):** Thiết kế cấu trúc, quản lý `.env` và `docker-compose`.
 - **Nhóm B (Coder):** Thực thi mã nguồn Python/React theo chuẩn Module.
