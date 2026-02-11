@@ -87,3 +87,22 @@ Tuyệt đối không Hard-code: Mọi thông tin nhạy cảm phải lấy từ
 Tính đóng gói: Engine AI trong superbrain/ phải hoạt động độc lập, chỉ giao tiếp qua interface.py.
 
 Tên file: Sử dụng snake_case cho Python (backend/superbrain) và camelCase hoặc PascalCase cho Frontend.
+
+## 🛠️ TIÊU CHUẨN THỰC THI CHẶT CHẼ (STRICT EXECUTION STANDARDS)
+
+### 1. LUỒNG GIAO TIẾP (COMMUNICATION FLOW)
+- **Chiều xuôi:** User -> Frontend -> Backend -> Superbrain (AI) -> Google API.
+- **Chiều ngược:** Google API -> Superbrain (Parser) -> Backend (Save DB) -> Frontend/Telegram.
+- *Tuyệt đối không gọi API AI trực tiếp từ Frontend.*
+
+### 2. ĐỊNH DẠNG DỮ LIỆU (DATA FORMAT)
+- Mọi kết quả từ Layer 3 phải trả về định dạng **JSON** có cấu trúc trước khi được Layer 2 chuyển đổi thành PDF hoặc tin nhắn Telegram.
+
+### 3. QUY TẮC LƯU TRỮ (STORAGE RULES)
+- **Ảnh bài tập:** `storage/uploads/YYYY/MM/DD/filename.jpg`
+- **Kết quả PDF:** `storage/results/student_id/filename.pdf`
+- Backend phải quản lý đường dẫn file trong Database để truy xuất nhanh.
+
+### 4. NGUYÊN TẮC FRONTEND (UI/UX PRINCIPLE)
+- Sử dụng **Tailwind CSS** để đồng bộ giao diện.
+- Mọi màn hình phải có trạng thái `Loading` khi chờ AI chấm bài (tránh người dùng tưởng máy treo).
