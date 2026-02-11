@@ -21,3 +21,46 @@ Dự án được phân tách thành 5 lớp (Layers) độc lập:
 - Luôn đọc file `config.py` để lấy API Key, không được Hard-code.
 - Mọi code mới phải tuân thủ cấu trúc thư mục đã định sẵn.
 - Prioritize: **Security -> Accuracy -> Speed.**
+
+## CÂY THƯ MỤC CỦA DỰ ÁN
+Các AI tham gia dự án BẮT BUỘC tuân thủ sơ đồ này. Không tự ý tạo thư mục ngoài quy hoạch.
+```plaintext
+📦 INTELGRADE_EMPIRE
+├── 📄 .env                         # Chìa khóa vạn năng (API Keys, Secrets)
+├── 📄 docker-compose.yml           # Triệu hồi toàn bộ hệ thống
+├── 📄 STRATEGY_MAP.md              # Bản hiến pháp & Cấu trúc dự án
+│
+├── 📂 backend/                     # TẦNG ĐIỀU PHỐI (FastAPI)
+│   ├── 📂 app/
+│   │   ├── 📂 api/                 # Endpoint: auth, grading, videos
+│   │   ├── 📂 core/                # config.py, security.py
+│   │   ├── 📂 db/                  # session.py, base.py
+│   │   ├── 📂 models/              # DB Tables (User, Student, Grade)
+│   │   ├── 📂 schemas/             # Pydantic (Data Validation)
+│   │   ├── 📂 services/            # Logic: grading_service, telegram_service
+│   │   └── 📂 utils/               # Logger, File Handlers
+│   └── 📄 main.py                  # Điểm khởi chạy hệ thống
+│
+├── 📂 superbrain/                  # TẦNG TRÍ TUỆ (Engine 4V10)
+│   ├── 📂 core_modules/            # Phase 01 & 02 (Vision & OCR)
+│   ├── 📂 prompts/                 # Linh hồn: grading_prompts.py
+│   └── 📄 interface.py             # Cổng kết nối Backend <-> AI
+│
+├── 📂 frontend/                    # TẦNG GIAO DIỆN (React)
+│   ├── 📂 src/
+│   │   ├── 📂 api/                 # Axios Client
+│   │   ├── 📂 components/          # UI Reusable components
+│   │   └── 📂 pages/               # Dashboard, Grading page
+│   └── 📄 App.js
+│
+└── 📂 ecosystem/                   # TẦNG VẬN HÀNH (Make/Telegram)
+    ├── 📂 make_blueprints/         # Backup kịch bản Make.com
+    └── 📂 telegram_bot/            # Cấu hình Bot & Lệnh
+```
+## 📝 Ghi chú cho toàn đội AI:
+
+Tuyệt đối không Hard-code: Mọi thông tin nhạy cảm phải lấy từ backend/app/core/config.py (Nhóm A quản lý).
+
+Tính đóng gói: Engine AI trong superbrain/ phải hoạt động độc lập, chỉ giao tiếp qua interface.py.
+
+Tên file: Sử dụng snake_case cho Python (backend/superbrain) và camelCase hoặc PascalCase cho Frontend.
