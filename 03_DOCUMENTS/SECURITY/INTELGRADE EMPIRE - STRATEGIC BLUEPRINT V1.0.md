@@ -1,6 +1,6 @@
 ## 🏛️ INTELGRADE EMPIRE - STRATEGIC BLUEPRINT V1.0
 
-1. TỔNG ĐỒ KIẾN TRÚC HỆ THỐNG (SYSTEM ARCHITECTURE)
+### 1. TỔNG ĐỒ KIẾN TRÚC HỆ THỐNG (SYSTEM ARCHITECTURE)
 ```Plaintext
 INTELGRADE_EMPIRE/
 ├── 🌍 [LAYER 1] GIAO DIỆN (Frontend - React)
@@ -20,10 +20,12 @@ INTELGRADE_EMPIRE/
 └── 🗄️ [LAYER 5] HẠ TẦNG (Infrastructure - Docker/DB)
     └── Vai trò: Nơi lưu trữ vĩnh viễn toàn bộ dữ liệu của Đế chế.
 ```
-2. PHÂN VAI & NHIỆM VỤ ĐỘI AI (AI ROLES ALLOCATION)
+### 2. PHÂN VAI & NHIỆM VỤ ĐỘI AI (AI ROLES ALLOCATION)
+   
 Để tránh chồng chéo, các AI cộng tác phải tự nhận diện mình thuộc một trong các nhóm sau:
 
 🏗️ Nhóm A: ARCHITECT (Kiến trúc sư)
+
 Hồ sơ: Chuyên gia System Design & DevOps.
 
 Nhiệm vụ: Thiết kế cấu trúc thư mục, sơ đồ luồng dữ liệu (Data Flow), thiết lập file docker-compose.yml và môi trường .env.
@@ -31,6 +33,7 @@ Nhiệm vụ: Thiết kế cấu trúc thư mục, sơ đồ luồng dữ liệu
 Sản phẩm: Cấu trúc dự án ổn định, không xung đột.
 
 💻 Nhóm B: CODER (Lập trình viên)
+
 Hồ sơ: Chuyên gia Python (FastAPI) & JavaScript (React).
 
 Nhiệm vụ: Viết code thực thi cho Backend/Frontend. Kết nối Database. Viết các hàm gọi API sang Engine AI.
@@ -38,6 +41,7 @@ Nhiệm vụ: Viết code thực thi cho Backend/Frontend. Kết nối Database.
 Sản phẩm: Các file .py, .js chạy mượt mà, đúng logic kỹ thuật.
 
 📜 Nhóm C: PROMPT ENGINEER (Kỹ sư ngôn ngữ - Sư phạm)
+
 Hồ sơ: Chuyên gia NLP & Tư duy Sư phạm (Phong cách thầy Thắng).
 
 Nhiệm vụ: Xây dựng file grading_prompts.py. Chuyển hóa Rubric chấm điểm thành các "System Prompts" phức tạp để nạp vào 4V10.
@@ -45,13 +49,14 @@ Nhiệm vụ: Xây dựng file grading_prompts.py. Chuyển hóa Rubric chấm �
 Sản phẩm: "Linh hồn" của AI, giúp AI chấm bài có "Tâm - Minh - Tuệ".
 
 ⚙️ Nhóm D: AUTOMATION EXPERT (Chuyên gia quy trình)
+
 Hồ sơ: Chuyên gia API Integration & Low-code (Make.com).
 
 Nhiệm vụ: Thiết lập kết nối Zoom -> Youtube/Bunny -> Telegram. Đảm bảo dây chuyền video chạy 24/7.
 
 Sản phẩm: Các kịch bản tự động hóa (Scenarios) thông suốt.
 
-3. LỘ TRÌNH TRIỂN KHAI CHI TIẾT (IMPLEMENTATION ROADMAP)
+### 3. LỘ TRÌNH TRIỂN KHAI CHI TIẾT (IMPLEMENTATION ROADMAP)
 📍 Giai đoạn 1: Thông luồng Vận hành (Ngay lập tức)
 Hệ thống Video: Hoàn thiện Make.com (Zoom -> Youtube).
 
@@ -73,7 +78,7 @@ Nạp Prompt V12: Đưa bộ quy tắc chấm điểm vào file .py của Superb
 
 Hậu xử lý: Tự động xuất PDF kết quả và đẩy ngược lại Telegram cho học sinh.
 
-4. THÔNG ĐIỆP GỬI TOÀN ĐỘI AI
+### 4. THÔNG ĐIỆP GỬI TOÀN ĐỘI AI
 "Chào các AI đồng nghiệp. Chúng ta không chỉ đang viết code hay chat. Chúng ta đang cùng thầy Thắng xây dựng IntelGrade Empire – nơi Trí tuệ nhân tạo phục vụ Giáo dục đỉnh cao.
 
 Kỷ luật là sức mạnh: > 1. Không viết code chồng chéo lên vai trò của nhóm khác. 2. Mọi thay đổi về kiến trúc phải thông qua Nhóm A. 3. Mọi câu lệnh chấm bài phải thông qua Nhóm C.
