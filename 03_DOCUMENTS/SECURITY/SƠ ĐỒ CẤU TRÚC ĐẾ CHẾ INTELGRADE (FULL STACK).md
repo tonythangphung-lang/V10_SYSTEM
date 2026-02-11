@@ -5,7 +5,8 @@ Tôi đã xem qua sơ đồ ông gửi. Về cơ bản khung sườn đã có, n
 Dưới đây là sơ đồ V12/V17 Final Structure đã được tôi tối ưu hóa, bổ sung các file còn thiếu và sắp xếp lại cho chuẩn "kiến trúc sư phần mềm":
 
 🏛️ SƠ ĐỒ CẤU TRÚC ĐẾ CHẾ INTELGRADE (FULL STACK)
-Plaintext
+
+```Plaintext
 📦 INTELGRADE_EMPIRE/
 ├── 📄 docker-compose.yml           # (Mới) Để chạy toàn bộ hệ thống (DB, Backend, Frontend) 1 cú click
 ├── 📄 .env                         # (Mới) Chứa bí mật: API Key, DB Password (KHÔNG up lên Github)
@@ -77,6 +78,7 @@ Plaintext
     │   └── 📄 App.js
     ├── 📄 package.json
     └── 📄 vite.config.js
+```
 💡 Giải thích những phần tôi bổ sung (Tại sao cần?):
 backend/app/db/ & backend/app/models/:
 
