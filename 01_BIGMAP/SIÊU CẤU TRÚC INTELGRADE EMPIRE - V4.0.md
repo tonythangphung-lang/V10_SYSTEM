@@ -1,7 +1,9 @@
 # 🏛️ SIÊU CẤU TRÚC INTELGRADE EMPIRE - V4.0 (SUPREME)
+
 Hợp nhất: Chiến lược - Kỹ thuật thực thi - Quản trị rủi ro - Kiểm soát tài chính
 
 ## I. 🗺️ TỔNG QUAN KIẾN TRÚC PHÁO ĐÀI (SYSTEM LANDSCAPE)
+
 Hệ thống được thiết kế theo mô hình Service-Oriented Architecture (SOA) kết hợp với Event-Driven (Hướng sự kiện) để đảm bảo tính sẵn sàng cao (High Availability).
 
 1. Luồng dữ liệu (Data Pipeline) - "Xương sống của Đế chế"
@@ -18,6 +20,7 @@ Hậu kiểm (Verification): Phase 04 thực hiện tự soát lỗi (Self-check
 Lưu trữ & Phản hồi (Egress): Lưu kết quả vào Postgres, đẩy thông báo qua Telegram/Dashboard.
 
 ## II. 🧩 CHI TIẾT CÁC TẦNG THI CÔNG (DEEP DIVE LAYERS)
+
 [LAYER 1 & 2] GIAO DIỆN & BỘ CHỈ HUY (FRONTEND & API GATEWAY)
 Bảo mật đa lớp: * RBAC (Role-Based Access Control): Sử dụng JWT mở rộng để phân tầng quyền hạn. * SuperAdmin (Ông Thắng): Toàn quyền giám sát chi phí và log hệ thống. * Teacher: Quản lý lớp, cấu hình Prompt riêng, override điểm AI. * Student: Nộp bài, xem lịch sử tiến bộ.
 
@@ -55,7 +58,7 @@ Hard Cap per User: Quy định mỗi giáo viên chỉ được chấm tối đa
 Cost Logging: Mỗi bản ghi điểm số trong Database phải kèm theo trường api_cost_estimated. Cuối tháng ông sẽ biết chính xác bài nào tốn bao nhiêu tiền.
 
 ## IV. 📂 SIÊU CẤU TRÚC THƯ MỤC (PRO-LEVEL DIRECTORY)
-Plaintext
+```Plaintext
 INTELGRADE_EMPIRE/
 ├── 📄 MASTER_BLUEPRINT_V4.md       # Hiến pháp tối cao
 ├── 📄 AI_GOVERNANCE_CHARTER.md     # Quy tắc đạo đức & Xử lý lỗi AI
@@ -88,7 +91,9 @@ INTELGRADE_EMPIRE/
 └── 📂 ecosystem/
     ├── 📂 monitoring/              # Cấu hình Prometheus, Sentry (Báo lỗi về máy ông)
     └── 📂 automation/              # Make.com Blueprints, Telegram Bot code
+```
 ## V. 📊 GOVERNANCE & METRICS (NHÓM E - GIÁM SÁT)
+
 Nhóm E sẽ vận hành một Dashboard với các chỉ số:
 
 Accuracy Stability: Tỷ lệ giáo viên override (sửa) điểm của AI. (Nếu > 10% -> Cần nâng cấp Prompt ngay).
@@ -98,6 +103,7 @@ Latency P90: 90% các bài tập phải được chấm xong dưới 30 giây.
 Cost Efficiency: Tỷ lệ (Doanh thu/Chi phí API).
 
 ## VI. 🚀 LỘ TRÌNH THI CÔNG (DETAILED ROADMAP)
+
 Tuần 1: The Core. Dựng Backend, DB Migration, Auth RBAC. (Nhóm A & B).
 
 Tuần 2: The Factory. Dựng Redis, Celery và Cost Guard. Test luồng nộp bài giả lập. (Nhóm B & D).
