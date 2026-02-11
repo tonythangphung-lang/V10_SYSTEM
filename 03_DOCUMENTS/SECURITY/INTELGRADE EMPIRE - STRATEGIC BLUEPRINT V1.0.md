@@ -1,6 +1,7 @@
 ## 🏛️ INTELGRADE EMPIRE - STRATEGIC BLUEPRINT V1.0
+
 1. TỔNG ĐỒ KIẾN TRÚC HỆ THỐNG (SYSTEM ARCHITECTURE)
-Plaintext
+```Plaintext
 INTELGRADE_EMPIRE/
 ├── 🌍 [LAYER 1] GIAO DIỆN (Frontend - React)
 │   └── Vai trò: Cổng tiếp nhận bài tập & Bảng điều khiển của Giáo viên.
@@ -18,6 +19,7 @@ INTELGRADE_EMPIRE/
 │
 └── 🗄️ [LAYER 5] HẠ TẦNG (Infrastructure - Docker/DB)
     └── Vai trò: Nơi lưu trữ vĩnh viễn toàn bộ dữ liệu của Đế chế.
+```
 2. PHÂN VAI & NHIỆM VỤ ĐỘI AI (AI ROLES ALLOCATION)
 Để tránh chồng chéo, các AI cộng tác phải tự nhận diện mình thuộc một trong các nhóm sau:
 
