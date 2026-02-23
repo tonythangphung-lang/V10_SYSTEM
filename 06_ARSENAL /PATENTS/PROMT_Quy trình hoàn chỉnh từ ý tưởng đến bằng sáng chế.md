@@ -103,7 +103,7 @@ Format code với Prettier.
 Chuẩn bị code để phân phối dưới dạng thư viện hoặc tích hợp vào hệ thống lớn.
 
 3.1. Cấu trúc thư mục chuẩn
-text
+```plaintext
 module-xyz/
 ├── src/
 │   └── core/
@@ -120,6 +120,7 @@ module-xyz/
 ├── README.md
 ├── LICENSE
 └── CHANGELOG.md
+```
 3.2. package.json
 name, version, description, main, types, scripts (test, build, benchmark).
 
