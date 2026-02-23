@@ -258,7 +258,7 @@ Tham gia hội chợ, triển lãm công nghệ.
 Theo dõi thị trường để phát hiện và xử lý vi phạm.
 
 🧭 SƠ ĐỒ TỔNG THỂ (FLOWCHART)
-```graph TD
+```flowchart
     A[Ý tưởng] --> B{Xác thực};
     B -->|OK| C[Code + Test];
     C --> D[Tối ưu + Benchmark];
