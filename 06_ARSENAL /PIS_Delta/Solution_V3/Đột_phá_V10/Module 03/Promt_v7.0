@@ -1,0 +1,38 @@
+🌟 PHIÊN BẢN v7.0 – Phân rã Hòa âm (9 tháng)
+Mục tiêu: Phân tích sâu bản chất tín hiệu, thêm các thành phần tần số cao để phân biệt nét thẳng và nét giao cắt.
+
+Giao cho: Claude (vì Claude có thể xử lý các công thức phức tạp và SAT)
+
+
+Kính gửi cố vấn Claude,
+
+Chúng ta đã có orientation field cơ bản (v5.0) và bản đồ kỳ dị (v6.0). Ở v7.0, chúng ta sẽ nâng cấp Module 03 với khả năng phân tích hòa âm (harmonic decomposition) để phân biệt các loại cấu trúc khác nhau.
+
+Nhiệm vụ của bạn là triển khai hai tính năng:
+
+1. **Harmonic Coherence Decomposition (HCD)**:
+   - **Mô tả:** Thêm hai SAT mới cho `cos4θ` và `sin4θ`. Tính toán các thành phần này từ gradient (tương tự như cos2, sin2). Sau đó, trong mỗi vùng query, ta có thể tính `meanCos4`, `meanSin4` và độ lớn `R4 = hypot(meanCos4, meanSin4)`. Tỉ số `R4 / R2` (với R2 từ cos2/sin2) giúp phân biệt:
+     - Nét thẳng đơn: R2 cao, R4 cao → tỉ số gần 1.
+     - Nét giao cắt (dạng chữ thập): R2 thấp (do gradient triệt tiêu), R4 cao → tỉ số >> 1.
+     - Vùng nhiễu: cả hai thấp.
+   - **Yêu cầu kỹ thuật:**
+     - Mở rộng `RotatedIntegralSet` để chứa thêm `cos4SAT`, `sin4SAT`.
+     - Sửa hàm `_buildOrientationArrays` để tính thêm cos4, sin4.
+     - Cung cấp hàm `computeHarmonicRatio(x,y)` trả về tỉ số này.
+     - Code TypeScript, O(N) cho việc xây dựng SAT, O(1) cho query.
+
+2. **Grid Energy Field**:
+   - **Mô tả:** Xuất bản đồ năng lượng dòng kẻ dựa trên orientation và gradient. Công thức: `E_grid = R2 * (1 - density) * axial^2`, với `axial = |meanCos2| / R2` (đo độ song song với trục). Bản đồ này sẽ giúp Module 05 phát hiện dòng kẻ mà không cần Module 04.
+   - **Yêu cầu:**
+     - Tính `E_grid` cho mỗi pixel và lưu thành một `Float32Array` (có thể thêm vào `RotatedIntegralSet`).
+     - Đảm bảo O(N) và zero‑cost.
+
+**Yêu cầu chung:**
+- Float32, O(N), không thư viện ngoài.
+- Unit test cho harmonic ratio với các mẫu synthetic.
+- Benchmark so sánh thời gian xây dựng thêm 2 SAT.
+
+Thời gian dự kiến: 5 ngày.
+
+Trân trọng,
+Điều phối viên Trí Tâm.
