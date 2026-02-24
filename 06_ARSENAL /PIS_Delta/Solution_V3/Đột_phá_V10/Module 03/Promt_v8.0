@@ -1,0 +1,37 @@
+🔥 PHIÊN BẢN v8.0 – Hình học Riemann & Độ cong (12 tháng)
+Mục tiêu: Hiểu về "cảm xúc" của nét vẽ thông qua độ cong vi phân.
+
+Giao cho: GPT (vì GPT có tầm nhìn xa, có thể đề xuất các công thức mới)
+
+
+Kính gửi cố vấn GPT,
+
+Chúng ta đã đạt đến trình độ phân tích cao về hướng và tần số. Ở v8.0, chúng ta sẽ đưa Module 03 lên một tầm cao mới: hiểu được độ cong của nét chữ, giúp phân biệt chữ in (thẳng) và chữ viết tay (cong).
+
+Nhiệm vụ của bạn là triển khai hai tính năng:
+
+1. **Curvature Map (Frenet-Serret)**:
+   - **Mô tả:** Tính độ cong vi phân κ của nét chữ dựa trên orientation field. Trong không gian liên tục, độ cong là đạo hàm của góc theo chiều dài cung. Với ảnh rời rạc, ta có thể xấp xỉ bằng cách lấy vi phân của vector orientation dọc theo hướng của nét.
+   - **Công thức:** Gọi θ(x,y) là orientation. Tính gradient của θ theo hướng của nét (tức là vuông góc với gradient của ảnh?). Có thể dùng công thức: κ = |∇θ · t|, với t là vector tiếp tuyến (cosθ, sinθ). Hoặc dùng công thức từ Frenet-Serret: κ = (θ_x * cosθ + θ_y * sinθ) / (1 + ...) cần nghiên cứu.
+   - **Yêu cầu kỹ thuật:**
+     - Tính đạo hàm riêng của orientation field (θ_x, θ_y) bằng cách sử dụng SAT? Thực tế, cần tính gradient của orientation, có thể dùng Sobel trên orientation field.
+     - Xây dựng `curvatureMap` (Float32Array) chứa độ cong tại mỗi pixel.
+     - Đảm bảo O(N) và zero‑cost.
+
+2. **Anisotropic Riemannian Window**:
+   - **Mô tả:** Thay vì dùng cửa sổ vuông cố định, hãy tự động co giãn cửa sổ lấy mẫu theo hình ellipse bám dọc nét chữ. Điều này giúp triệt tiêu nhiễu biên và tăng độ chính xác khi tính toán tensor.
+   - **Công thức:** Với mỗi pixel, xác định hướng chính θ và độ cong κ. Hình ellipse có trục dài a = baseLength * (1 + α*κ) (dọc theo nét), trục ngắn b = baseLength * (1 - β*κ) (vuông góc). Query SAT trên vùng ellipse bằng cách tổng hợp nhiều hình chữ nhật nhỏ.
+   - **Yêu cầu:**
+     - Viết hàm `ellipticalQuery(sat, x, y, a, b, theta)` xấp xỉ tổng trên ellipse bằng cách lấy mẫu các hình chữ nhật.
+     - Tích hợp vào các hàm tính tensor (cos2, sin2, weight) khi cần độ chính xác cao.
+     - Có thể cung cấp như một tùy chọn (enableRiemannianWindow).
+
+**Yêu cầu chung:**
+- Float32, O(N) (với N là số pixel, mỗi pixel có thể cần O(1) queries).
+- Unit test với ảnh synthetic có độ cong thay đổi.
+- Benchmark so sánh thời gian xử lý với và không có tính năng này.
+
+Thời gian dự kiến: 6 ngày.
+
+Trân trọng,
+Điều phối viên Trí Tâm.
