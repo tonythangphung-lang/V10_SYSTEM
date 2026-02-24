@@ -27,3 +27,14 @@ Phải bảo toàn Kappa trong khoảng [0, 1] bằng Clamping.
 Phải vượt qua bài test 'Junction vs Ridge' (Expected: 2).
 
 4. Kiểm tra hồi quy: Sau khi sửa, ông phải chạy lại toàn bộ 65 bài test của ông và các bài Stress Test của tôi. Nếu một tham số mới làm hỏng kết quả cũ, ông phải viết lại logic thay vì điều chỉnh số liệu."
+
+
+##  GHI CHÚ CHIẾN THUẬT CHO ÔNG CHỦ TỊCH
+
+1. Tại sao phải khóa tham số?
+   Nếu ông cho phép nó sửa kThL hay wTh, nó sẽ "nấu số" (tweak numbers) để bài test hiện màu xanh (Pass) nhưng thực chất thuật toán vẫn rác.
+   Khóa số lại, bắt nó phải sửa thuật toán quét (Adaptive Stride). Đó mới là gốc rễ của vấn đề.
+
+2. Tại sao cần ghi rõ "Trường hợp giả định"?
+   Để tránh việc AI Thanh tra quá đà, bắt ông sửa những thứ chỉ tồn tại trong lý thuyết suông làm code bị nặng nề vô ích.
+   Ông sẽ là người quyết định cái nào cần sửa dựa trên độ thực tế của nó.
