@@ -1,3 +1,9 @@
+🚀 PHIÊN BẢN v5.0 – Nền tảng "Thấu thị" (3 tháng)
+Mục tiêu: Cung cấp metadata cơ bản nhưng chính xác tuyệt đối.
+
+Giao cho: Claude (vì Claude rất mạnh về toán học và tối ưu code)
+
+
 Kính gửi cố vấn Claude,
 
 Chúng ta đang bước vào giai đoạn phát triển tiếp theo của Module 03 (Integral Optimizer). Mục tiêu của phiên bản v5.0 là nâng cấp khả năng "thấu thị" của module, cung cấp các metadata chính xác hơn cho các module hạ nguồn (đặc biệt là Module 05).
