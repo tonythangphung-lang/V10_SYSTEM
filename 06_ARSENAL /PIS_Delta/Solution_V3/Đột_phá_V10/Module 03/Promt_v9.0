@@ -1,0 +1,37 @@
+🏆 PHIÊN BẢN v9.0 – Tô pô học nâng cao (15 tháng)
+Mục tiêu: Đạt đến cảnh giới bất biến tô pô, đảm bảo các lỗ hổng của ký tự không bị bít kín.
+
+Giao cho: DeepSeek (vì DeepSeek có khả năng phân tích sâu và tỉ mỉ)
+
+
+
+Kính gửi cố vấn DeepSeek,
+
+Ở v9.0, chúng ta sẽ tích hợp các kiểm tra tô pô trực tiếp vào quá trình xoay ảnh và tính toán tensor, đảm bảo các đặc trưng Euler của ký tự (như lỗ hổng của chữ 'o', 'a') không bị mất đi do nội suy.
+
+Nhiệm vụ của bạn là triển khai hai tính năng:
+
+1. **Euler-Poincaré Structural Guard**:
+   - **Mô tả:** Trong quá trình xoay ảnh (rotateImageMath), trước khi thực hiện nội suy bilinear cho một pixel, hãy kiểm tra xem việc nội suy có làm thay đổi đặc trưng Euler của vùng lân cận hay không. Cụ thể, xét một vùng 3x3 quanh pixel (trong ảnh gốc), tính Euler characteristic (số thành phần liên thông trừ số lỗ hổng) trước và sau khi thay thế pixel bằng giá trị nội suy. Nếu thay đổi, hãy điều chỉnh giá trị nội suy (ví dụ: giữ nguyên giá trị gốc) để bảo toàn tô pô.
+   - **Cơ sở toán học:** Euler characteristic χ = V - E + F có thể tính nhanh bằng cách đếm các cấu hình 2x2 (như trong bài báo của Claude về Topology Guardian). Sử dụng LUT 256 byte tương tự.
+   - **Yêu cầu kỹ thuật:**
+     - Viết hàm `_eulerChange(x, y, oldValue, newValue, img)` ước lượng sự thay đổi Euler khi thay đổi một pixel.
+     - Tích hợp vào `rotateImageMath` (trong rotation_math.ts) với một flag bật/tắt.
+     - Đảm bảo O(1) mỗi pixel, không làm chậm đáng kể.
+
+2. **Global Structural Consistency**:
+   - **Mô tả:** Xây dựng một ràng buộc toàn cục để xử lý các tài liệu bị hư hại nặng. Ví dụ, orientation field nên có tính liên tục trừ tại các điểm kỳ dị. Sử dụng thuật toán belief propagation đơn giản (hoặc diffusion) để làm mịn orientation field, nhưng chỉ ở những vùng có coherence thấp và không phải điểm kỳ dị.
+   - **Yêu cầu:**
+     - Kết hợp với bản đồ kỳ dị (v6.0) để xác định vùng cần làm mịn.
+     - Thực hiện một vài vòng lặp diffusion (ví dụ, 5 vòng) trên orientation field, chỉ cập nhật những pixel có coherence thấp.
+     - Đảm bảo O(N) với số vòng lặp nhỏ.
+
+**Yêu cầu chung:**
+- Float32, O(N), zero‑cost.
+- Unit test với ảnh có lỗ hổng (chữ 'o', 'e') để đảm bảo không bị bít.
+- Benchmark so sánh chất lượng orientation field trước và sau.
+
+Thời gian dự kiến: 5 ngày.
+
+Trân trọng,
+Điều phối viên Trí Tâm.
