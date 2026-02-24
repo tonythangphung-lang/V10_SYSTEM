@@ -1,0 +1,35 @@
+Kính gửi cố vấn Claude,
+
+Chúng ta đang bước vào giai đoạn phát triển tiếp theo của Module 03 (Integral Optimizer). Mục tiêu của phiên bản v5.0 là nâng cấp khả năng "thấu thị" của module, cung cấp các metadata chính xác hơn cho các module hạ nguồn (đặc biệt là Module 05).
+
+Nhiệm vụ của bạn là triển khai hai tính năng sau:
+
+1. **Multi-Scale Tensor Voting (GE-MSTV)**:
+   - **Mô tả:** Tận dụng SAT (Summed Area Table) để tính orientation field tại ba tỷ lệ (cửa sổ 4x4, 8x8, 16x16) một cách O(1) mỗi pixel. Sau đó, kết hợp các tỷ lệ bằng trọng số coherence lũy thừa p (p=2) để tạo ra orientation field cuối cùng có độ chính xác cao, loại bỏ lỗi "mù hướng" ở nét chữ mảnh.
+   - **Cơ sở toán học:** Gọi `mC_s`, `mS_s` là trung bình của cos2 và sin2 trong cửa sổ tỷ lệ s. Coherence `R_s = hypot(mC_s, mS_s)`. Trọng số `w_s = R_s^p`. Orientation tổng hợp:
+     ```
+     mC_final = Σ (w_s * mC_s) / Σ w_s
+     mS_final = Σ (w_s * mS_s) / Σ w_s
+     ```
+   - **Yêu cầu kỹ thuật:**
+     - Sử dụng `SummedAreaTable` hiện có (từ integral_hybrid.ts) để query nhanh.
+     - Code TypeScript, Float32, O(N) (với N là số pixel), không dùng thư viện ngoài.
+     - Viết unit test (Jest) với ảnh synthetic có nét mảnh (1 pixel) và nét đậm (5 pixel) để xác nhận độ chính xác.
+     - Tích hợp vào `rotated_hybrid.ts` (có thể thêm một hàm mới `computeMultiScaleOrientation`).
+
+2. **Coherence-Weighted Fusion** (đã nằm trong công thức trên, nhưng cần làm rõ):
+   - Tham số p có thể điều chỉnh (mặc định 2). Đảm bảo tính ổn định số học (dùng EPS để tránh chia 0).
+
+3. **Bản đồ Sensitive Map v1**:
+   - **Mô tả:** Dựa trên năng lượng tensor (coherence * gradient magnitude), phân loại sơ bộ vùng văn bản và vùng nền. Cụ thể, tính `energy = R * (gx²+gy²)` và so sánh với ngưỡng động (ví dụ: percentile 80 của toàn ảnh). Pixel nào có energy cao hơn ngưỡng được đánh dấu là "có cấu trúc" (1), còn lại là nền (0).
+   - **Yêu cầu:** Tạo một map Uint8Array có kích thước width×height, có thể thêm vào `RotatedIntegralSet` dưới dạng `sensitiveMapV1`.
+
+**Yêu cầu chung:**
+- Tuân thủ nguyên lý zero‑cost: Float32, O(N), không thư viện ngoài.
+- Validation đầu vào đầy đủ, JSDoc chi tiết.
+- Cung cấp benchmark so sánh thời gian xử lý trước và sau khi thêm tính năng (trên ảnh 4K).
+
+Thời gian dự kiến: 3 ngày.
+
+Trân trọng,
+Điều phối viên Trí Tâm.
