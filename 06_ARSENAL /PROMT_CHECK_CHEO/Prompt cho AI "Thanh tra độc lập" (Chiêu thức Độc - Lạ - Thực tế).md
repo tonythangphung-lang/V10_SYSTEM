@@ -1,4 +1,4 @@
-1. Prompt cho AI "Thanh tra độc lập" (Chiêu thức Độc - Lạ - Thực tế)
+## Prompt cho AI "Thanh tra độc lập" (Chiêu thức Độc - Lạ - Thực tế)
    
 Mục tiêu: Bắt AI tự nghĩ ra các kịch bản phá hoại dựa trên logic toán học và xử lý ảnh thực tế.
 
