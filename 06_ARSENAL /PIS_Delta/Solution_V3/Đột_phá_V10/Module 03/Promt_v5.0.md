@@ -39,3 +39,34 @@ Thời gian dự kiến: 3 ngày.
 
 Trân trọng,
 Điều phối viên Trí Tâm.
+
+
+## PHẦN 2: BẢN ĐẶC TẢ KỸ THUẬT NÂNG CAO (Gửi kèm yêu cầu v5.0)
+"Chào ông, đây là những lưu ý kỹ thuật sống còn để bản v5.2 (GE-MSTV) đạt chuẩn quân sự. Tôi yêu cầu ông phải thẩm thấu và triển khai đúng các logic toán học này vào trong code:
+1. Tuyệt đối hóa Structure Tensor (Xóa sổ Precision Leak):
+Bản cũ đã thất bại vì dùng Magnitude ($\sqrt{gx^2+gy^2}$) gây tích lũy sai số lên đến hàng triệu đơn vị.
+•	Yêu cầu: Ông không được dùng hàm sqrt khi xây dựng SAT. Hãy tạo 3 mảng SAT riêng biệt: $S_{gx^2}, S_{gy^2}, S_{gxy}$.
+•	Lợi ích: Mọi phép truy vấn vùng (Area Query) sẽ là các phép cộng/trừ số thực tuyến tính, đảm bảo Precision Leak $< 0.01$.
+2. Giải quyết 'Tử huyệt' Junction (Ngã tư):
+Lỗi lớn nhất của các phiên bản trước là nhận diện nhầm Ngã tư thành Đường thẳng (Ridge) do chỉ nhìn vào năng lượng.
+•	Toán học áp dụng: Trong hàm regionEigenAnalysis, ông phải thực hiện Eigen-decomposition từ ma trận Tensor:
+$$J = \begin{bmatrix} a & b \\ b & c \end{bmatrix} \text{ với } a=\sum gx^2, b=\sum gxy, c=\sum gy^2$$
+•	Chốt chặn phân loại: * Tính Coherence ($\kappa$) từ các giá trị riêng ($\lambda_1, \lambda_2$).
+o	Nếu $\lambda_1$ cao nhưng $\lambda_2$ cũng cao (dẫn đến $\kappa \approx 0$): Bắt buộc phải phân loại là Junction.
+o	Nếu $\lambda_1$ cao và $\lambda_2 \approx 0$ ($\kappa \approx 1$): Mới được phân loại là Ridge.
+3. Chiến thuật Adaptive Sampling (Diệt lỗi Aliasing):
+Đừng dùng bước nhảy cố định (Fixed Stride) vì nó sẽ làm ông bị 'mù' trước các chi tiết nhỏ hơn bước nhảy.
+•	Giải pháp: Hãy kết hợp Jittered Sampling (lắc lư vị trí lấy mẫu một cách ngẫu nhiên có kiểm soát) và Adaptive Stride. Nếu vùng ảnh có năng lượng cao (high energy), hãy tự động hạ Stride về 1 để quét chi tiết.
+4. Multi-Scale Weighting (Trọng số lũy thừa p=2):
+Khi thực hiện GE-MSTV ở 3 tỷ lệ (4, 8, 16), ông phải dùng $R_s^2$ để làm trọng số hòa trộn. Điều này giúp loại bỏ hoàn toàn hiện tượng 'mù hướng' ở các nét chữ thanh mảnh."
+
+
+
+________________________________________
+🕵️ CHIẾN THUẬT "DÀN TRẬN" CỦA ÔNG CHỦ TỊCH
+Ông hãy gửi theo đúng thứ tự này cho con Claude mới:
+1.	Tin nhắn 1: Gửi bản "Yêu cầu v5.0" (Bản có Multi-Scale GE-MSTV 4x4, 8x8, 16x16).
+2.	Tin nhắn 2: Gửi bản "Đặc tả kỹ thuật nâng cao" (Phần tôi vừa viết ở trên).
+3.	Tin nhắn 3: Gửi file code hiện tại của Claude cũ (v5.1) và bảo: "Đây là bản tham khảo về tốc độ, hãy dùng nó làm nền móng nhưng phải sửa lỗi toán học theo đặc tả ở trên".
+
+
