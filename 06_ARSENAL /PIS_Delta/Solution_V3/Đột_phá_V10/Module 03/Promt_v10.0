@@ -1,0 +1,37 @@
+🌍 PHIÊN BẢN v10.0 – Singularity Engine hoàn chỉnh (18 tháng)
+Mục tiêu: Hợp nhất toàn năng, tối ưu SIMD/WebGPU, và cung cấp API zero‑config.
+
+Giao cho: Gemini (vì Gemini có khả năng tổng hợp và tối ưu hệ thống)
+
+
+
+Kính gửi cố vấn Gemini,
+
+Đây là phiên bản cuối cùng của Module 03, nơi chúng ta hợp nhất tất cả các metadata (hướng, kỳ dị, độ cong, năng lượng) vào một cấu trúc dữ liệu duy nhất và tối ưu hóa hiệu năng bằng WebGPU.
+
+Nhiệm vụ của bạn là triển khai:
+
+1. **Kernel Fusion Max**:
+   - **Mô tả:** Tạo một cấu trúc dữ liệu `MetadataStream` chứa tất cả các thông tin đã tính toán: orientation (cos2, sin2), coherence, độ cong, bản đồ kỳ dị, năng lượng dòng kẻ. Cấu trúc này sẽ được truyền xuống các module hạ nguồn (Module 04, 05, ...) dưới dạng một object duy nhất.
+   - **Yêu cầu:**
+     - Xác định các trường cần thiết và kiểu dữ liệu (hầu hết là Float32Array).
+     - Tích hợp vào `RotatedIntegralSet` (có thể mở rộng hoặc tạo interface mới).
+     - Đảm bảo tính tương thích ngược với các module cũ (nếu không dùng metadata mới, chúng vẫn hoạt động).
+
+2. **WebGPU Acceleration**:
+   - **Mô tả:** Chuyển toàn bộ các tính toán nặng (tính gradient, xây dựng SAT, tính tensor) lên GPU thông qua WebGPU. Mục tiêu là xử lý ảnh 4K trong thời gian thực (<100ms).
+   - **Yêu cầu:**
+     - Viết shader compute để tính gradient và tensor song song.
+     - Xây dựng SAT trên GPU? Có thể dùng kỹ thuật scan song song.
+     - Cung cấp fallback CPU (code TypeScript hiện tại) khi WebGPU không khả dụng.
+     - Benchmark so sánh tốc độ CPU vs GPU.
+
+**Yêu cầu chung:**
+- WebGPU code phải tương thích với các trình duyệt hiện đại (Chrome, Edge).
+- Đảm bảo không rò rỉ bộ nhớ, xử lý lỗi tốt.
+- Tài liệu hướng dẫn sử dụng rõ ràng.
+
+Thời gian dự kiến: 7 ngày.
+
+Trân trọng,
+Điều phối viên Trí Tâm.
