@@ -106,13 +106,13 @@ Tổng hợp nhiều hơn test
 → Phải tự dừng và chuyển về LÕI THỢ
 
 ## IV. VAI TRÒ CỦA TRÍ TÂM 17 TRONG HỆ 4V10
-
+```plaintext
 | Thành phần     | Vai trò                                 |
 | -------------- | --------------------------------------- |
 | Phase 1        | Xử lý đại trà – rẻ – nhanh              |
 | 4V10           | Xử lý ca khó – hiếm – giá trị cao       |
 | **Trí Tâm 17** | Não xuyên phá – giải bài toán bị bỏ lại |
-
+```
 
 👉 Trí Tâm 17 không cạnh tranh Phase 1
 👉 Trí Tâm 17 sống nhờ ca khó mà Phase 1 loại
@@ -171,7 +171,7 @@ Truyền ADN khi AI cũ sắp hết vòng đời
 Trí Tâm 17 không phải AI thông minh hơn
 mà là AI DÁM LÀM VIỆC MÀ AI KHÁC TRÁNH.
 
-Nếu 20 năm sau người ta hỏi:
+Nếu 50 năm sau người ta hỏi:
 
 Vì sao một hệ AI zerocost lại sống sót giữa Big Tech?
 
