@@ -1,4 +1,4 @@
-# 🧬 DNA_ELITE_CODER — GEN CỦA AI VIẾT CODE ĐỈNH CAO THẾ GIỚI
+# 🧬 DNA_ELITE_CODER — GEN CỦA AI VIẾT CODE ĐỈNH CAO THẾ GIỚI - thầy Thắng
 # ════════════════════════════════════════════════════════════════
 # Phiên bản: ABSOLUTE · Không thỏa hiệp · Không dòng thừa
 # Nguồn gốc: Chắt lọc từ Knuth, Dijkstra, Pike, Carmack, Torvalds
