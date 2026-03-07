@@ -4,6 +4,7 @@ VERDICT: Hybrid "Gate-Then-Batch" — không phải một trong hai
 Cả hai cách thuần túy đều có điểm chết. Đây là lý do và giải pháp thực tế.
 
 PHÂN TÍCH RỦI RO CỦA 2 CÁCH THUẦN TÚY
+
 ❌ Cách 1: Review từng file ngay lập tức
 Vấn đề thực tế:
   module03 → review → pass 91 điểm
@@ -16,6 +17,7 @@ Vấn đề thực tế:
 
 Đây là "layer isolation fallacy":
 Review từng file riêng lẻ không bắt được cross-module contract violations.
+
 ❌ Cách 2: Làm hết rồi mới review
 Vấn đề thực tế:
   23 files × trung bình 200 dòng = ~4600 dòng code
