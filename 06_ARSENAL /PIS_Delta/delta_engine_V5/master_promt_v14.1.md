@@ -35,9 +35,11 @@ import { createHash, createHmac, randomBytes } from 'crypto';
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Trạng thái validation của từng parameter */
+
 type ParamStatus = 'CONFIRMED' | 'ESTIMATE' | 'WARNING';
 
 const P = {
+
   // ── Hash ──────────────────────────────────────────────────────────────────
   HASH_BITS         : 64    as const,   // CONFIRMED: số bit output = rows của matrix
   FEATURE_DIM       : 128   as const,   // CONFIRMED: 2 × 64 cells (cos2θ + coherence)
