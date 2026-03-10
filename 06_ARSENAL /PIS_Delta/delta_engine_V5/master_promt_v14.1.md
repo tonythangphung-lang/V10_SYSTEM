@@ -132,11 +132,15 @@ export interface MultiScaleStack {
 // ─────────────────────────────────────────────────────────────────────────────
 //
 // Nexus05BufferPool là Singleton class cấp phát TOÀN BỘ Float32Array khi khởi động.
+
 // Hot-path CHỈ được dùng pool.borrow() và pool.release().
+
 // KHÔNG được gọi `new Float32Array(...)` trong bất kỳ function nào thuộc hot-path.
 //
 // Pre-allocation budget: P.POOL_BUDGET_MB (200MB)
+
 // RAM tối đa cho một tile: P.RAM_HARD_LIMIT_MB (80MB)
+
 // Proof: 512×512 × 12 channels × 4 bytes = 12.6 MB → an toàn trong 80MB limit.
 
 export interface PoolSlot {
