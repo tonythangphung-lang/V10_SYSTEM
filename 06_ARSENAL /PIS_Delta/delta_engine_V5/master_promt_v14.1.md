@@ -1,5 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 // DELTAENGINE v14.1 — "CONSTITUTION EDITION · PATCH 1"
+
 // Tuân thủ: V12-CONSTITUTION Điều 1 + Điều 2 + Điều 3 (đầy đủ)
 // Tất cả v13 fixes: Q-01..Q-29 ✅ | v14.1 patch: Q-30 ✅
 // Tác giả kiến trúc: DeltaEngine Engineering Council
