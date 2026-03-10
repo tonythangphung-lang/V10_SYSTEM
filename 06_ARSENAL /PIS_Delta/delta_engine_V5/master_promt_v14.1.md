@@ -2,19 +2,29 @@
 // DELTAENGINE v14.1 — "CONSTITUTION EDITION · PATCH 1"
 
 // Tuân thủ: V12-CONSTITUTION Điều 1 + Điều 2 + Điều 3 (đầy đủ)
+
 // Tất cả v13 fixes: Q-01..Q-29 ✅ | v14.1 patch: Q-30 ✅
+
 // Tác giả kiến trúc: DeltaEngine Engineering Council
+
 // Ngày ban hành v14.0: 2026-03-07 | Ngày patch v14.1: 2026-03-10
 //
 // KIẾN TRÚC 3 TẦNG:
+
 //   Tầng 1 — CORE PIPELINE  (Điều 1: domain-agnostic, 3 bước bất biến)
+
 //   Tầng 2 — RESOURCE LAYER (Điều 2: Nexus05BufferPool, Zero-GC hot-path)
+
 //   Tầng 3 — DECISION LAYER (Điều 3: DecisionEngine transpiler, tách hoàn toàn)
 //
 // LUẬT BẤT BIẾN:
+
 //   ① Hot-path KHÔNG được gọi `new Float32Array` — chỉ dùng Nexus05BufferPool
+
 //   ② SurfaceFingerprinter<T extends DomainConfig> — không hardcode domain
+
 //   ③ Pipeline trả về FeatureBundle (số thuần túy) — không biết "kim cương" là gì
+
 //   ④ DecisionEngine (diamond/wood/paper) nằm ở tầng riêng — KHÔNG chạm pipeline
 // ═══════════════════════════════════════════════════════════════════════════════
 
