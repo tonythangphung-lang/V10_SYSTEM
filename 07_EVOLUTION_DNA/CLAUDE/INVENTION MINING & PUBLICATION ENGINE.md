@@ -321,3 +321,17 @@ OUTPUT CUỐI CÙNG — CHECKLIST
 □ references.bib  (bibliography dùng chung)
 
 ═══════════════════════════════════════════════════════════════
+
+===========================================================================
+Cách dùng ngay
+Sau khi paste prompt trên vào cửa sổ mới, gửi kèm lệnh:
+Đây là tài liệu kỹ thuật của tôi:
+[paste nội dung / file / conversation log]
+
+Yêu cầu:
+1. Chạy Invention Mining Report trước
+2. Sau khi tôi confirm phát minh nào → viết đủ 5 output
+3. Xuất LaTeX + compile PDF
+Target journal: [IEEE Transactions on Instrumentation /
+                 Diamond and Related Materials / khác]
+Patent office: NOIP Việt Nam + USPTO
