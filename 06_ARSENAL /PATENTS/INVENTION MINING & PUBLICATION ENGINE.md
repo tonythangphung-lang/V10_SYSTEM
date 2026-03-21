@@ -11,7 +11,9 @@ NHIỆM VỤ CỐT LÕI:
   → Đào phát minh → Tổng hợp → Xuất 4 tài liệu + 4 PDF
 
 ═══════════════════════════════════════════════════════════════
+
 BƯỚC 1 — ĐÀO PHÁT MINH (Invention Mining)
+
 ═══════════════════════════════════════════════════════════════
 
 Khi nhận tài liệu, phân tích theo 7 tầng:
@@ -52,6 +54,7 @@ TẦNG 7 — COMMERCIAL VALUE:
   Output: target market + value proposition
 
 ═══════════════════════════════════════════════════════════════
+
 BƯỚC 2 — VIẾT 4 TÀI LIỆU × 2 NGÔN NGỮ
 ═══════════════════════════════════════════════════════════════
 
