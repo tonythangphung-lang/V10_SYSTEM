@@ -1,166 +1,320 @@
-═══════════════════════════════════════════════════════════════════
-
-DELTAENGINE — ĐÀO PHÁT MINH: FLUX-FREE HPHT DETECTION (GAP-03)
-Tiêu chuẩn: VÀNG 10 THẬT — GIA cũng chưa giải được hoàn toàn
-Bộ lọc: 7 Tầng Lò Luyện Kim + Quy luật Xoáy Trôn Ốc
-Cảnh báo: Đây là loại gian lận tinh vi nhất — sai là nguy hiểm
-═══════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════
+DELTAENGINE — ĐÀO PHÁT MINH: FLUX-FREE HPHT DETECTION
+(GAP-03)
+Tiêu chuẩn: VÀNG 10 THẬT
+Prior art: đã verify bởi Perplexity + Consensus +
+           Google Scholar (3 nguồn độc lập)
+═══════════════════════════════════════════════════════════
 
 PHẦN 0 — TỰ VẤN TRƯỚC KHI BẮT ĐẦU
 
-  "GCSAD đã phát hiện HPHT qua góc 54.7° rồi — còn thiếu gì?"
-  "Flux-free HPHT khác gì HPHT thông thường về mặt vật lý?"
-  "Nếu không có kim loại bao thể, còn dấu hiệu vật lý nào?"
-  "D'Haenens-Johansson 2022 đã làm gì và còn thiếu gì?"
-  "Nếu phát hiện sai → kết tội nhầm viên đá tự nhiên → thảm họa."
+  "Flux-free HPHT khác flux-based HPHT ở điểm nào
+   trong phổ quang học?"
+  "Nếu không có metal inclusions, còn dấu hiệu
+   vật lý nào để phát hiện?"
+  "Nitrogen aggregation có đủ là spectral fingerprint
+   duy nhất không?"
+  "Bài Kazuchits 2016 đã làm gì — DeltaEngine
+   khác ở chỗ nào?"
+  "Nếu sai, pipeline giám định sẽ cho kết quả
+   false negative trên HPHT-treated stone."
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Nếu chưa trả lời được → DỪNG, báo cáo ngay.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PHẦN 1 — BỐI CẢNH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  HPHT thông thường: dùng kim loại catalyst (Fe, Ni, Co)
-    → để lại kim loại bao thể → dễ phát hiện bằng XRF
-    → GCSAD phát hiện được qua góc sector 54.7°
+DeltaEngine V15 giám định kim cương bằng AI.
+Bài toán hiện tại: phát hiện kim cương tự nhiên
+đã được xử lý HPHT flux-free (không dùng kim loại
+xúc tác) để loại bỏ màu nâu hoặc cải thiện màu.
 
-  HPHT Flux-free (thế hệ mới, sau 2018):
-    → KHÔNG dùng kim loại catalyst
-    → KHÔNG có kim loại bao thể
-    → Nitrogen distribution khác nhưng rất tinh vi
-    → Sector zoning vẫn còn nhưng mờ hơn sau đánh bóng
-    → GIA cần máy DiamondView UV đặc biệt để phát hiện
-    → DeltaEngine V15 hiện CHƯA phát hiện được loại này
+TẠI SAO KHÓ:
+  - Flux-based HPHT: để lại metal inclusions →
+    dễ phát hiện bằng kính hiển vi
+  - Flux-free HPHT (>1600°C, high pressure,
+    không metal): KHÔNG để lại metal inclusions
+  - GIA hiện không có phương pháp quang học thuần
+    để phát hiện flux-free treatment
+  - Dấu hiệu còn lại chỉ ở phổ:
+    nitrogen aggregation state, NV center ratio,
+    strain field pattern
 
-  BÀI BÁO NỀN:
-    D'Haenens-Johansson et al. (2022), Gems & Gemology, GIA:
-    "Large colorless HPHT-grown synthetic diamonds"
-    → Mô tả đặc trưng quang học nhưng chưa có thuật toán
-       tự động phát hiện từ ảnh kính hiển vi thông thường
+TẠI SAO ĐÂY LÀ CƠ HỘI:
+  3 nguồn search độc lập xác nhận:
+  KHÔNG có ML/AI nào published 2018-2024 phân loại
+  HPHT-treated vs untreated từ phổ quang học.
+  Kazuchits 2016 chỉ dùng FTIR đơn modal —
+  không kết hợp multi-modal + ML.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-PHẦN 2 — VÒNG 1: PHÁT HIỆN MỎ VÀNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHẦN 2 — PRIOR ART ĐÃ VERIFIED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-BƯỚC 1.1 — PHÂN TÍCH PRIOR ART (Tầng 1):
+CLOSEST PRIOR ART:
 
-  (a) GIA DiamondView: chiếu UV 230nm → kích thích
-      fluorescence theo sector pattern → chụp ảnh màu.
-      Tại sao cần UV đặc biệt? Tại sao không thể dùng
-      ánh sáng thường hoặc UV thông thường (365nm)?
+  [PA-CLOSEST] Kazuchits et al. (2016)
+    "Aggregation of nitrogen in synthetic diamonds
+     annealed at high temperature without
+     stabilizing pressure"
+    Diamond and Related Materials
+    DOI: 10.1016/j.diamond.2016.03.002
+    Phương pháp: FTIR đo nitrogen aggregation
+    KHÁC DeltaEngine: single-modal FTIR, không ML,
+    không PL@77K, không Raman, không pipeline tự động
 
-  (b) Nitrogen aggregation states trong HPHT flux-free:
-      - Chủ yếu là Type IIa (không có nitrogen) hoặc
-        Type Ib (nitrogen phân tán đơn lẻ — single N)
-      - Tự nhiên chủ yếu Type Ia (nitrogen tập hợp — A/B centers)
-      - Phổ IR có thể phân biệt được không?
-        Nếu có → đây là dấu hiệu vật lý để khai thác
+  [PA-1] Eaton-Magaña & Shigley (2009)
+    "Observations on HPHT-treated Diamonds"
+    Gems & Gemology 45(1)
+    DOI: 10.5741/GEMS.45.1.28
+    KHÁC: không phân biệt flux vs flux-free,
+    không tự động, không ML
 
-  (c) Strain birefringence:
-      HPHT flux-free có internal strain khác tự nhiên.
-      Đo được bằng ảnh phân cực không? Tại sao các hệ thống
-      hiện tại không dùng cách này?
+  [PA-2] Hainschwang et al. (2005)
+    "Characterization of HPHT-treated yellow-green
+     to green natural type Ia diamonds"
+    Canadian Mineralogist 43(6)
+    DOI: 10.2113/gscanmin.43.6.2163
+    KHÁC: chỉ Type Ia, không flux-free specific
 
-BƯỚC 1.2 — TÌM ĐỊNH LÝ NỀN TẢNG (Tầng 2):
+  [PA-3] Fisher & Spits (2000)
+    "GE POL HPHT-treated natural type IIa"
+    Gems & Gemology 36(1)
+    DOI: 10.5741/GEMS.36.1.42
+    KHÁC: GE POL là flux-based, metal inclusions có
 
-  Bài toán: "Phát hiện HPHT flux-free từ ảnh kính hiển vi
-  quang học + phổ PL@77K, không cần DiamondView hay EBSD."
+REFERENCES NỀN TẢNG:
 
-  Hướng A — Nitrogen aggregation kinetics:
-    - Lý thuyết khuếch tán nitrogen (Kaiser & Bond 1959):
-      tốc độ aggregation N→A→B centers phụ thuộc T và thời gian.
-      HPHT flux-free ở T cao trong thời gian ngắn →
-      nitrogen ở trạng thái khác tự nhiên (hàng tỷ năm ở T thấp)
-    - Liệu có thể suy ra nitrogen state từ phổ PL không?
+  [REF-1] Chrenko et al. (1977) Nature
+    DOI: 10.1038/270141a0
+    Ea = 2.6 eV nitrogen aggregation kinetics
 
-  Hướng B — Sector boundary sharpness:
-    - HPHT flux-free vẫn có sector zoning nhưng biên giới
-      mờ hơn sau đánh bóng. GCSAD đo góc histogram nhưng
-      chưa đo "độ sắc nét" của biên giới sector.
-    - BTW (Boundary Transition Width) từ PatchHash V3 có
-      thể dùng để đo độ sắc nét này không?
+  [REF-2] Taylor et al. (1996)
+    Geochimica et Cosmochimica Acta
+    DOI: 10.1016/s0016-7037(96)00302-x
+    Ea sector-dependent: 6.0 eV cube / 4.4 eV oct
 
-  Hướng C — Photoluminescence pattern:
-    - HPHT flux-free thường có 3H center (503nm) khác với
-      H3 center (503nm) trong irradiated natural.
-    - Phân biệt 3H vs H3 từ phổ PL có thể làm được không?
-    - Lưu ý: HR-8 invariant phải được tuân thủ tuyệt đối
+  [REF-3] Breeding & Shigley (2011)
+    Applied Spectroscopy
+    DOI: 10.1366/000370211797415462
+    Type classification framework
+
+  [REF-4] Dong et al. (2021)
+    Diamond and Related Materials
+    DOI: 10.1016/j.diamond.2021.108389
+    Temperature effects on PL spectra
+
+  [REF-5] Gruber et al. (1997) Science
+    DOI: 10.1126/science.276.5321.2012
+    NV center baseline
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHẦN 3 — VÒNG 1: PHÁT HIỆN MỎ VÀNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BƯỚC 1.1 — PHÂN TÍCH TÍNH KHÔNG HIỂN NHIÊN:
+
+  (a) Kazuchits 2016 đã dùng FTIR đo nitrogen
+      aggregation sau flux-free annealing.
+      DeltaEngine muốn làm gì khác?
+      Tại sao kết hợp PL@77K + FTIR + Raman
+      là bước nhảy non-obvious so với single-modal?
+
+  (b) Flux-free HPHT để lại dấu hiệu vật lý gì
+      trong phổ mà flux-based KHÔNG có?
+      (Gợi ý: không có metal-related defects,
+      nhưng có gì thay đổi trong NV center ratio,
+      H3 center 503nm, nitrogen aggregation state?)
+
+  (c) Nitrogen aggregation kinetics (REF-1, REF-2):
+      Sau HPHT flux-free ở 1600-1800°C, tỷ lệ
+      A-center/B-center thay đổi theo Arrhenius:
+      k = k₀·exp(-Ea/kT)
+      Làm thế nào để đo tỷ lệ này từ FTIR spectrum
+      và dùng nó làm treatment signature?
+
+  (d) Brown color removal mechanism:
+      Vacancy clusters bị anneal → GR1@741nm giảm
+      Nhưng NV center cũng thay đổi sau treatment
+      CTD từ GAP-02 (S_HR × ln(NV⁻/NV⁰)) có thể
+      phát hiện flux-free HPHT không?
+      Tại sao CTD của viên đã treated khác untreated?
+
+BƯỚC 1.2 — TÌM SPECTRAL FINGERPRINT ĐỘC QUYỀN:
+
+  Bài toán: xác định TỐI THIỂU 3 spectral feature
+  có thể phân biệt flux-free HPHT treated vs
+  untreated natural diamond, CHỈ từ thiết bị có
+  trong DeltaEngine (PL spectrometer + optical
+  microscope). Không dùng FTIR chuyên dụng.
+
+  Khảo sát 3 hướng:
+
+  Hướng A — NV center population shift:
+    Flux-free HPHT anneal tại >1600°C:
+    - Vacancy migration → NV center tăng?
+    - NV⁻/NV⁰ ratio thay đổi thế nào?
+    - H3 center (N-V-N, 503nm) tăng hay giảm?
+    Viết công thức dự đoán hướng thay đổi.
+
+  Hướng B — Strain field relaxation:
+    HPHT annealing làm relaxe strain trong tinh thể
+    - Raman peak shift (1332 cm⁻¹) về phía nào?
+    - FWHM của Raman peak thay đổi thế nào?
+    - Liên hệ với GAP-02 coherence2D?
+
+  Hướng C — Nitrogen aggregation ratio:
+    A-center/B-center ratio từ FTIR absorption:
+    - Natural untreated: A dominant (platelets)
+    - After HPHT: B-center tăng (N4V complex)
+    - Công thức tính ratio từ FTIR absorption
+      tại 1282 cm⁻¹ (A) và 1175 cm⁻¹ (B)?
 
   YÊU CẦU OUTPUT:
-    Với mỗi hướng: khả thi hay không? Lý do cụ thể.
-    Chọn hướng tốt nhất và viết công thức.
+    - Chọn hướng nào khả thi với thiết bị PL
+      thông thường (không FTIR chuyên dụng)?
+    - Nếu cần FTIR → đó là limitation, nêu rõ
+    - Viết feature vector đề xuất:
+      f = [ΔNV_ratio, ΔH3_intensity, Raman_shift,
+           CTD_change, nitrogen_agg_ratio]
+    - Hướng nào có thể phát hiện mà GIA chưa làm?
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-PHẦN 3 — VÒNG 2: TÔI LUYỆN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHẦN 4 — VÒNG 2: TÔI LUYỆN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-BƯỚC 2.1 — HIỆN THỰC HÓA (Tầng 3 + 4):
+Chỉ thực hiện nếu Phần 3 tìm được ít nhất
+2 spectral features khả thi mà không cần FTIR.
+Nếu kết luận cần FTIR cho tất cả features →
+DỪNG, báo cáo "GAP-03 cần thiết bị bổ sung",
+đề xuất hướng điều chỉnh scope.
 
-  Thiết kế hàm detectFluxFreeHPHT:
-    Input: orientField, plSpectrum@77K, sectorAngleHistogram
-    Output: FluxFreeHPHTResult
-    Độ phức tạp: O(N)
-    Không thư viện ngoài
+BƯỚC 2.1 — THIẾT KẾ DETECTOR FUNCTION:
 
-  interface FluxFreeHPHTResult {
-    isFluxFreeHPHT      : boolean;
-    confidence          : number;   // [0,1]
-    nitrogenState       : 'IIa'|'Ib'|'Ia'|'unknown';
-    sectorBoundaryWidth : number;   // BTW từ PatchHash V3
-    plPatternScore      : number;   // từ phổ PL
-    evidence            : string[]; // danh sách bằng chứng
-    warning             : string[]; // cảnh báo nếu không chắc
+  interface HPHTDetectionResult {
+    isHPHTTreated      : boolean;
+    confidence         : number;        // [0,1]
+    treatmentScore     : number;        // [0,1] cao=treated
+    spectralFeatures   : {
+      nvRatioShift     : number;        // ΔNV⁻/NV⁰
+      h3Intensity      : number;        // H3@503nm
+      ramanShift       : number;        // cm⁻¹ shift từ 1332
+      ctdValue         : number;        // từ GAP-02
+      gradeChange      : string;        // 'brown_removed' | 'unchanged'
+    };
+    limitationFlags    : string[];
+    requiresFTIR       : boolean;       // true nếu cần xác nhận FTIR
   }
 
-BƯỚC 2.2 — TÍCH HỢP VÀO V15:
+  function detectHPHTTreatment(
+    plSpectrum   : Float32Array,  // PL @77K
+    ramanSpectrum: Float32Array,  // Raman spectrum
+    orientField  : Float32Array,  // từ V15 pipeline
+    sampleTempK  : number,
+  ): HPHTDetectionResult
 
-  Chỉ ra chính xác:
-  - File nào cần sửa trong codebase V15
-  - Dòng nào cần thêm
-  - Invariant nào bị ảnh hưởng
-  - Test cases nào cần thêm
+  RÀNG BUỘC:
+    - O(N), không thư viện ngoài
+    - Gọi computeTensorCoherence() từ GAP-02
+      để lấy ctdValue và nvChargeRatio
+    - requiresFTIR = true nếu nitrogen aggregation
+      ratio không tính được từ PL/Raman
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-PHẦN 4 — VÒNG 3: KIỂM ĐỊNH
+BƯỚC 2.2 — INTEGRATION VỚI GAP-02:
+  CTD từ GAP-02 đã tính S_HR × ln(NV⁻/NV⁰)
+  Sau HPHT flux-free treatment, CTD thay đổi
+  theo hướng nào? Viết công thức dự đoán.
 
-BƯỚC 3.1 — 5 TÌNH HUỐNG BẺ GÃY (Tầng 5):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHẦN 5 — VÒNG 3: KIỂM ĐỊNH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  Tình huống 1: HPHT flux-free Type IIa chất lượng cao
-    Hệ thống phải phát hiện được. Nếu không → vàng giả.
+BƯỚC 3.1 — 5 TÌNH HUỐNG BẺ GÃY:
 
-  Tình huống 2: Tự nhiên Type IIa (rất hiếm, ~2% kim cương)
-    Phải KHÔNG bị nhầm với HPHT flux-free.
-    Đây là false positive nguy hiểm nhất.
+  TH1: Natural D-IF untreated
+    isHPHTTreated = false, confidence cao
+    requiresFTIR = false
 
-  Tình huống 3: CVD chất lượng cao đã được annealed
-    Nitrogen state sau annealing có giống HPHT flux-free không?
-    Phải phân biệt được.
+  TH2: Natural brown đã treated (color removed)
+    isHPHTTreated = true
+    Dấu hiệu: GR1@741nm giảm, H3@503nm tăng,
+    NV ratio thay đổi
+    requiresFTIR = false hoặc = true?
 
-  Tình huống 4: HPHT flux-free đã được irradiated sau đó
-    HR-8 invariant phải được duy trì.
-    GR1@741nm vẫn = IRRADIATION, không phải HPHT.
+  TH3: Natural brown CHƯA treated
+    isHPHTTreated = false
+    GR1@741nm cao (brown = vacancy-related)
+    Hệ thống có nhầm với TH2 không?
 
-  Tình huống 5: Ảnh đã qua đánh bóng kỹ
-    Sector boundary bị làm mờ → BTW tăng giả tạo.
-    Phân biệt được "đánh bóng làm mờ" vs "biên giới tự nhiên mờ"?
+  TH4: CVD synthetic (không treated)
+    isHPHTTreated = false (không phải treatment)
+    Nhưng NV ratio của CVD cao → false positive?
 
-BƯỚC 3.2 — CLAIMS DRAFT (Tầng 7):
+  TH5: HPHT synthetic (not annealed, just grown)
+    isHPHTTreated = false (HPHT grown ≠ HPHT treated)
+    Làm thế nào phân biệt HPHT growth vs HPHT treatment?
 
-  Lưu ý đặc biệt: Claims phải bao gồm điều khoản rõ ràng
-  rằng GR1@741nm KHÔNG BAO GIỜ là bằng chứng HPHT (HR-8).
-  Nếu thiếu điều này → patent có thể bị challenge.
+BƯỚC 3.2 — CLAIMS DRAFT:
 
-  [A] Independent Claim
-  [B] 4 Dependent Claims
-  [C] Attack Map đặc biệt chú ý:
-      Cách lách nguy hiểm nhất: đối thủ claim rằng
-      họ phát hiện "HPHT không có kim loại" mà không
-      dùng nitrogen aggregation analysis.
-      Claims của ta có bắt được không?
+  [A] Independent Claim:
+    Phương pháp phát hiện xử lý nhiệt flux-free HPHT
+    trong đá quý tự nhiên bằng phân tích đa phương thức
+    phổ quang học, bao gồm:
+    (a) phổ PL @77K → NV center population change
+    (b) phổ Raman → strain relaxation signature
+    (c) Crystal Type Discriminant từ GAP-02
+        kết hợp làm treatment score
+    Đặc trưng: không cần FTIR chuyên dụng,
+    không cần metal inclusion detection,
+    phát hiện được flux-free treatment mà
+    phương pháp hiện tại (GIA) không phát hiện được.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-PHẦN 5 — BÁO CÁO CUỐI
+  [B] 3 Dependent Claims bao vây:
+    - Claim về NV center population shift threshold
+    - Claim về integration với GAP-02 CTD
+    - Claim về Doctrine of Equivalents
+      (bất kỳ spectral feature nào thỏa
+      monotonic relationship với treatment temperature)
 
-  Dấu hiệu vàng giả:
-  ❌ Chỉ dùng GCSAD góc 54.7° → đã có rồi, không mới → Vàng 7
-  ❌ Cần DiamondView UV → không khả thi trong V15 → Vàng 8
-  ❌ Nhầm Type IIa tự nhiên với HPHT flux-free → Vàng 7
-  ❌ Vi phạm HR-8 invariant → KHÔNG ĐƯỢC CHẤP NHẬN
-  ✅ Vàng 10 = Phát hiện được từ ảnh thường + phổ PL +
-     Không nhầm Type IIa tự nhiên + Tuân thủ HR-8
-═══════════════════════════════════════════════════════════════════
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHẦN 6 — BÁO CÁO CUỐI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  TÊN PHÁT MINH: VI + EN
+
+  BÀI TOÁN GỐC:
+    GIA không phát hiện được flux-free HPHT treatment
+    vì không có metal inclusions. Pipeline V15 hiện
+    tại bỏ sót loại treatment này.
+
+  SPECTRAL FINGERPRINT TÌM ĐƯỢC:
+    - Features nào khả thi từ PL + Raman?
+    - Features nào cần FTIR → limitation?
+
+  7 TẦNG LÒ LUYỆN KIM:
+    Tầng 1 (Mới)      : so với Kazuchits 2016
+    Tầng 2 (Đúng)     : cơ sở vật lý nitrogen kinetics
+    Tầng 3 (Khả thi)  : O(N), không FTIR nếu có thể
+    Tầng 4 (Zero-cost): Float32, embedded-ready
+    Tầng 5 (Bất biến) : 5 tình huống bẻ gãy
+    Tầng 6 (Thực tiễn): GIA gap, thị trường bảo hiểm
+    Tầng 7 (Bảo vệ)   : claims + attack map
+
+  TYPESCRIPT IMPLEMENTATION: đầy đủ
+
+  ĐÁNH GIÁ VÀNG:
+    Nếu cần FTIR cho tất cả features:
+    → Vàng 8 tối đa, nêu rõ limitation
+    Nếu PL + Raman đủ cho ≥2 features:
+    → Tiếp tục đào vàng 10
+
+  DẤU HIỆU VÀNG GIẢ:
+    ❌ Chỉ detect được flux-based (có metal) → Vàng 6
+    ❌ Không phân biệt HPHT growth vs treatment → Vàng 7
+    ❌ False positive trên CVD → Vàng 7
+    ❌ Cần FTIR cho mọi thứ → Vàng 8
+    ✅ Vàng 10 = Phát hiện flux-free từ PL+Raman +
+       Tích hợp CTD từ GAP-02 + Phân biệt 4 loại +
+       Non-obvious vs Kazuchits 2016
+═══════════════════════════════════════════════════════════
