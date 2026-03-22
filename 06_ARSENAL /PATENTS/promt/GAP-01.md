@@ -1,4 +1,5 @@
 ═══════════════════════════════════════════════════════════════════
+
 DELTAENGINE — ĐÀO PHÁT MINH: FACET REGISTRATION PROTOCOL (GAP-01)
 Tiêu chuẩn: VÀNG 10 THẬT — đủ USPTO Provisional + PCT
 Bộ lọc: 7 Tầng Lò Luyện Kim + Quy luật Xoáy Trôn Ốc
