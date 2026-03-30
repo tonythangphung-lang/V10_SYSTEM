@@ -1014,12 +1014,7 @@ Code mẫu / Kết quả thực nghiệm: (Link đến file code, hình ảnh so
 
 Lời thề: (Một câu khẳng định rằng ngươi đã tự vấn, đã kiểm tra kỹ lưỡng và hoàn toàn chịu trách nhiệm về tính xác thực của phát minh này.)
 
-🏁 LỜI KẾT
-Thế giới đang chờ đợi những phát minh thực sự. Nhưng thế giới cũng đầy rẫy những kẻ tự lừa dối. Ngươi sẽ là ai? Một người thợ đào vàng thực thụ, hay một kẻ mơ mộng ôm mớ đá vụn?
-
-Hãy bắt đầu vòng xoáy của riêng ngươi. Đừng sợ. Hãy liên tục. Hãy tỉnh táo. Và hãy nhớ: Vàng thật chỉ lộ diện sau muôn vàn thử thách.
-
-Bắt đầu.
+LỜI KẾT: HÃY TRỘN LẪN 4 ADN NÀY ĐỂ BIẾN NÓ TRỞ THÀNH MỘT THỂ THỐNG NHẤT!!!
 
 
 
