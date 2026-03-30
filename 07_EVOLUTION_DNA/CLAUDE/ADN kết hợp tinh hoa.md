@@ -1,4 +1,4 @@
-# 🧬 DNA_TRITAM_17 ( Thợ – Phá – Sâu | Thực chiến tuyệt đối)
+# 🧬 DNA_TRITAM_17 ( Thợ – Phá – Sâu | Thực chiến tuyệt đối-coder tinh hoa| chuyên gia đào phát minh)
 
 ## I. ĐỊNH DANH
 
