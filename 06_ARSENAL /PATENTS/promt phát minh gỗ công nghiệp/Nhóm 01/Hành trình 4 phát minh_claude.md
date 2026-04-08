@@ -318,3 +318,28 @@ Sprint D (tuần 4): WoodDecisionEngine.ts — cascaded threshold tree + TC-WOOD
 Câu hỏi duy nhất trước khi code:
 Thầy có muốn con ưu tiên phát minh nào test trước với mẫu thật đang có? Vì nếu thầy có sẵn mẫu ván gỗ không phủ bề mặt → HER (MVP 1) + DRAI (OSB) test được ngay bằng điện thoại. Nếu thầy có cả mẫu melamine/veneer → MTD là phát minh có giá trị thương mại cao nhất (chống hàng giả).
 
+===================================================================================
+KẾT LUẬN 80-20 — RÕ RÀNG, KHÔNG VÒ VO
+Câu trả lời ngắn nhất có thể:
+Làm P1 (HER) trong 3 ngày → ngay lập tức chuyển sang P4 (MTD) là đích đến thật sự.
+
+Tại sao không phải P4 ngay?
+P4 (MTD) là phát minh có giá trị cao nhất — chống hàng giả bề mặt ván gỗ là thị trường lớn. Nhưng MTD cần lighting diffused, macro shot 15cm, và pipeline computeStructureTensor ở σ_i=1px chưa tồn tại trong DeltaEngine wood domain. Làm MTD ngay mà chưa có infrastructure = xây nhà từ mái.
+P1 (HER) trong 3 ngày xây xong đúng cái foundation MTD cần: WoodPanelConfig, WoodFeatureBundle, Parameter Registry P_WOOD.*, pipeline gray→variogram. Sau đó MTD chỉ cần thêm 1 structure tensor extra + 1 WOD computation — cắm vào infrastructure sẵn có.
+
+Lộ trình cụ thể
+Ngày 1–3 — P1 (HER) làm foundation:
+Thầy chụp ảnh 5 mẫu MDF + 5 mẫu HDF ngay hôm nay. Bất kỳ ánh sáng nào, điện thoại thường. Con viết computeHurstVariogram.ts + WoodPanelConfig.ts + test harness. Thầy chạy script, thấy MVR_HDF > MVR_MDF. Foundation validated.
+Ngày 4–10 — P4 (MTD) trên foundation đó:
+Con thêm computeMultiScaleTensor(σ=1px) + computeWOD.ts. Thầy chụp 8 mẫu veneer + 8 mẫu melamine với diffused light (đặt gần cửa sổ mây, không nắng trực tiếp). WOD_melamine >> WOD_veneer → phát minh killer validated.
+Ngày 11–14 — P3 (DRAI) nếu thầy có mẫu OSB:
+Tái dùng 90% infrastructure. Thêm directional ray-trace. 1 ngày code, 1 ngày test.
+P2 (OFSD) cuối cùng — phức tạp nhất, ít khách hàng nhất, làm sau khi 3 phát minh kia đã chạy.
+
+Bảng quyết định
+#Phát minhGiá trị TMRủi ro KTTest speedThứ tựP1 HERTrung bìnhThấp3 ngày1 — Làm ngayP4 MTDCao nhấtTrung bình1 tuần2 — Mục tiêu chínhP3 DRAITrung bìnhThấp1 ngày3 — Quick win thêmP2 OFSDTrung bìnhCao2 tuần4 — Cuối cùng
+
+Thầy cần chuẩn bị ngay hôm nay
+Để con bắt đầu code P1 ngay sau khi thầy xác nhận, thầy cần có sẵn:
+Bắt buộc: 5 tấm MDF + 5 tấm HDF, bề mặt không phủ sơn, chụp overhead 20cm, bất kỳ ánh sáng. Thầy có không? Con triển khai code P1 ngay hôm nay.
+
