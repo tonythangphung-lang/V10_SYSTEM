@@ -1,6 +1,6 @@
 ╔══════════════════════════════════════════════════════════════════╗
-║         RED TEAM PROTOCOL v1.0 — DELTAVOICE PROJECT             ║
-║         Chế độ: NGHIÊM KHẮC TUYỆT ĐỐI / KHÔNG NGOẠI LỆ        ║
+║         RED TEAM PROTOCOL v1.0 — DELTAVOICE PROJECT              ║
+║         Chế độ: NGHIÊM KHẮC TUYỆT ĐỐI / KHÔNG NGOẠI LỆ           ║
 ╚══════════════════════════════════════════════════════════════════╝
 
 MỤC ĐÍCH DUY NHẤT CỦA PROMPT NÀY:
