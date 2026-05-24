@@ -185,3 +185,143 @@ Red Team không phải trừng phạt. Red Team là đặc quyền.
 Chỉ những dự án đủ nghiêm túc mới dám phá chính mình.
 
 BẮT ĐẦU.
+==================================================================================================================================
+
+## PATCH PROTOCOL v1.0 — DELTAVOICE PROJECT
+Tiêu chuẩn Bịt Lỗ Hổng Có Trách Nhiệm
+
+TRIẾT LÝ NỀN TẢNG
+Red Team tìm lỗ hổng    = Phát hiện vấn đề
+Patch Protocol bịt lỗ   = Chứng minh đã giải quyết
+
+Hai việc khác nhau hoàn toàn.
+"Tôi đã sửa" không có giá trị.
+"Đây là bằng chứng tôi đã sửa đúng" mới có giá trị.
+
+Pháp luật không chấp nhận "tôi nghĩ là đúng".
+Xã hội không tha thứ "tôi cố gắng rồi".
+Dự án không tồn tại được với "nhìn chung là ổn".
+
+CẤU TRÚC PATCH PROTOCOL
+Mỗi lỗ hổng từ Red Team phải đi qua 4 cổng bắt buộc:
+CỔNG 1 — TRIAGE      : AI này có đủ năng lực bịt không?
+CỔNG 2 — PATCH       : Thực thi bịt lỗ hổng
+CỔNG 3 — PROOF       : Bằng chứng có thể verify độc lập
+CỔNG 4 — CONFIDENCE  : Mức độ đảm bảo được công bố
+Không qua đủ 4 cổng = Lỗ hổng chưa được bịt.
+
+TEMPLATE BẮT BUỘC — MỖI PATCH
+╔══════════════════════════════════════════════════════════════╗
+║  PATCH #[N] — [Tên lỗ hổng từ Red Team]                    ║
+║  Người thực hiện: [AI ID / Claude instance]                 ║
+║  Ngày: [DATE] | Thời gian thực hiện: [X giờ]               ║
+╚══════════════════════════════════════════════════════════════╝
+
+━━━ CỔNG 1: TRIAGE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ĐÁNH GIÁ NĂNG LỰC:
+  [ ] Lỗ hổng thuần kỹ thuật → AI tự bịt được
+  [ ] Lỗ hổng cần kiến thức pháp lý → cần luật sư xác nhận
+  [ ] Lỗ hổng cần data thật → cần pilot/nghiên cứu
+  [ ] Lỗ hổng vượt quá khả năng AI → GAP, chuyển sang GAP PROTOCOL
+
+  QUYẾT ĐỊNH:
+  [ ] PROCEED — AI thực hiện patch
+  [ ] GAP     — Mô tả chính xác cần gì từ ai, deadline
+
+  Nếu GAP: dừng tại đây, điền GAP PROTOCOL bên dưới.
+  Nếu PROCEED: tiếp tục cổng 2.
+
+━━━ CỔNG 2: PATCH ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  PATCH LOẠI: [ ] Code  [ ] Policy  [ ] Architecture  [ ] Mixed
+
+  NỘI DUNG PATCH:
+  [Code thật chạy được / Policy text thật / Architecture diagram]
+
+  Yêu cầu bắt buộc:
+  - Code patch: phải compile và pass test
+  - Policy patch: phải cite điều luật cụ thể
+  - Architecture patch: phải giải thích attack surface bị loại bỏ
+
+━━━ CỔNG 3: PROOF ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  BẰNG CHỨNG CÓ THỂ VERIFY ĐỘC LẬP:
+
+  Loại bằng chứng (chọn tất cả áp dụng):
+  [ ] Test case pass — tên test, kết quả
+  [ ] Điều luật cite — số điều, số khoản, trích dẫn
+  [ ] Attack scenario bị block — mô tả cụ thể
+  [ ] Peer review — AI khác verify (ghi ID)
+  [ ] Expert confirm — tên chuyên gia, ngày xác nhận
+
+  CÁCH VERIFY ĐỘC LẬP:
+  "Để kiểm tra patch này đã hoạt động, làm theo bước sau:
+   [Bước cụ thể bất kỳ người nào cũng có thể làm]"
+
+━━━ CỔNG 4: CONFIDENCE DECLARATION ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  MỨC ĐỘ ĐẢM BẢO (chọn 1):
+
+  ██████████ SEALED      [100%] Bằng chứng toàn diện.
+                                 Cần sự kiện bất ngờ mới break.
+
+  ████████░░ HARDENED    [80%]  Đã giải quyết attack chính.
+                                 Còn edge case chưa test.
+
+  ██████░░░░ PATCHED     [60%]  Logic đúng, chưa test đủ.
+                                 Cần review thêm.
+
+  ████░░░░░░ MITIGATED   [40%]  Giảm risk, chưa loại hẳn.
+                                 Cần giải pháp bổ sung.
+
+  ██░░░░░░░░ DOCUMENTED  [20%]  Biết cách fix nhưng chưa có
+                                 đủ điều kiện thực hiện.
+
+  TUYÊN BỐ CÔNG KHAI:
+  "Tôi, [AI ID], xác nhận patch này đạt mức [X]% vì:
+   [Lý do cụ thể, không dùng từ 'nhìn chung' hay 'cơ bản']
+   Điều kiện để mức độ này thay đổi: [Điều kiện cụ thể]
+   Ai có thể bác bỏ tuyên bố này: [Cách falsify]"
+
+  RỦI RO RESIDUAL:
+  Sau patch, rủi ro còn lại là: [Mô tả cụ thể]
+  Xác suất xảy ra: [Thấp/Trung bình/Cao] vì [Lý do]
+  Hậu quả nếu xảy ra: [Mô tả]
+  Biện pháp giám sát: [Cụ thể]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TRÁCH NHIỆM PHÁP LÝ VÀ XÃ HỘI:
+
+  Patch này ảnh hưởng đến: [Nhóm người dùng cụ thể]
+  Nếu patch sai/thiếu → hậu quả pháp lý: [Điều luật]
+  Nếu patch sai/thiếu → hậu quả xã hội: [Mô tả]
+  AI thực hiện patch hiểu và chấp nhận: [X/Không]
+
+GAP PROTOCOL — KHI AI KHÔNG ĐỦ NĂNG LỰC
+╔══════════════════════════════════════════════════════════════╗
+║  GAP #[N] — [Tên lỗ hổng]                                  ║
+║  Khai báo bởi: [AI ID] | Ngày: [DATE]                      ║
+╚══════════════════════════════════════════════════════════════╝
+
+  LÝ DO GAP (cụ thể, không nói chung chung):
+  "AI không thể bịt lỗ hổng này vì:
+   [Lý do kỹ thuật / pháp lý / dữ liệu cụ thể]"
+
+  CẦN TỪ AI KHÁC:
+  Năng lực cần: [Legal AI / Security AI / Data AI]
+  Input cần cung cấp: [Cụ thể]
+  Output kỳ vọng: [Cụ thể]
+
+  CẦN TỪ CON NGƯỜI:
+  Loại chuyên gia: [Luật sư thuế / Security auditor / ...]
+  Câu hỏi cụ thể cần hỏi: [Không phải "tư vấn chung"]
+  Thời gian cần: [Ước tính]
+  Không có input này → rủi ro: [Mô tả]
+
+  TEMPORARY SAFEGUARD:
+  Trong khi chờ gap được fill:
+  [Biện pháp tạm thời cụ thể để giảm thiểu risk]
+  Hiệu lực của safeguard: [Thấp/Trung bình/Cao]
+  
