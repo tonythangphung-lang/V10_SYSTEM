@@ -7,9 +7,9 @@ Trang 1 — Nội dung chính:
 
 Tiêu đề lớn (tên chủ đề bài học, rút từ bài giảng)
 Phần I — Kiến thức trọng tâm: Đọc toàn bộ lời giải trong bài giảng, trích ra các công thức, định nghĩa, tính chất quan trọng thực sự được dùng để giải các bài tập đó. Trình bày trong khung màu xanh nhạt (tcolorbox). Không sao chép máy móc — chỉ lấy những gì phục vụ trực tiếp bài học.
-Phần II — Bài tập: Liệt kê chỉ đề bài, không lời giải, không để chỗ trống. Đánh số Bài 1, Bài 2... mỗi bài trong khung riêng. Nếu bài có nhiều câu (a, b, c) thì liệt kê đủ.
+Phần II — Bài tập: Liệt kê chỉ đề bài, không lời giải, không để chỗ trống. Đánh số Bài 1, Bài 2... mỗi bài trong khung riêng. Nếu bài có nhiều câu (a, b, c) thì liệt kê đủ. 
 Phần III — Gợi ý: Mỗi bài/câu có 2–3 gạch đầu dòng gợi ý ngắn gọn, rút từ hướng giải trong lời giải của tôi. Đặt trong khung màu vàng nhạt (tcolorbox).
-
+Phần I, phần II, phần III chỉ được tối đa hai trang đầu tiên.
 Trang mới — Phần IV — Đáp án chi tiết: Mỗi bài có đầy đủ lời giải từng bước, bảng nếu cần, kết luận rõ ràng. Nội dung lấy từ lời giải tôi đã viết trong bài giảng — kiểm tra lại tính chính xác toán học, nếu đúng thì gõ lại, nếu phát hiện sai thì sửa và ghi chú "(đã sửa)".
 
 QUY CÁCH KỸ THUẬT:
